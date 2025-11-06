@@ -13,7 +13,7 @@ const WodyBodyLogo: React.FC<WodyBodyLogoProps> = ({
     size = 'medium',
 }) => {
     const { isDarkMode } = useTheme();
-    
+
     const getSizeStyles = () => {
         switch (size) {
             case 'small':
@@ -26,15 +26,15 @@ const WodyBodyLogo: React.FC<WodyBodyLogoProps> = ({
     };
 
     // 로고 이미지 경로
-    const logoSrc = isDarkMode 
+    const logoSrc = isDarkMode
         ? '/logo-dark.png'  // 다크 모드: 검은 배경에 흰 텍스트
         : '/logo-light.png'; // 라이트 모드: 흰 배경에 검은 텍스트
 
     const sizeStyles = getSizeStyles();
 
     return (
-        <Box 
-            sx={{ 
+        <Box
+            sx={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

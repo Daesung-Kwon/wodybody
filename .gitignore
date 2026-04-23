@@ -36,3 +36,12 @@ instance/
 
 # Railway 마이그레이션 스크립트 (민감한 정보 포함)
 migrate_railway.py
+
+# BurnFat
+burnfat/node_modules/
+burnfat/dist/
+burnfat/.wrangler/
+burnfat/workers/*/node_modules/
+burnfat/workers/*/dist/
+burnfat/.env
+burnfat/.env.local

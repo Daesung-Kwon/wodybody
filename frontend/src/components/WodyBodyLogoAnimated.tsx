@@ -34,7 +34,7 @@ const WodyBodyLogoAnimated: React.FC<WodyBodyLogoAnimatedProps> = ({
     animate = true,
 }) => {
     const { isDarkMode } = useTheme();
-    
+
     const getSizeStyles = () => {
         switch (size) {
             case 'small':
@@ -50,8 +50,8 @@ const WodyBodyLogoAnimated: React.FC<WodyBodyLogoAnimatedProps> = ({
     const sizeStyles = getSizeStyles();
 
     return (
-        <Box 
-            sx={{ 
+        <Box
+            sx={{
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -78,4 +78,6 @@ const WodyBodyLogoAnimated: React.FC<WodyBodyLogoAnimatedProps> = ({
 };
 
 export default WodyBodyLogoAnimated;
+
+
 

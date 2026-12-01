@@ -110,3 +110,5 @@ Vercel Settings → Git에서:
    - Vercel 대시보드에서 배포 로그 확인
    - "Ignored Build Step" 메시지가 있는지 확인
 
+
+

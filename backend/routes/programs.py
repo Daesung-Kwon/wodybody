@@ -9,6 +9,7 @@ from models.user import Users
 from utils.validators import validate_program
 from utils.timezone import format_korea_time
 from datetime import datetime, timedelta
+from routes.notifications import create_notification  # 실시간 알림 함수 import
 
 # 블루프린트 생성
 bp = Blueprint('programs', __name__, url_prefix='/api')
@@ -216,8 +217,6 @@ def get_program_detail(program_id):
 def create_program():
     """프로그램 생성"""
     try:
-        # Safari 호환 인증 방식을 위해 app.py의 함수 사용
-        from app import get_user_id_from_session_or_cookies
         user_id = get_user_id_from_session_or_cookies()
         if not user_id:
             return jsonify({'message': '로그인이 필요합니다'}), 401
@@ -241,14 +240,20 @@ def create_program():
         db.session.add(program)
         db.session.flush()  # ID를 얻기 위해 flush
         
-        # 프로그램 생성 알림 전송
-        create_notification(
-            user_id=user_id,
-            notification_type='program_created',
-            title='새 프로그램이 등록되었습니다',
-            message=f'"{data["title"].strip()}" 프로그램이 성공적으로 등록되었습니다.',
-            program_id=program.id
-        )
+        # 프로그램 생성 알림 전송 (실패해도 프로그램 생성은 성공)
+        try:
+            print(f'🔔 프로그램 생성 알림 시작: user_id={user_id}, program_id={program.id}')
+            create_notification(
+                user_id=user_id,
+                notification_type='program_created',
+                title='새 프로그램이 등록되었습니다',
+                message=f'"{data["title"].strip()}" 프로그램이 성공적으로 등록되었습니다.',
+                program_id=program.id
+            )
+            print('✅ 프로그램 생성 알림 완료')
+        except Exception as notif_error:
+            print(f'❌ 프로그램 생성 알림 실패: {notif_error}')
+            # 알림 실패는 무시하고 프로그램 생성은 계속 진행
         
         # 선택된 운동들을 ProgramExercises에 저장 (기존 방식)
         selected_exercises = data.get('selected_exercises', [])
@@ -360,16 +365,40 @@ def open_program(program_id):
             db.session.rollback()
             # 만료 시간 설정 실패해도 공개는 성공으로 처리
         
-        # 브로드캐스트 알림
+        # 참여 신청한 사용자들에게 알림 전송
         try:
-            broadcast_program_notification(
-                program_id=p.id,
-                notification_type='program_opened',
-                title='새로운 프로그램이 공개되었습니다',
-                message=f'새로운 "{p.title}" 프로그램이 공개되었습니다.'
-            )
-        except Exception:
-            pass
+            from utils.expo_push import send_expo_push_to_user
+            
+            participants = ProgramParticipants.query.filter_by(program_id=p.id).all()
+            for participant in participants:
+                if participant.user_id != user_id:  # 생성자 본인 제외
+                    try:
+                        print(f'🔔 프로그램 공개 알림: user_id={participant.user_id}')
+                        
+                        # DB 알림 생성
+                        create_notification(
+                            user_id=participant.user_id,
+                            notification_type='program_opened',
+                            title='프로그램이 공개되었습니다',
+                            message=f'"{p.title}" 프로그램이 공개되었습니다.',
+                            program_id=p.id
+                        )
+                        
+                        # 푸시 알림 전송
+                        participant_user = Users.query.get(participant.user_id)
+                        if participant_user:
+                            send_expo_push_to_user(
+                                user=participant_user,
+                                title='🏋️ WOD 공개!',
+                                body=f'"{p.title}" 프로그램이 공개되었습니다. 지금 바로 참여하세요!',
+                                data={'type': 'program_opened', 'program_id': p.id}
+                            )
+                        
+                        print(f'✅ 알림 완료: user_id={participant.user_id}')
+                    except Exception as notif_error:
+                        print(f'❌ 알림 실패: user_id={participant.user_id}, error={notif_error}')
+        except Exception as e:
+            print(f'❌ 참여자 조회 실패: {e}')
         
         return jsonify({'message': '프로그램이 공개되었습니다'}), 200
     except Exception as e:
@@ -694,35 +723,8 @@ def my_programs():
         current_app.logger.exception('my_programs error: %s', str(e))
         return jsonify({'message': '프로그램 조회 중 오류가 발생했습니다'}), 500
 
-def create_notification(user_id, notification_type, title, message, program_id=None):
-    """알림 생성 및 실시간 전송"""
-    try:
-        print(f'🔔 알림 생성 시작: user_id={user_id}, type={notification_type}')
-        
-        # 알림 생성
-        notification = Notifications(
-            user_id=user_id,
-            program_id=program_id,
-            type=notification_type,
-            title=title,
-            message=message
-        )
-        db.session.add(notification)
-        db.session.commit()
-        
-        print(f'💾 알림 DB 저장 완료: id={notification.id}')
-        
-        # 실시간 알림 전송 (SocketIO는 별도로 처리 필요)
-        # socketio.emit('notification', notification_data, room=f'user_{user_id}')
-        
-        return notification
-        
-    except Exception as e:
-        from flask import current_app
-        current_app.logger.exception('알림 생성 중 오류: %s', str(e))
-        print(f'❌ 알림 생성 오류: {str(e)}')
-        db.session.rollback()
-        return None
+# create_notification 함수는 routes.notifications에서 import하여 사용
+# (WebSocket 실시간 전송 기능 포함)
 
 def get_user_id_from_session_or_cookies():
     """세션 또는 쿠키에서 사용자 ID를 가져오는 함수"""
@@ -881,16 +883,19 @@ def delete_program(program_id):
             db.session.commit()
             current_app.logger.info(f"프로그램 {program_id} 삭제 완료")
             
-            # 삭제 알림 생성
+            # 삭제 알림 생성 (실패해도 삭제는 성공)
             try:
+                print(f'🔔 삭제 알림 생성 시작: user_id={user_id}, title={program_title}')
                 create_notification(
                     user_id=user_id,
                     notification_type='program_deleted',
                     title='WOD가 삭제되었습니다',
                     message=f'"{program_title}" WOD가 삭제되었습니다.'
                 )
+                print('✅ 삭제 알림 생성 완료')
             except Exception as notif_error:
-                current_app.logger.warning(f'삭제 알림 생성 실패: {notif_error}')
+                print(f'❌ 삭제 알림 생성 실패: {notif_error}')
+                # 알림 실패는 무시하고 삭제는 성공으로 처리
             
             return jsonify({'message': 'WOD가 삭제되었습니다'}), 200
             

@@ -174,6 +174,9 @@ socketio = SocketIO(app,
     cookie=None,  # 쿠키 사용하지 않음 (토큰 인증)
 )
 
+# socketio를 app.extensions에 저장 (테스트 알림 API에서 사용)
+app.extensions['socketio'] = socketio
+
 # 로깅 설정
 os.makedirs('logs', exist_ok=True)
 fh = RotatingFileHandler('logs/crossfit.log', maxBytes=1024*1024, backupCount=10, encoding='utf-8')
@@ -406,6 +409,10 @@ def seed_exercise_data():
 from routes import auth
 app.register_blueprint(auth.bp)
 
+# Users 라우트
+from routes import users
+app.register_blueprint(users.bp)
+
 # Programs 라우트
 from routes import programs
 app.register_blueprint(programs.bp)
@@ -433,6 +440,10 @@ app.register_blueprint(password_reset.bp)
 # Email Verification 라우트 (회원가입용)
 from routes import email_verification
 app.register_blueprint(email_verification.bp)
+
+# 테스트 알림 라우트 (개발 환경용)
+from routes import test_notification
+app.register_blueprint(test_notification.test_notification_bp)
 
 # WebSocket 이벤트 핸들러 등록 (app.py에 직접 정의)
 @socketio.on('connect')

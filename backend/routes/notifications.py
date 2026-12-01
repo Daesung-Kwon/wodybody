@@ -112,13 +112,18 @@ def create_notification(user_id, notification_type, title, message, program_id=N
     try:
         print(f'🔔 알림 생성 시작: user_id={user_id}, type={notification_type}')
         
+        # 한국 시간으로 알림 생성
+        from utils.timezone import get_korea_time
+        korea_time = get_korea_time()
+        
         # 알림 생성
         notification = Notifications(
             user_id=user_id,
             program_id=program_id,
             type=notification_type,
             title=title,
-            message=message
+            message=message,
+            created_at=korea_time  # 한국 시간으로 저장
         )
         db.session.add(notification)
         db.session.commit()
@@ -129,6 +134,7 @@ def create_notification(user_id, notification_type, title, message, program_id=N
         # Note: circular import 방지를 위해 app.py에서 socketio import
         try:
             from app import socketio
+            from utils.timezone import format_korea_time
             room_name = f'user_{user_id}'
             notification_data = {
                 'id': notification.id,
@@ -136,7 +142,8 @@ def create_notification(user_id, notification_type, title, message, program_id=N
                 'title': title,
                 'message': message,
                 'program_id': program_id,
-                'created_at': notification.created_at.isoformat()
+                'is_read': notification.is_read,
+                'created_at': format_korea_time(notification.created_at)  # 한국 시간 포맷
             }
             
             print(f'📡 WebSocket 알림 전송: room={room_name}, data={notification_data}')

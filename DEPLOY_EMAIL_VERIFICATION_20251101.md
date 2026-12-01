@@ -290,3 +290,5 @@ CREATE INDEX IF NOT EXISTS idx_email_verifications_code ...;
 
 회원가입 이메일 인증 기능이 성공적으로 배포되었습니다! 🚀
 
+
+

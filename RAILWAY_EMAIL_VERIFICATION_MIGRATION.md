@@ -179,3 +179,5 @@ DROP TABLE IF EXISTS email_verifications;
 
 **마이그레이션 완료!** 🎉
 
+
+

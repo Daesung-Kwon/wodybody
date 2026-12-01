@@ -113,3 +113,5 @@ def verify_code():
         db.session.rollback()
         return jsonify({'message': '인증번호 확인 중 오류가 발생했습니다.'}), 500
 
+
+

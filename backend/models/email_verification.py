@@ -50,3 +50,5 @@ class EmailVerification(db.Model):
         """사용 완료 표시"""
         self.is_used = True
 
+
+

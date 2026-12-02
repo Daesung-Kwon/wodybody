@@ -15,9 +15,19 @@ WodyBody 웹(`www.wodybody.com`)과 BurnFat(`www.wodybody.com/burnfat`)이 “�
 
 | 화면 | Before | After |
 | --- | --- | --- |
-| 오늘 | 프로덕션 첨부 + 같은 목 데이터로 찍은 로컬 (UI가 프로덕션과 같다) | 로컬. Vercel 프리뷰는 로그인 없이 이 화면을 열 수 없다 |
+| 오늘 | 프로덕션 첨부 + 같은 목 데이터로 찍은 로컬 (UI가 프로덕션과 같다) | 로컬 목. 프리뷰는 로그인이 필요해서 이 화면을 열지 못했다 |
 | 프로필 패널, History, Library, 설정, 대결방 | 로컬 목 | 프로필 패널·대결방만 로컬 after. History/Library/설정은 이번 패스의 직접 수정 대상이 아니다 |
-| 로그인, BurnFat 랜딩, 업데이트 다이얼로그 | 프로덕션 `www.wodybody.com` (2026-12-02) | 로컬. 프리뷰가 생기면 공개 화면은 그쪽으로 다시 볼 수 있다 |
+| 로그인 | 프로덕션 `www.wodybody.com` (2026-12-02) | 웹 프리뷰 `/login` |
+| BurnFat 랜딩, 업데이트 다이얼로그 | 프로덕션 `www.wodybody.com/burnfat` | 프리뷰. 웹 프로젝트의 `/burnfat`과 BurnFat 프로젝트의 `/` 둘 다 같은 새 다이얼로그가 뜬다 |
+
+프리뷰는 Vercel Authentication 뒤에 있다.
+
+- 웹: https://wodybody-e3rywxp1s-elonkwons-projects.vercel.app
+- BurnFat: https://wodybody-e992502ik-elonkwons-projects.vercel.app
+
+![다이얼로그, 웹 프리뷰](assets/preview-burnfat-dialog.png)
+
+![랜딩, BurnFat 프리뷰](assets/preview-burnfat-landing.png)
 
 ## 총평
 

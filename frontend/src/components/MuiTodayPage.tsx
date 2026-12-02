@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-    Box, Typography, Button, Stack, Card, CardContent,
+    Box, Typography, Button, Stack,
     CircularProgress, Alert,
 } from './common/MuiComponents';
 import {
@@ -193,44 +193,49 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
     }
 
     return (
-        <Box sx={{ maxWidth: 1120, mx: 'auto', px: { xs: 2, md: 5 }, py: { xs: 3, md: 6 } }}>
+        <Box sx={{ bgcolor: '#070707', color: '#f5f5f7', minHeight: '70vh' }}>
             <Box
                 className="wb-rise"
                 sx={{
+                    maxWidth: 1120,
+                    mx: 'auto',
+                    px: { xs: 2, md: 5 },
+                    py: { xs: 4, md: 8 },
                     display: 'grid',
-                    gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.45fr) minmax(280px, 0.75fr)' },
-                    gap: { xs: 4, md: 6 },
+                    gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.5fr) minmax(280px, 0.7fr)' },
+                    gap: { xs: 5, md: 8 },
                     alignItems: 'start',
                 }}
             >
                 <Box>
-                    <Typography
-                        variant="overline"
-                        color="text.secondary"
-                        sx={{ letterSpacing: '0.14em' }}
-                    >
+                    <Typography sx={{ letterSpacing: '0.18em', fontSize: '0.75rem', fontWeight: 700, color: '#8e8e93' }}>
                         {formatDate(assignment?.assignment_date || new Date().toISOString())}
                     </Typography>
                     <Typography
                         variant="h1"
                         component="h1"
                         sx={{
-                            mt: 1,
-                            fontSize: { xs: '3rem', md: '4.5rem' },
-                            lineHeight: 0.95,
-                            letterSpacing: '-0.045em',
+                            mt: 2,
+                            color: '#f5f5f7',
+                            fontSize: { xs: '3.4rem', md: '5.6rem' },
+                            lineHeight: 0.92,
+                            letterSpacing: '-0.055em',
                             fontWeight: 700,
                         }}
                     >
-                        오늘의
-                        <br />
-                        운동.
+                        {program?.title || '오늘의 운동'}
                     </Typography>
-                    <Typography variant="body1" color="text.secondary" sx={{ mt: 2, maxWidth: 460, fontSize: '1.05rem' }}>
-                        {xaiOn
-                            ? 'AI가 고른 오늘의 WOD입니다. 닉네임·사진·체지방은 보내지 않습니다.'
-                            : '지금은 후보 중에서 고릅니다. AI 추천은 동의한 뒤에만 켜집니다.'}
+                    <Typography sx={{ mt: 2.5, maxWidth: 480, fontSize: '1.15rem', color: '#aeaeb2', lineHeight: 1.5 }}>
+                        {assignment?.ai_rationale
+                            || (xaiOn
+                                ? 'AI가 고른 오늘의 WOD입니다. 닉네임·사진·체지방은 보내지 않습니다.'
+                                : '지금은 후보 중에서 고릅니다. AI 추천은 동의한 뒤에만 켜집니다.')}
                     </Typography>
+                    {meta.length > 0 && (
+                        <Typography sx={{ mt: 2, color: '#f5f5f7', fontSize: '1.05rem' }}>
+                            {meta.join('  ·  ')}
+                        </Typography>
+                    )}
                     <Button
                         variant="text"
                         onClick={() => {
@@ -241,7 +246,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                             }
                             setConsentOpen(true);
                         }}
-                        sx={{ mt: 0.5, px: 0, minHeight: 44 }}
+                        sx={{ mt: 1, px: 0, minHeight: 44, color: '#0a84ff' }}
                     >
                         {xaiOn ? '동의 철회' : 'AI 추천 동의'}
                     </Button>
@@ -260,67 +265,46 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                         </Alert>
                     )}
 
-                    <Card className="wb-rise" sx={{ mt: 4, animationDelay: '70ms' }}>
-                        <CardContent sx={{ p: { xs: 2.5, sm: 4 } }}>
-                            <Typography variant="overline" color="primary" sx={{ letterSpacing: '0.16em' }}>
-                                {completed ? '완료' : skipped ? '건너뜀' : '오늘의 WOD'}
-                            </Typography>
-                            <Typography
-                                variant="h2"
-                                component="h2"
-                                sx={{
-                                    mt: 1,
-                                    fontSize: { xs: '1.85rem', sm: '2.35rem' },
-                                    lineHeight: 1.15,
-                                    letterSpacing: '-0.03em',
-                                }}
-                            >
-                                {program?.title || '추천 후보 부족'}
-                            </Typography>
-                            {meta.length > 0 && (
-                                <Typography variant="body1" color="text.secondary" sx={{ mt: 1.5 }}>
-                                    {meta.join('  ·  ')}
-                                </Typography>
-                            )}
-                            {assignment?.ai_rationale && (
-                                <Typography variant="body1" sx={{ mt: 2.5, maxWidth: 560, lineHeight: 1.6 }}>
-                                    {assignment.ai_rationale}
-                                </Typography>
-                            )}
-                            <Button
-                                variant="contained"
-                                size="large"
-                                fullWidth
-                                startIcon={<PlayArrowIcon />}
-                                disabled={!program?.id || completed}
-                                onClick={handleStart}
-                                sx={{ mt: 3.5, minHeight: 56, fontSize: '1.05rem', fontWeight: 700 }}
-                            >
-                                {completed ? '오늘 운동 완료' : '시작하기'}
-                            </Button>
-                            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 1 }}>
-                                <Button
-                                    variant="text"
-                                    startIcon={<RefreshIcon />}
-                                    onClick={handleRefresh}
-                                    disabled={refreshLeft <= 0 || refreshing || completed}
-                                    sx={{ minHeight: 44 }}
-                                >
-                                    {refreshing ? '추천 중…' : `다른 추천 (${refreshLeft})`}
-                                </Button>
-                                <Button
-                                    variant="text"
-                                    color="warning"
-                                    startIcon={<SkipNextIcon />}
-                                    onClick={handleSkip}
-                                    disabled={completed || skipped}
-                                    sx={{ minHeight: 44 }}
-                                >
-                                    건너뛰기
-                                </Button>
-                            </Stack>
-                        </CardContent>
-                    </Card>
+                    <Button
+                        variant="contained"
+                        size="large"
+                        startIcon={<PlayArrowIcon />}
+                        disabled={!program?.id || completed}
+                        onClick={handleStart}
+                        sx={{
+                            mt: 4,
+                            minHeight: 60,
+                            px: 4,
+                            fontSize: '1.15rem',
+                            fontWeight: 700,
+                            bgcolor: '#0a84ff',
+                            color: '#fff',
+                            borderRadius: 999,
+                            '&:hover': { bgcolor: '#0071e3' },
+                        }}
+                    >
+                        {completed ? '오늘 운동 완료' : '시작하기'}
+                    </Button>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 1 }}>
+                        <Button
+                            variant="text"
+                            startIcon={<RefreshIcon />}
+                            onClick={handleRefresh}
+                            disabled={refreshLeft <= 0 || refreshing || completed}
+                            sx={{ minHeight: 44, color: '#f5f5f7' }}
+                        >
+                            {refreshing ? '추천 중…' : `다른 추천 (${refreshLeft})`}
+                        </Button>
+                        <Button
+                            variant="text"
+                            startIcon={<SkipNextIcon />}
+                            onClick={handleSkip}
+                            disabled={completed || skipped}
+                            sx={{ minHeight: 44, color: '#ff9f0a' }}
+                        >
+                            건너뛰기
+                        </Button>
+                    </Stack>
 
                     {assignment?.completed_at && (
                         <Alert severity="success" sx={{ mt: 2 }}>
@@ -329,29 +313,28 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                     )}
                 </Box>
 
-                <Stack spacing={3} className="wb-rise" sx={{ animationDelay: '120ms', pt: { md: 8 } }}>
-                    <Card>
-                        <CardContent sx={{ p: 3 }}>
+                <Stack spacing={4} className="wb-rise" sx={{ animationDelay: '90ms', pt: { md: 10 } }}>
+                    <Box>
                             <Stack direction="row" spacing={2.5} alignItems="center">
                                 <Box
                                     role="img"
                                     aria-label={`이번 주 ${activeDays}일 운동`}
-                                    sx={(theme) => ({
-                                        width: 92,
-                                        height: 92,
+                                    sx={{
+                                        width: 108,
+                                        height: 108,
                                         borderRadius: '50%',
-                                        background: `conic-gradient(${theme.palette.primary.main} ${ring}deg, ${theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)'} 0)`,
+                                        background: `conic-gradient(#0a84ff ${ring}deg, rgba(255,255,255,0.14) 0)`,
                                         display: 'grid',
                                         placeItems: 'center',
                                         flexShrink: 0,
-                                    })}
+                                    }}
                                 >
                                     <Box
                                         sx={{
                                             width: 68,
                                             height: 68,
                                             borderRadius: '50%',
-                                            bgcolor: 'background.paper',
+                                            bgcolor: '#070707',
                                             display: 'grid',
                                             placeItems: 'center',
                                             textAlign: 'center',
@@ -359,21 +342,21 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                                         }}
                                     >
                                         <Box>
-                                            <Typography sx={{ fontWeight: 700, letterSpacing: '-0.04em', fontSize: '1.35rem', lineHeight: 1 }}>
+                                            <Typography sx={{ fontWeight: 700, letterSpacing: '-0.04em', fontSize: '1.5rem', lineHeight: 1, color: '#f5f5f7' }}>
                                                 {activeDays}
                                             </Typography>
-                                            <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1 }}>
+                                            <Typography variant="caption" sx={{ lineHeight: 1, color: '#8e8e93' }}>
                                                 / 7
                                             </Typography>
                                         </Box>
                                     </Box>
                                 </Box>
                                 <Box>
-                                    <Typography variant="overline" color="text.secondary">이번 주</Typography>
-                                    <Typography sx={{ fontSize: '1.65rem', fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.1 }}>
+                                    <Typography sx={{ fontSize: '0.75rem', letterSpacing: '0.14em', fontWeight: 700, color: '#8e8e93' }}>이번 주</Typography>
+                                    <Typography sx={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.045em', lineHeight: 1.05, color: '#f5f5f7' }}>
                                         {streak}일 연속
                                     </Typography>
-                                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                                    <Typography variant="body2" sx={{ mt: 0.5, color: '#aeaeb2' }}>
                                         {totalWorkouts == null ? '기록을 불러오는 중' : `누적 ${totalWorkouts}회`}
                                     </Typography>
                                 </Box>
@@ -387,38 +370,36 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                                                 height: 28,
                                                 mx: 'auto',
                                                 borderRadius: 1,
-                                                bgcolor: day.count > 0 ? 'primary.main' : 'action.hover',
-                                                color: day.count > 0 ? 'primary.contrastText' : 'text.secondary',
+                                                bgcolor: day.count > 0 ? '#f5f5f7' : 'rgba(255,255,255,0.08)',
+                                                color: day.count > 0 ? '#111' : '#8e8e93',
                                                 display: 'grid',
                                                 placeItems: 'center',
                                                 fontSize: '0.75rem',
                                                 fontWeight: 700,
                                                 outline: day.isToday ? '2px solid' : 'none',
-                                                outlineColor: 'text.primary',
+                                                outlineColor: '#f5f5f7',
                                                 outlineOffset: 2,
                                             }}
                                         >
                                             {day.count > 0 ? day.count : ''}
                                         </Box>
-                                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
+                                        <Typography variant="caption" sx={{ display: 'block', mt: 0.75, color: '#8e8e93' }}>
                                             {day.label}
                                         </Typography>
                                     </Box>
                                 ))}
                             </Stack>
-                        </CardContent>
-                    </Card>
+                    </Box>
 
-                    <Card>
-                        <CardContent sx={{ p: 3 }}>
+                    <Box sx={{ borderTop: '1px solid rgba(255,255,255,0.12)', pt: 2.5 }}>
                             <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ mb: 1.5 }}>
-                                <Typography variant="h6">최근 기록</Typography>
-                                <Button size="small" onClick={() => navigate('/history')} sx={{ minHeight: 44 }}>
+                                <Typography variant="h6" sx={{ color: '#f5f5f7' }}>최근 기록</Typography>
+                                <Button size="small" onClick={() => navigate('/history')} sx={{ minHeight: 44, color: '#0a84ff' }}>
                                     전체
                                 </Button>
                             </Stack>
                             {recent.length === 0 ? (
-                                <Typography variant="body2" color="text.secondary">
+                                <Typography variant="body2" sx={{ color: '#aeaeb2' }}>
                                     아직 기록이 없습니다. 오늘 운동을 마치면 여기에 쌓입니다.
                                 </Typography>
                             ) : (
@@ -426,24 +407,23 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                                     {recent.map((record) => (
                                         <Stack key={record.id} direction="row" justifyContent="space-between" alignItems="baseline" spacing={2}>
                                             <Box sx={{ minWidth: 0 }}>
-                                                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em' }} noWrap>
+                                                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em', color: '#f5f5f7' }} noWrap>
                                                     {record.program_title || '운동'}
                                                 </Typography>
-                                                <Typography variant="caption" color="text.secondary">
+                                                <Typography variant="caption" sx={{ color: '#8e8e93' }}>
                                                     {formatDate(record.completed_at)}
                                                 </Typography>
                                             </Box>
-                                            <Typography sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 650, flexShrink: 0 }}>
+                                            <Typography sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 650, flexShrink: 0, color: '#f5f5f7' }}>
                                                 {formatTime(record.completion_time)}
                                             </Typography>
                                         </Stack>
                                     ))}
                                 </Stack>
                             )}
-                        </CardContent>
-                    </Card>
+                    </Box>
 
-                    <Button variant="text" onClick={goPreferences} sx={{ alignSelf: 'flex-start', px: 0, minHeight: 44 }}>
+                    <Button variant="text" onClick={goPreferences} sx={{ alignSelf: 'flex-start', px: 0, minHeight: 44, color: '#aeaeb2' }}>
                         선호도 설정
                     </Button>
                 </Stack>

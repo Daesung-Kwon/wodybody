@@ -179,8 +179,11 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                         },
                     paper: {
                         sx: {
-                            width: 320,
-                            backgroundColor: 'background.paper',
+                            width: 340,
+                            backgroundColor: '#111113',
+                            color: '#f5f5f7',
+                            '& .MuiListItemIcon-root': { color: '#f5f5f7' },
+                            '& .MuiListItemText-primary': { color: '#f5f5f7' },
                         },
                     },
                 }}
@@ -207,10 +210,10 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                             {user.name.charAt(0)}
                         </Avatar>
                         <Box>
-                            <Typography variant="h6">
-                                {user.name}님
+                            <Typography sx={{ fontSize: '1.75rem', fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.1, color: '#f5f5f7' }}>
+                                {user.name}
                             </Typography>
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" sx={{ color: '#8e8e93' }}>
                                 크로스핏 애호가
                             </Typography>
                         </Box>

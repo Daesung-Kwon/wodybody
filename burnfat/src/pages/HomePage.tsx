@@ -30,55 +30,71 @@ export default function HomePage() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        p: 2,
+        px: 2,
+        py: 6,
       }}
     >
       <UpdateNoticeDialog />
-      <Box sx={{ width: '100%', maxWidth: 400 }}>
+      <Box sx={{ width: '100%', maxWidth: 420 }}>
         <PrivacyIncidentBanner />
-      </Box>
-      <Box sx={{ textAlign: 'center', mb: 4 }}>
-        <LocalFireDepartmentIcon sx={{ fontSize: 64, color: 'primary.main' }} />
-        <Typography variant="h4" component="h1" fontWeight={700} color="primary.main" gutterBottom>
-          BurnFat
-        </Typography>
-        <Typography variant="body1" color="text.secondary">
-          체지방 감량 다이어트 챌린지
-        </Typography>
-      </Box>
+        <Box sx={{ textAlign: 'center', mb: 3 }}>
+          <Box
+            aria-hidden
+            sx={{
+              width: 56,
+              height: 56,
+              mx: 'auto',
+              mb: 2,
+              borderRadius: 2,
+              display: 'grid',
+              placeItems: 'center',
+              bgcolor: 'primary.main',
+              color: 'primary.contrastText',
+            }}
+          >
+            <LocalFireDepartmentIcon sx={{ fontSize: 30 }} />
+          </Box>
+          <Typography variant="h4" component="h1">
+            BurnFat
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ mt: 0.5 }}>
+            체지방 감량 다이어트 챌린지
+          </Typography>
+        </Box>
 
-      <Card sx={{ maxWidth: 400, width: '100%' }}>
-        <CardContent sx={{ p: 3 }}>
-          <form onSubmit={handleJoin}>
-            <TextField
-              fullWidth
-              label="대결 코드"
-              placeholder="예: ABC123"
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              sx={{ mb: 2 }}
-              inputProps={{ style: { textTransform: 'uppercase' } }}
-            />
-            <Button type="submit" variant="contained" fullWidth size="large" disabled={!code.trim()}>
-              대결방 입장
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+        <Card>
+          <CardContent sx={{ p: 3 }}>
+            <form onSubmit={handleJoin}>
+              <TextField
+                fullWidth
+                label="대결 코드"
+                placeholder="예: ABC123"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                sx={{ mb: 2 }}
+                inputProps={{ style: { textTransform: 'uppercase' } }}
+              />
+              <Button type="submit" variant="contained" fullWidth size="large" disabled={!code.trim()}>
+                대결방 입장
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
 
-      <Button
-        variant="text"
-        color="primary"
-        sx={{ mt: 3 }}
-        onClick={() => navigate(bfPath('/create'))}
-      >
-        새 대결 만들기
-      </Button>
-      {!isBurnFatStandalone() ? (
-        <Button variant="text" color="inherit" sx={{ mt: 1 }} onClick={() => navigate('/today')}>
-          WODYBODY로
+        <Button
+          variant="outlined"
+          fullWidth
+          sx={{ mt: 2 }}
+          onClick={() => navigate(bfPath('/create'))}
+        >
+          새 대결 만들기
         </Button>
-      ) : null}
+        {!isBurnFatStandalone() ? (
+          <Button variant="text" color="inherit" fullWidth sx={{ mt: 1 }} onClick={() => navigate('/today')}>
+            WODYBODY로
+          </Button>
+        ) : null}
+      </Box>
     </Box>
   );
 }

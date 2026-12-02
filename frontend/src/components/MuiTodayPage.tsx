@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import {
     Box, Typography, Button, Stack, Card, CardContent, Chip,
-    Paper, CircularProgress, Alert, Divider,
+    Paper, CircularProgress, Alert,
 } from './common/MuiComponents';
 import {
     PlayArrow as PlayArrowIcon,
@@ -14,7 +14,6 @@ import {
 } from '@mui/icons-material';
 import { DailyAssignment } from '../types';
 import { todayApi } from '../utils/api';
-import { useTheme } from '../theme/ThemeProvider';
 import MuiWorkoutTimer from './MuiWorkoutTimer';
 import XaiTransferConsentDialog from '@burnfat/components/XaiTransferConsentDialog';
 import {
@@ -46,7 +45,6 @@ const formatTime = (seconds: number): string => {
 };
 
 const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
-    const { isDarkMode } = useTheme();
     const [assignment, setAssignment] = useState<DailyAssignment | null>(null);
     const [busy, setBusy] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
@@ -147,43 +145,51 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
 
     return (
         <Box sx={{ maxWidth: 720, mx: 'auto', p: { xs: 2, md: 3 } }}>
-            <Stack direction="row" alignItems="baseline" justifyContent="space-between" sx={{ mb: 1 }}>
-                <Typography variant="overline" color="text.secondary">
-                    {formatDate(assignment?.assignment_date || new Date().toISOString())}
+            <Box sx={{ mb: 2.5 }}>
+                <Typography variant="h4" component="h1">
+                    오늘의 운동
                 </Typography>
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                    {formatDate(assignment?.assignment_date || new Date().toISOString())}
+                    {' · '}
                     오늘의 PT
                 </Typography>
-            </Stack>
+            </Box>
 
-            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
-                오늘의 운동
-            </Typography>
-
-            <Alert
-                severity="info"
-                sx={{ mb: 2 }}
-                action={
-                    <Button
-                        color="inherit"
-                        size="small"
-                        onClick={() => {
-                            if (xaiOn) {
-                                clearXaiTransferConsent();
-                                setXaiOn(false);
-                                return;
-                            }
-                            setConsentOpen(true);
-                        }}
-                    >
-                        {xaiOn ? '동의 철회' : 'AI 추천 동의'}
-                    </Button>
-                }
+            <Box
+                sx={{
+                    mb: 2,
+                    p: 2,
+                    borderRadius: 2,
+                    border: '1px solid',
+                    borderColor: 'divider',
+                    bgcolor: 'background.paper',
+                    display: 'flex',
+                    flexDirection: { xs: 'column', sm: 'row' },
+                    alignItems: { xs: 'stretch', sm: 'center' },
+                    gap: 1.5,
+                }}
             >
-                {xaiOn
-                    ? 'AI가 고르는 크로스핏식 WOD에 동의했습니다. 닉네임·사진·체지방은 보내지 않습니다. 오늘 이미 고른 운동은 다른 추천을 눌러야 바뀝니다.'
-                    : '지금은 AI 없이 후보 중에서 고릅니다. AI 추천은 국외 이전 동의 후입니다.'}
-            </Alert>
+                <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>
+                    {xaiOn
+                        ? 'AI가 고르는 크로스핏식 WOD에 동의했습니다. 닉네임·사진·체지방은 보내지 않습니다. 오늘 이미 고른 운동은 다른 추천을 눌러야 바뀝니다.'
+                        : '지금은 AI 없이 후보 중에서 고릅니다. AI 추천은 국외 이전 동의 후입니다.'}
+                </Typography>
+                <Button
+                    variant="text"
+                    onClick={() => {
+                        if (xaiOn) {
+                            clearXaiTransferConsent();
+                            setXaiOn(false);
+                            return;
+                        }
+                        setConsentOpen(true);
+                    }}
+                    sx={{ alignSelf: { xs: 'flex-start', sm: 'center' }, whiteSpace: 'nowrap', minHeight: 44 }}
+                >
+                    {xaiOn ? '동의 철회' : 'AI 추천 동의'}
+                </Button>
+            </Box>
 
             {assignment && !program && (
                 <Alert
@@ -199,18 +205,8 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                 </Alert>
             )}
 
-            <Card
-                sx={{
-                    background: isDarkMode
-                        ? 'linear-gradient(135deg, rgba(25,118,210,0.18), rgba(66,165,245,0.08))'
-                        : 'linear-gradient(135deg, #e3f2fd, #ffffff)',
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    boxShadow: '0 6px 20px rgba(0,0,0,0.06)',
-                    mb: 2,
-                }}
-            >
-                <CardContent>
+            <Card sx={{ mb: 2 }}>
+                <CardContent sx={{ p: { xs: 2, sm: 3 } }}>
                     <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
                         <FitnessCenterIcon color="primary" />
                         <Typography variant="h6" sx={{ fontWeight: 700 }}>
@@ -241,7 +237,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                         <Paper
                             elevation={0}
                             sx={{
-                                p: 2, mb: 2, bgcolor: isDarkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
+                                p: 2, mb: 2, bgcolor: 'action.hover',
                                 borderRadius: 2, display: 'flex', gap: 1.5, alignItems: 'flex-start',
                             }}
                         >
@@ -252,9 +248,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                         </Paper>
                     )}
 
-                    <Divider sx={{ my: 2 }} />
-
-                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 2.5 }}>
                         <Button
                             variant="contained"
                             size="large"

@@ -7,7 +7,6 @@ import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
-import Divider from '@mui/material/Divider';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import NewReleasesIcon from '@mui/icons-material/NewReleases';
@@ -44,7 +43,7 @@ interface UpdateItem {
   icon: string;
   label: string;
   tag: '신규' | '개선' | '수정';
-  tagColor: 'success' | 'primary' | 'warning';
+  tagColor: 'success' | 'default' | 'warning';
   desc: string;
 }
 
@@ -67,14 +66,14 @@ const UPDATES: UpdateItem[] = [
     icon: '📊',
     label: '우승 산식 개선',
     tag: '개선',
-    tagColor: 'primary',
+    tagColor: 'default',
     desc: '단순 체지방 감소량 → 시작 체지방 대비 상대 감소율(%)로 변경. 시작값이 달라도 공정하게 비교합니다.',
   },
   {
     icon: '📈',
     label: '주간 그래프 개선',
     tag: '개선',
-    tagColor: 'primary',
+    tagColor: 'default',
     desc: '시작일 인증값이 그래프 기준점으로 표시됩니다. 몸무게 기록 시 체지방↔몸무게 전환 버튼도 생겼습니다.',
   },
   {
@@ -120,30 +119,42 @@ export default function UpdateNoticeDialog() {
       maxWidth="sm"
       fullWidth
       scroll="paper"
-      PaperProps={{ sx: { borderRadius: 3, mx: 2 } }}
+      PaperProps={{ sx: { mx: 2 } }}
     >
-      <DialogTitle sx={{ pb: 1 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <NewReleasesIcon sx={{ color: 'primary.main', fontSize: 26 }} />
+      <DialogTitle sx={{ pt: 3, pb: 1 }}>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Box
+            aria-hidden
+            sx={{
+              width: 36,
+              height: 36,
+              borderRadius: 1.5,
+              display: 'grid',
+              placeItems: 'center',
+              bgcolor: 'primary.main',
+              color: 'primary.contrastText',
+              flexShrink: 0,
+            }}
+          >
+            <NewReleasesIcon sx={{ fontSize: 20 }} />
+          </Box>
           <Box>
-            <Typography variant="h6" fontWeight={700} lineHeight={1.2}>
+            <Typography variant="h6" component="div">
               BurnFat 업데이트 안내
             </Typography>
-            <Typography variant="caption" color="text.secondary">
+            <Typography variant="body2" color="text.secondary">
               wodybody 서비스와 통합 · 2026년 4월
             </Typography>
           </Box>
         </Box>
       </DialogTitle>
 
-      <Divider />
-
-      <DialogContent sx={{ px: 2.5, py: 2 }}>
+      <DialogContent sx={{ px: 3, pt: 1, pb: 2 }}>
         <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          더 공정하고 스마트한 체지방 감량 챌린지를 위해 다양한 기능이 추가·개선되었습니다. 🔥
+          더 공정하고 스마트한 체지방 감량 챌린지를 위해 기능을 추가하고 다듬었습니다.
         </Typography>
 
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
           {UPDATES.map((item) => (
             <Box
               key={item.label}
@@ -151,17 +162,15 @@ export default function UpdateNoticeDialog() {
                 display: 'flex',
                 gap: 1.5,
                 p: 1.5,
-                bgcolor: 'grey.50',
+                bgcolor: 'background.default',
                 borderRadius: 2,
-                border: '1px solid',
-                borderColor: 'grey.100',
               }}
             >
-              <Typography sx={{ fontSize: 22, lineHeight: 1, pt: 0.25, flexShrink: 0 }}>
+              <Typography aria-hidden sx={{ fontSize: 22, lineHeight: 1, pt: 0.25, flexShrink: 0 }}>
                 {item.icon}
               </Typography>
               <Box sx={{ minWidth: 0 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.25, flexWrap: 'wrap' }}>
+                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5, flexWrap: 'wrap' }}>
                   <Typography variant="body2" fontWeight={600}>
                     {item.label}
                   </Typography>
@@ -169,10 +178,10 @@ export default function UpdateNoticeDialog() {
                     label={item.tag}
                     size="small"
                     color={item.tagColor}
-                    sx={{ height: 18, fontSize: '0.65rem', fontWeight: 700 }}
+                    variant={item.tagColor === 'default' ? 'outlined' : 'filled'}
                   />
                 </Box>
-                <Typography variant="caption" color="text.secondary">
+                <Typography variant="body2" color="text.secondary">
                   {item.desc}
                 </Typography>
               </Box>
@@ -181,21 +190,18 @@ export default function UpdateNoticeDialog() {
         </Box>
       </DialogContent>
 
-      <Divider />
-
-      <DialogActions sx={{ px: 2.5, py: 1.5, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+      <DialogActions sx={{ px: 3, pt: 1, pb: 2.5, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
         <FormControlLabel
           control={
             <Checkbox
-              size="small"
               checked={dontShowToday}
               onChange={(e) => setDontShowToday(e.target.checked)}
             />
           }
-          label={<Typography variant="caption" color="text.secondary">오늘 그만보기</Typography>}
-          sx={{ m: 0 }}
+          label={<Typography variant="body2" color="text.secondary">오늘 그만보기</Typography>}
+          sx={{ m: 0, minHeight: 44 }}
         />
-        <Button variant="contained" onClick={handleClose} sx={{ minWidth: 80 }}>
+        <Button variant="contained" onClick={handleClose} sx={{ minWidth: 96 }}>
           확인
         </Button>
       </DialogActions>

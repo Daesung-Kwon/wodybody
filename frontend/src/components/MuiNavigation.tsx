@@ -28,6 +28,8 @@ import {
     Timer as TimerIcon,
     TrendingUp as TrendingUpIcon,
     Info as InfoIcon,
+    DarkMode as DarkModeIcon,
+    LightMode as LightModeIcon,
 } from '@mui/icons-material';
 import { User } from '../types';
 import { useTheme } from '../theme/ThemeProvider';
@@ -80,14 +82,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
             {/* 상단 네비게이션 바 */}
             <AppBar
                 position="sticky"
-                sx={{
-                    backgroundColor: isDarkMode ? 'background.paper' : 'white',
-                    color: 'text.primary',
-                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-                    borderBottom: '1px solid',
-                    borderColor: 'divider',
-                    zIndex: 1100,
-                }}
+                sx={{ zIndex: 1100 }}
             >
                 <Toolbar sx={{ px: { xs: 2, md: 3 } }}>
                     {/* 햄버거 메뉴 */}
@@ -95,7 +90,9 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                         edge="start"
                         color="inherit"
                         onClick={toggleDrawer}
-                        sx={{ mr: 2 }}
+                        aria-label="프로필 메뉴"
+                        aria-expanded={drawerOpen}
+                        sx={{ mr: 1 }}
                     >
                         <Avatar
                             sx={{
@@ -116,7 +113,11 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                     </Box>
 
                     {/* 알림 버튼 */}
-                    <IconButton color="inherit" onClick={onNotifications}>
+                    <IconButton
+                        color="inherit"
+                        onClick={onNotifications}
+                        aria-label={unreadCount > 0 ? `알림 ${unreadCount}개` : '알림'}
+                    >
                         <Badge badgeContent={unreadCount} color="error">
                             <NotificationsIcon />
                         </Badge>
@@ -167,7 +168,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                     zIndex: 1100,
                     '& .MuiDrawer-paper': {
                         width: 280,
-                        backgroundColor: isDarkMode ? 'background.paper' : 'white',
+                        backgroundColor: 'background.paper',
                         zIndex: 1100,
                     },
                 }}
@@ -176,27 +177,28 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                 <Box
                     sx={{
                         p: 3,
-                        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                        color: 'white',
+                        borderBottom: '1px solid',
+                        borderColor: 'divider',
                     }}
                 >
                     <Stack direction="row" alignItems="center" spacing={2}>
                         <Avatar
                             sx={{
-                                width: 50,
-                                height: 50,
-                                bgcolor: 'rgba(255, 255, 255, 0.2)',
-                                fontSize: '1.5rem',
-                                fontWeight: 'bold',
+                                width: 48,
+                                height: 48,
+                                bgcolor: 'primary.main',
+                                color: 'primary.contrastText',
+                                fontSize: '1.25rem',
+                                fontWeight: 700,
                             }}
                         >
                             {user.name.charAt(0)}
                         </Avatar>
                         <Box>
-                            <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+                            <Typography variant="h6">
                                 {user.name}님
                             </Typography>
-                            <Typography variant="body2" sx={{ opacity: 0.8 }}>
+                            <Typography variant="body2" color="text.secondary">
                                 크로스핏 애호가
                             </Typography>
                         </Box>
@@ -239,8 +241,8 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                             }}
                             sx={{ px: 3, py: 1.5 }}
                         >
-                            <ListItemIcon sx={{ minWidth: 40, fontSize: '1.5rem' }}>
-                                {isDarkMode ? '☀️' : '🌙'}
+                            <ListItemIcon sx={{ minWidth: 40 }}>
+                                {isDarkMode ? <LightModeIcon /> : <DarkModeIcon />}
                             </ListItemIcon>
                             <ListItemText
                                 primary={isDarkMode ? '라이트 모드' : '다크 모드'}

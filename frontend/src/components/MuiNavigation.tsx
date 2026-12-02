@@ -84,9 +84,21 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
             {/* 상단 네비게이션 바 */}
             <AppBar
                 position="sticky"
-                sx={{ zIndex: 1100 }}
+                sx={{
+                    zIndex: 1100,
+                    backgroundColor: 'rgba(7, 7, 7, 0.78)',
+                    color: '#f5f5f7',
+                    backdropFilter: 'saturate(180%) blur(20px)',
+                    WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+                    borderBottom: '1px solid rgba(255,255,255,0.08)',
+                    '@media (prefers-reduced-transparency: reduce)': {
+                        backgroundColor: '#070707',
+                        backdropFilter: 'none',
+                        WebkitBackdropFilter: 'none',
+                    },
+                }}
             >
-                <Toolbar sx={{ px: { xs: 2, md: 3 } }}>
+                <Toolbar sx={{ px: { xs: 2, md: 3 }, minHeight: 64 }}>
                     {/* 햄버거 메뉴 */}
                     <IconButton
                         edge="start"
@@ -111,7 +123,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
 
                     {/* 브랜드 로고 */}
                     <Box sx={{ flexGrow: 1, minWidth: 0 }}>
-                        <WodyBodyLogo variant="simple" size="small" />
+                        <WodyBodyLogo variant="simple" size="small" onDark />
                     </Box>
 
                     {/* 알림 버튼 */}
@@ -121,7 +133,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                         aria-label={unreadCount > 0 ? `알림 ${unreadCount}개` : '알림'}
                     >
                         <Badge badgeContent={unreadCount} color="error">
-                            <NotificationsIcon />
+                            <NotificationsIcon sx={{ color: '#f5f5f7' }} />
                         </Badge>
                     </IconButton>
                 </Toolbar>
@@ -140,18 +152,25 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                         {menuItems.map((item) => (
                             <Button
                                 key={item.id}
-                                variant={currentPage === item.id ? 'contained' : 'text'}
+                                variant="text"
                                 onClick={() => onPageChange(item.id)}
                                 startIcon={item.icon}
+                                aria-current={currentPage === item.id ? 'page' : undefined}
                                 sx={{
                                     minWidth: 'auto',
+                                    minHeight: 44,
                                     px: 2,
                                     py: 1,
-                                    borderRadius: 2,
+                                    borderRadius: 999,
                                     textTransform: 'none',
-                                    fontWeight: currentPage === item.id ? 600 : 500,
+                                    fontWeight: currentPage === item.id ? 700 : 500,
                                     whiteSpace: 'nowrap',
                                     flexShrink: 0,
+                                    color: currentPage === item.id ? '#f5f5f7' : 'rgba(245,245,247,0.62)',
+                                    bgcolor: currentPage === item.id ? 'rgba(10,132,255,0.28)' : 'transparent',
+                                    '&:hover': {
+                                        bgcolor: currentPage === item.id ? 'rgba(10,132,255,0.36)' : 'rgba(255,255,255,0.06)',
+                                    },
                                 }}
                             >
                                 {item.label}

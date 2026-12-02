@@ -193,7 +193,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
     }
 
     return (
-        <Box sx={{ bgcolor: '#070707', color: '#f5f5f7', minHeight: '70vh' }}>
+        <Box sx={{ bgcolor: '#070707', color: '#f5f5f7', minHeight: 'calc(100dvh - 128px)' }}>
             <Box
                 className="wb-rise"
                 sx={{
@@ -225,36 +225,11 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                     >
                         {program?.title || '오늘의 운동'}
                     </Typography>
-                    <Typography sx={{ mt: 2.5, maxWidth: 480, fontSize: '1.15rem', color: '#aeaeb2', lineHeight: 1.5 }}>
-                        {assignment?.ai_rationale
-                            || (xaiOn
-                                ? 'AI가 고른 오늘의 WOD입니다. 닉네임·사진·체지방은 보내지 않습니다.'
-                                : '지금은 후보 중에서 고릅니다. AI 추천은 동의한 뒤에만 켜집니다.')}
-                    </Typography>
-                    {meta.length > 0 && (
-                        <Typography sx={{ mt: 2, color: '#f5f5f7', fontSize: '1.05rem' }}>
-                            {meta.join('  ·  ')}
-                        </Typography>
-                    )}
-                    <Button
-                        variant="text"
-                        onClick={() => {
-                            if (xaiOn) {
-                                clearXaiTransferConsent();
-                                setXaiOn(false);
-                                return;
-                            }
-                            setConsentOpen(true);
-                        }}
-                        sx={{ mt: 1, px: 0, minHeight: 44, color: '#0a84ff' }}
-                    >
-                        {xaiOn ? '동의 철회' : 'AI 추천 동의'}
-                    </Button>
 
                     {assignment && !program && (
                         <Alert
                             severity="info"
-                            sx={{ mt: 2 }}
+                            sx={{ mt: 3 }}
                             action={
                                 <Button color="inherit" size="small" onClick={goPreferences}>
                                     선호 입력
@@ -265,46 +240,93 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                         </Alert>
                     )}
 
-                    <Button
-                        variant="contained"
-                        size="large"
-                        startIcon={<PlayArrowIcon />}
-                        disabled={!program?.id || completed}
-                        onClick={handleStart}
+                    <Box
+                        className="wb-rise"
                         sx={{
                             mt: 4,
-                            minHeight: 60,
-                            px: 4,
-                            fontSize: '1.15rem',
-                            fontWeight: 700,
-                            bgcolor: '#0a84ff',
-                            color: '#fff',
-                            borderRadius: 999,
-                            '&:hover': { bgcolor: '#0071e3' },
+                            animationDelay: '70ms',
+                            bgcolor: '#161618',
+                            border: '1px solid rgba(255,255,255,0.12)',
+                            borderRadius: '24px',
+                            p: { xs: 2.5, sm: 4 },
                         }}
                     >
-                        {completed ? '오늘 운동 완료' : '시작하기'}
-                    </Button>
-                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 1 }}>
+                        <Typography sx={{ letterSpacing: '0.16em', fontSize: '0.75rem', fontWeight: 700, color: '#0a84ff' }}>
+                            {completed ? '완료' : skipped ? '건너뜀' : '오늘의 WOD'}
+                        </Typography>
+                        {meta.length > 0 && (
+                            <Typography sx={{ mt: 1.5, color: '#f5f5f7', fontSize: '1.05rem' }}>
+                                {meta.join('  ·  ')}
+                            </Typography>
+                        )}
+                        <Typography sx={{ mt: 2, maxWidth: 560, fontSize: '1.15rem', color: '#aeaeb2', lineHeight: 1.55 }}>
+                            {assignment?.ai_rationale
+                                || (xaiOn
+                                    ? 'AI가 고른 오늘의 WOD입니다. 닉네임·사진·체지방은 보내지 않습니다.'
+                                    : '지금은 후보 중에서 고릅니다. AI 추천은 동의한 뒤에만 켜집니다.')}
+                        </Typography>
                         <Button
                             variant="text"
-                            startIcon={<RefreshIcon />}
-                            onClick={handleRefresh}
-                            disabled={refreshLeft <= 0 || refreshing || completed}
-                            sx={{ minHeight: 44, color: '#f5f5f7' }}
+                            onClick={() => {
+                                if (xaiOn) {
+                                    clearXaiTransferConsent();
+                                    setXaiOn(false);
+                                    return;
+                                }
+                                setConsentOpen(true);
+                            }}
+                            sx={{
+                                mt: 3,
+                                px: 0,
+                                minHeight: 44,
+                                display: 'flex',
+                                justifyContent: 'flex-start',
+                                color: '#0a84ff',
+                            }}
                         >
-                            {refreshing ? '추천 중…' : `다른 추천 (${refreshLeft})`}
+                            {xaiOn ? '동의 철회' : 'AI 추천 동의'}
                         </Button>
                         <Button
-                            variant="text"
-                            startIcon={<SkipNextIcon />}
-                            onClick={handleSkip}
-                            disabled={completed || skipped}
-                            sx={{ minHeight: 44, color: '#ff9f0a' }}
+                            variant="contained"
+                            size="large"
+                            fullWidth
+                            startIcon={<PlayArrowIcon />}
+                            disabled={!program?.id || completed}
+                            onClick={handleStart}
+                            sx={{
+                                mt: 1.5,
+                                minHeight: 56,
+                                fontSize: '1.15rem',
+                                fontWeight: 700,
+                                bgcolor: '#0a84ff',
+                                color: '#fff',
+                                borderRadius: 999,
+                                '&:hover': { bgcolor: '#0071e3' },
+                            }}
                         >
-                            건너뛰기
+                            {completed ? '오늘 운동 완료' : '시작하기'}
                         </Button>
-                    </Stack>
+                        <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 1 }}>
+                            <Button
+                                variant="text"
+                                startIcon={<RefreshIcon />}
+                                onClick={handleRefresh}
+                                disabled={refreshLeft <= 0 || refreshing || completed}
+                                sx={{ minHeight: 44, color: '#f5f5f7', justifyContent: 'flex-start' }}
+                            >
+                                {refreshing ? '추천 중…' : `다른 추천 (${refreshLeft})`}
+                            </Button>
+                            <Button
+                                variant="text"
+                                startIcon={<SkipNextIcon />}
+                                onClick={handleSkip}
+                                disabled={completed || skipped}
+                                sx={{ minHeight: 44, color: '#ff9f0a', justifyContent: 'flex-start' }}
+                            >
+                                건너뛰기
+                            </Button>
+                        </Stack>
+                    </Box>
 
                     {assignment?.completed_at && (
                         <Alert severity="success" sx={{ mt: 2 }}>
@@ -313,8 +335,15 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                     )}
                 </Box>
 
-                <Stack spacing={4} className="wb-rise" sx={{ animationDelay: '90ms', pt: { md: 10 } }}>
-                    <Box>
+                <Stack spacing={2.5} className="wb-rise" sx={{ animationDelay: '120ms' }}>
+                    <Box
+                        sx={{
+                            bgcolor: '#161618',
+                            border: '1px solid rgba(255,255,255,0.12)',
+                            borderRadius: '24px',
+                            p: { xs: 2.5, sm: 3 },
+                        }}
+                    >
                             <Stack direction="row" spacing={2.5} alignItems="center">
                                 <Box
                                     role="img"
@@ -334,7 +363,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                                             width: 68,
                                             height: 68,
                                             borderRadius: '50%',
-                                            bgcolor: '#070707',
+                                            bgcolor: '#161618',
                                             display: 'grid',
                                             placeItems: 'center',
                                             textAlign: 'center',
@@ -391,7 +420,14 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                             </Stack>
                     </Box>
 
-                    <Box sx={{ borderTop: '1px solid rgba(255,255,255,0.12)', pt: 2.5 }}>
+                    <Box
+                        sx={{
+                            bgcolor: '#161618',
+                            border: '1px solid rgba(255,255,255,0.12)',
+                            borderRadius: '24px',
+                            p: { xs: 2.5, sm: 3 },
+                        }}
+                    >
                             <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ mb: 1.5 }}>
                                 <Typography variant="h6" sx={{ color: '#f5f5f7' }}>최근 기록</Typography>
                                 <Button size="small" onClick={() => navigate('/history')} sx={{ minHeight: 44, color: '#0a84ff' }}>

@@ -4,7 +4,7 @@
   "outputDirectory": "dist",
   "installCommand": "npm ci",
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
-  "ignoreCommand": "git diff --quiet ${VERCEL_GIT_PREVIOUS_SHA:-HEAD^} HEAD -- . ../burnfat/src",
+  "ignoreCommand": "sh -c 'prev=\"${VERCEL_GIT_PREVIOUS_SHA:-HEAD^}\"; if git cat-file -e \"$prev^{commit}\" 2>/dev/null; then git diff --quiet \"$prev\" HEAD -- . ../burnfat/src; else exit 1; fi'",
   "git": {
     "deploymentEnabled": { "frontend": false, "backend": false, "develop": false, "gh-pages": false }
   }

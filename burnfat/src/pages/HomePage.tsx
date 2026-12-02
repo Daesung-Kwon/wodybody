@@ -19,64 +19,65 @@ export default function HomePage() {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
+    <Box
+      sx={{
+        minHeight: '100vh',
+        display: 'grid',
+        gridTemplateColumns: { xs: '1fr', md: '1.15fr 0.85fr' },
+        bgcolor: '#f5f5f7',
+      }}
+    >
       <UpdateNoticeDialog />
       <Box
         className="wb-rise"
         sx={{
-          maxWidth: 1120,
-          mx: 'auto',
-          px: { xs: 2, md: 6 },
-          py: { xs: 5, md: 10 },
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.15fr) minmax(320px, 0.85fr)' },
-          gap: { xs: 4, md: 8 },
-          alignItems: 'end',
+          bgcolor: '#070707',
+          color: '#f5f5f7',
+          px: { xs: 3, md: 7 },
+          py: { xs: 6, md: 8 },
+          minHeight: { xs: 'auto', md: '100vh' },
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'flex-end',
         }}
       >
-        <Box>
-          <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: '0.18em' }}>
-            WODYBODY
-          </Typography>
-          <Typography
-            variant="h1"
-            component="h1"
-            sx={{
-              mt: 1,
-              fontSize: { xs: '4.25rem', md: '7rem' },
-              lineHeight: 0.88,
-              letterSpacing: '-0.055em',
-              fontWeight: 700,
-            }}
-          >
-            Burn
-            <br />
-            Fat.
-          </Typography>
-          <Typography variant="h6" component="p" color="text.secondary" sx={{ mt: 3, maxWidth: 420, fontWeight: 500 }}>
-            지인들과 체지방을 겨루는 한 달. 코드만 있으면 들어갑니다.
-          </Typography>
-          <Box sx={{ mt: 4, maxWidth: 520 }}>
-            <PrivacyIncidentBanner />
-          </Box>
-        </Box>
-
-        <Box
-          className="wb-rise"
-          component="form"
-          onSubmit={handleJoin}
+        <Typography sx={{ letterSpacing: '0.2em', fontSize: '0.75rem', fontWeight: 700, color: '#8e8e93' }}>
+          WODYBODY
+        </Typography>
+        <Typography
+          component="h1"
           sx={{
-            animationDelay: '80ms',
-            bgcolor: 'background.paper',
-            border: '1px solid',
-            borderColor: 'divider',
-            borderRadius: 3,
-            p: { xs: 2.5, sm: 4 },
+            mt: 2,
+            fontSize: { xs: '5.2rem', md: '8.5rem' },
+            lineHeight: 0.84,
+            letterSpacing: '-0.06em',
+            fontWeight: 700,
           }}
         >
-          <Typography variant="h5" component="h2" sx={{ letterSpacing: '-0.03em', mb: 2 }}>
-            대결방 입장
-          </Typography>
+          Burn
+          <br />
+          Fat.
+        </Typography>
+        <Typography sx={{ mt: 3, maxWidth: 420, fontSize: '1.25rem', color: '#aeaeb2', lineHeight: 1.45 }}>
+          지인들과 체지방을 겨루는 한 달. 코드만 있으면 그 방에 들어갑니다.
+        </Typography>
+      </Box>
+
+      <Box
+        className="wb-rise"
+        sx={{
+          animationDelay: '80ms',
+          px: { xs: 3, md: 6 },
+          py: { xs: 5, md: 8 },
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
+        }}
+      >
+        <Typography component="h2" sx={{ fontSize: '2rem', fontWeight: 700, letterSpacing: '-0.04em' }}>
+          대결방 입장
+        </Typography>
+        <Box component="form" onSubmit={handleJoin} sx={{ mt: 3 }}>
           <TextField
             fullWidth
             label="대결 코드"
@@ -84,24 +85,36 @@ export default function HomePage() {
             value={code}
             onChange={(e) => setCode(e.target.value)}
             sx={{ mb: 2 }}
-            inputProps={{ style: { textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 650 } }}
+            inputProps={{ style: { textTransform: 'uppercase', letterSpacing: '0.12em', fontSize: '1.25rem', fontWeight: 700 } }}
           />
-          <Button type="submit" variant="contained" fullWidth size="large" disabled={!code.trim()} sx={{ minHeight: 56 }}>
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            disabled={!code.trim()}
+            sx={{
+              minHeight: 60,
+              borderRadius: 999,
+              fontSize: '1.1rem',
+              fontWeight: 700,
+              bgcolor: '#30d158',
+              color: '#052e16',
+              '&:hover': { bgcolor: '#28c04e' },
+            }}
+          >
             입장하기
           </Button>
-          <Button
-            variant="text"
-            fullWidth
-            sx={{ mt: 1, minHeight: 44 }}
-            onClick={() => navigate(bfPath('/create'))}
-          >
-            새 대결 만들기
+        </Box>
+        <Button variant="text" sx={{ mt: 1, minHeight: 44, alignSelf: 'flex-start', px: 0 }} onClick={() => navigate(bfPath('/create'))}>
+          새 대결 만들기
+        </Button>
+        {!isBurnFatStandalone() ? (
+          <Button variant="text" color="inherit" sx={{ minHeight: 44, alignSelf: 'flex-start', px: 0 }} onClick={() => navigate('/today')}>
+            WODYBODY로
           </Button>
-          {!isBurnFatStandalone() ? (
-            <Button variant="text" color="inherit" fullWidth sx={{ minHeight: 44 }} onClick={() => navigate('/today')}>
-              WODYBODY로
-            </Button>
-          ) : null}
+        ) : null}
+        <Box sx={{ mt: 4 }}>
+          <PrivacyIncidentBanner />
         </Box>
       </Box>
     </Box>

@@ -8,11 +8,14 @@ interface WodyBodyLogoProps {
     variant?: 'simple' | 'detailed' | 'icon-only';
     size?: 'small' | 'medium' | 'large';
     color?: 'primary' | 'secondary' | 'inherit';
+    /** 어두운 바 위에서는 테마와 상관없이 밝은 로고를 쓴다. */
+    onDark?: boolean;
 }
 
 const WodyBodyLogo: React.FC<WodyBodyLogoProps> = ({
     variant = 'simple',
     size = 'medium',
+    onDark = false,
 }) => {
     const { isDarkMode } = useTheme();
 
@@ -28,7 +31,7 @@ const WodyBodyLogo: React.FC<WodyBodyLogoProps> = ({
     };
 
     // 로고 이미지 경로 (번들 import 사용: 안정적 캐싱/경로 처리)
-    const logoSrc = isDarkMode ? logoDark : logoLight;
+    const logoSrc = onDark || isDarkMode ? logoDark : logoLight;
 
     const sizeStyles = getSizeStyles();
 

@@ -121,23 +121,25 @@ export default function UpdateNoticeDialog() {
       scroll="paper"
       slotProps={{
         transition: { timeout: reduceMotion ? 0 : 280 },
-        paper: { className: 'bf-sheet', sx: { mx: 2 } },
+        paper: {
+          className: 'bf-sheet',
+          sx: { mx: 2, bgcolor: '#141416', color: '#f5f5f7' },
+        },
       }}
     >
       <DialogTitle sx={{ pt: 4, px: 3, pb: 0 }}>
-        <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: '0.16em' }}>
+        <Typography sx={{ letterSpacing: '0.16em', fontSize: '0.75rem', fontWeight: 700, color: '#8e8e93' }}>
           2026년 4월
         </Typography>
         <Typography
-          variant="h4"
           component="div"
-          sx={{ mt: 0.5, letterSpacing: '-0.04em', fontSize: { xs: '2rem', sm: '2.4rem' }, lineHeight: 1.05 }}
+          sx={{ mt: 1, letterSpacing: '-0.05em', fontSize: { xs: '2.4rem', sm: '3rem' }, lineHeight: 0.95, fontWeight: 700, color: '#f5f5f7' }}
         >
           무엇이
           <br />
           바뀌었나.
         </Typography>
-        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+        <Typography variant="body2" sx={{ mt: 2, color: '#aeaeb2' }}>
           wodybody와 한 서비스가 되었습니다. 공정한 순위와 주간 기록이 들어왔습니다.
         </Typography>
       </DialogTitle>
@@ -150,22 +152,21 @@ export default function UpdateNoticeDialog() {
               sx={{
                 py: 1.75,
                 borderTop: index === 0 ? 'none' : '1px solid',
-                borderColor: 'divider',
+                borderColor: 'rgba(255,255,255,0.12)',
               }}
             >
               <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2 }}>
-                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em' }}>
+                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em', color: '#f5f5f7' }}>
                   {item.label}
                 </Typography>
                 <Typography
                   variant="caption"
-                  color={item.tag === '신규' ? 'primary' : 'text.secondary'}
-                  sx={{ flexShrink: 0, fontWeight: 700, letterSpacing: '0.04em' }}
+                  sx={{ flexShrink: 0, fontWeight: 700, letterSpacing: '0.04em', color: item.tag === '신규' ? '#30d158' : '#8e8e93' }}
                 >
                   {item.tag}
                 </Typography>
               </Box>
-              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+              <Typography variant="body2" sx={{ mt: 0.5, color: '#aeaeb2' }}>
                 {item.desc}
               </Typography>
             </Box>
@@ -179,12 +180,17 @@ export default function UpdateNoticeDialog() {
             <Checkbox
               checked={dontShowToday}
               onChange={(e) => setDontShowToday(e.target.checked)}
+              sx={{ color: '#aeaeb2', '&.Mui-checked': { color: '#30d158' } }}
             />
           }
-          label={<Typography variant="body2" color="text.secondary">오늘 그만보기</Typography>}
+          label={<Typography variant="body2" sx={{ color: '#aeaeb2' }}>오늘 그만보기</Typography>}
           sx={{ m: 0, minHeight: 44 }}
         />
-        <Button variant="contained" onClick={handleClose} sx={{ minWidth: 96 }}>
+        <Button
+          variant="contained"
+          onClick={handleClose}
+          sx={{ minWidth: 96, bgcolor: '#f5f5f7', color: '#111', '&:hover': { bgcolor: '#fff' } }}
+        >
           확인
         </Button>
       </DialogActions>

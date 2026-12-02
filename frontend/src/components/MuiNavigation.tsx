@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import {
     AppBar,
     Toolbar,
@@ -56,6 +57,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
     unreadCount,
 }) => {
     const { isDarkMode, toggleTheme } = useTheme();
+    const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
     const [drawerOpen, setDrawerOpen] = useState(false);
 
     const toggleDrawer = () => {
@@ -164,12 +166,22 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                 anchor="left"
                 open={drawerOpen}
                 onClose={toggleDrawer}
-                sx={{
-                    zIndex: 1100,
-                    '& .MuiDrawer-paper': {
-                        width: 280,
-                        backgroundColor: 'background.paper',
-                        zIndex: 1100,
+                sx={{ zIndex: 1100 }}
+                slotProps={{
+                    transition: reduceMotion
+                        ? { timeout: 0 }
+                        : {
+                            easing: {
+                                enter: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                exit: 'cubic-bezier(0.4, 0, 1, 1)',
+                            },
+                            timeout: { enter: 420, exit: 240 },
+                        },
+                    paper: {
+                        sx: {
+                            width: 320,
+                            backgroundColor: 'background.paper',
+                        },
                     },
                 }}
             >

@@ -30,7 +30,7 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
           boxShadow: 'none',
           transition: `transform ${press.duration} ease-out, background-color 160ms ease`,
           '&:hover': { boxShadow: 'none' },
-          '&:active': { transform: press.transform },
+          '&:active': { transform: press.transform, opacity: 0.92 },
           '@media (prefers-reduced-motion: reduce)': {
             transition: 'none',
             '&:active': { transform: 'none' },

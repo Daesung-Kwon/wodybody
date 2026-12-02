@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
@@ -6,10 +7,8 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Chip from '@mui/material/Chip';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import NewReleasesIcon from '@mui/icons-material/NewReleases';
 
 const NOTICE_VERSION = '2026-04-23-v2'; // 공지 버전 — 내용 바뀌면 여기 변경
 const STORAGE_KEY = 'bf_update_notice_dismissed';
@@ -100,6 +99,7 @@ const UPDATES: UpdateItem[] = [
 ];
 
 export default function UpdateNoticeDialog() {
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [open, setOpen] = useState(false);
   const [dontShowToday, setDontShowToday] = useState(false);
 
@@ -119,72 +119,55 @@ export default function UpdateNoticeDialog() {
       maxWidth="sm"
       fullWidth
       scroll="paper"
-      PaperProps={{ sx: { mx: 2 } }}
+      slotProps={{
+        transition: { timeout: reduceMotion ? 0 : 280 },
+        paper: { className: 'bf-sheet', sx: { mx: 2 } },
+      }}
     >
-      <DialogTitle sx={{ pt: 3, pb: 1 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          <Box
-            aria-hidden
-            sx={{
-              width: 36,
-              height: 36,
-              borderRadius: 1.5,
-              display: 'grid',
-              placeItems: 'center',
-              bgcolor: 'primary.main',
-              color: 'primary.contrastText',
-              flexShrink: 0,
-            }}
-          >
-            <NewReleasesIcon sx={{ fontSize: 20 }} />
-          </Box>
-          <Box>
-            <Typography variant="h6" component="div">
-              BurnFat 업데이트 안내
-            </Typography>
-            <Typography variant="body2" color="text.secondary">
-              wodybody 서비스와 통합 · 2026년 4월
-            </Typography>
-          </Box>
-        </Box>
+      <DialogTitle sx={{ pt: 4, px: 3, pb: 0 }}>
+        <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: '0.16em' }}>
+          2026년 4월
+        </Typography>
+        <Typography
+          variant="h4"
+          component="div"
+          sx={{ mt: 0.5, letterSpacing: '-0.04em', fontSize: { xs: '2rem', sm: '2.4rem' }, lineHeight: 1.05 }}
+        >
+          무엇이
+          <br />
+          바뀌었나.
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+          wodybody와 한 서비스가 되었습니다. 공정한 순위와 주간 기록이 들어왔습니다.
+        </Typography>
       </DialogTitle>
 
-      <DialogContent sx={{ px: 3, pt: 1, pb: 2 }}>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          더 공정하고 스마트한 체지방 감량 챌린지를 위해 기능을 추가하고 다듬었습니다.
-        </Typography>
-
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-          {UPDATES.map((item) => (
+      <DialogContent sx={{ px: 3, pt: 3, pb: 1 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+          {UPDATES.map((item, index) => (
             <Box
               key={item.label}
               sx={{
-                display: 'flex',
-                gap: 1.5,
-                p: 1.5,
-                bgcolor: 'background.default',
-                borderRadius: 2,
+                py: 1.75,
+                borderTop: index === 0 ? 'none' : '1px solid',
+                borderColor: 'divider',
               }}
             >
-              <Typography aria-hidden sx={{ fontSize: 22, lineHeight: 1, pt: 0.25, flexShrink: 0 }}>
-                {item.icon}
-              </Typography>
-              <Box sx={{ minWidth: 0 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5, flexWrap: 'wrap' }}>
-                  <Typography variant="body2" fontWeight={600}>
-                    {item.label}
-                  </Typography>
-                  <Chip
-                    label={item.tag}
-                    size="small"
-                    color={item.tagColor}
-                    variant={item.tagColor === 'default' ? 'outlined' : 'filled'}
-                  />
-                </Box>
-                <Typography variant="body2" color="text.secondary">
-                  {item.desc}
+              <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2 }}>
+                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em' }}>
+                  {item.label}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  color={item.tag === '신규' ? 'primary' : 'text.secondary'}
+                  sx={{ flexShrink: 0, fontWeight: 700, letterSpacing: '0.04em' }}
+                >
+                  {item.tag}
                 </Typography>
               </Box>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                {item.desc}
+              </Typography>
             </Box>
           ))}
         </Box>

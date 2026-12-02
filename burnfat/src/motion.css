@@ -1,0 +1,40 @@
+/* Critically damped enter. Transform and opacity only, so layout does not move. */
+
+@keyframes wb-fade {
+    from { opacity: 0.55; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes wb-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes bf-sheet-in {
+    from { transform: translateY(18px); }
+    to { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .wb-route,
+    .bf-route {
+        animation: wb-fade 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .wb-rise {
+        animation: wb-rise 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .bf-sheet {
+        animation: bf-sheet-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wb-route,
+    .bf-route,
+    .wb-rise,
+    .bf-sheet {
+        animation: none;
+    }
+}

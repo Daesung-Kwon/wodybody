@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
+import Box from '@mui/material/Box';
 import {
     BrowserRouter,
     Navigate,
@@ -99,7 +100,9 @@ const AppShellLayout: React.FC = () => {
                 onNotifications={() => navigate('/notifications')}
                 unreadCount={unreadCount}
             />
-            <Outlet />
+            <Box key={location.pathname} className="wb-route">
+                <Outlet />
+            </Box>
             {MuiWebSocketDebugger ? (
                 <React.Suspense fallback={null}>
                     <MuiWebSocketDebugger />

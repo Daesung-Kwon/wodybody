@@ -12,7 +12,10 @@ python-engineio==4.7.1
 # Railpack runtime image lacks (ImportError: libpq.so.5). 2.9.10 ships manylinux wheels with libpq bundled.
 psycopg2-binary==2.9.10
 python-dotenv==1.0.0
-gunicorn==21.2.0
+# 21.2.0은 HTTP 요청 스머글링에 취약하다 (CVE-2024-1135, CVE-2024-6827). 22.0.0에서 수정.
+# 23.0.0은 설치된 eventlet 0.36.1과 맞다 (extra: eventlet!=0.36.0,>=0.24.1).
+# 26.0.0부터 eventlet 워커가 삭제되므로 start.sh의 --worker-class eventlet 과 함께 올리면 안 된다.
+gunicorn==23.0.0
 pytest==8.3.5
 eventlet==0.36.1
 pytz==2023.3

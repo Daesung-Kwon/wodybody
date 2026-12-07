@@ -19,7 +19,7 @@ const WodyBodyLogo: React.FC<WodyBodyLogoProps> = ({
     const getSizeStyles = () => {
         switch (size) {
             case 'small':
-                return { height: 60 }; // 40 -> 60
+                return { height: 40 };
             case 'large':
                 return { height: 200 }; // 80 -> 200 (로그인 페이지용)
             default:

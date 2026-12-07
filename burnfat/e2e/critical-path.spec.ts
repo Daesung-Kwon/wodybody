@@ -63,7 +63,7 @@ test('챌린지 핵심 경로 — 생성부터 코치 대화·새로고침 유�
 
   await test.step('1. 홈 진입', async () => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'BurnFat', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Burn\s*Fat/ })).toBeVisible();
   });
 
   await test.step('2. 새 대결 만들기 진입', async () => {

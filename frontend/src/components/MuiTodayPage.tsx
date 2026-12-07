@@ -216,35 +216,19 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                         component="h1"
                         sx={{
                             mt: 1,
-                            fontSize: { xs: '3rem', md: '4.5rem' },
-                            lineHeight: 0.95,
-                            letterSpacing: '-0.045em',
+                            maxWidth: '100%',
+                            fontSize: (program?.title?.length ?? 0) > 24
+                                ? 'clamp(1.65rem, 4.6vw, 3.25rem)'
+                                : 'clamp(2.5rem, 14vw, 5.6rem)',
+                            lineHeight: (program?.title?.length ?? 0) > 24 ? 1.15 : 0.95,
+                            letterSpacing: (program?.title?.length ?? 0) > 24 ? '-0.03em' : '-0.055em',
                             fontWeight: 700,
+                            overflowWrap: 'anywhere',
+                            wordBreak: 'break-word',
                         }}
                     >
-                        오늘의
-                        <br />
-                        운동.
+                        {program?.title || '추천 후보 부족'}
                     </Typography>
-                    <Typography variant="body1" color="text.secondary" sx={{ mt: 2, maxWidth: 460, fontSize: '1.05rem' }}>
-                        {xaiOn
-                            ? 'AI가 고른 오늘의 WOD입니다. 닉네임·사진·체지방은 보내지 않습니다.'
-                            : '지금은 후보 중에서 고릅니다. AI 추천은 동의한 뒤에만 켜집니다.'}
-                    </Typography>
-                    <Button
-                        variant="text"
-                        onClick={() => {
-                            if (xaiOn) {
-                                clearXaiTransferConsent();
-                                setXaiOn(false);
-                                return;
-                            }
-                            setConsentOpen(true);
-                        }}
-                        sx={{ mt: 0.5, px: 0, minHeight: 44 }}
-                    >
-                        {xaiOn ? '동의 철회' : 'AI 추천 동의'}
-                    </Button>
 
                     {assignment && !program && (
                         <Alert
@@ -265,28 +249,37 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                             <Typography variant="overline" color="primary" sx={{ letterSpacing: '0.16em' }}>
                                 {completed ? '완료' : skipped ? '건너뜀' : '오늘의 WOD'}
                             </Typography>
-                            <Typography
-                                variant="h2"
-                                component="h2"
-                                sx={{
-                                    mt: 1,
-                                    fontSize: { xs: '1.85rem', sm: '2.35rem' },
-                                    lineHeight: 1.15,
-                                    letterSpacing: '-0.03em',
-                                }}
-                            >
-                                {program?.title || '추천 후보 부족'}
-                            </Typography>
                             {meta.length > 0 && (
                                 <Typography variant="body1" color="text.secondary" sx={{ mt: 1.5 }}>
                                     {meta.join('  ·  ')}
                                 </Typography>
                             )}
-                            {assignment?.ai_rationale && (
-                                <Typography variant="body1" sx={{ mt: 2.5, maxWidth: 560, lineHeight: 1.6 }}>
-                                    {assignment.ai_rationale}
-                                </Typography>
-                            )}
+                            <Typography variant="body1" sx={{ mt: 2.5, maxWidth: 560, lineHeight: 1.6 }}>
+                                {assignment?.ai_rationale
+                                    || (xaiOn
+                                        ? 'AI가 고른 오늘의 WOD입니다. 닉네임·사진·체지방은 보내지 않습니다.'
+                                        : '지금은 후보 중에서 고릅니다. AI 추천은 동의한 뒤에만 켜집니다.')}
+                            </Typography>
+                            <Button
+                                variant="text"
+                                onClick={() => {
+                                    if (xaiOn) {
+                                        clearXaiTransferConsent();
+                                        setXaiOn(false);
+                                        return;
+                                    }
+                                    setConsentOpen(true);
+                                }}
+                                sx={{
+                                    mt: 3,
+                                    px: 0,
+                                    minHeight: 44,
+                                    display: 'flex',
+                                    justifyContent: 'flex-start',
+                                }}
+                            >
+                                {xaiOn ? '동의 철회' : 'AI 추천 동의'}
+                            </Button>
                             <Button
                                 variant="contained"
                                 size="large"
@@ -294,7 +287,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                                 startIcon={<PlayArrowIcon />}
                                 disabled={!program?.id || completed}
                                 onClick={handleStart}
-                                sx={{ mt: 3.5, minHeight: 56, fontSize: '1.05rem', fontWeight: 700 }}
+                                sx={{ mt: 1.5, minHeight: 56, fontSize: '1.05rem', fontWeight: 700 }}
                             >
                                 {completed ? '오늘 운동 완료' : '시작하기'}
                             </Button>

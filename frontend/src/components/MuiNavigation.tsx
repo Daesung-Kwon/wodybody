@@ -143,13 +143,15 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                                 variant={currentPage === item.id ? 'contained' : 'text'}
                                 onClick={() => onPageChange(item.id)}
                                 startIcon={item.icon}
+                                aria-current={currentPage === item.id ? 'page' : undefined}
                                 sx={{
                                     minWidth: 'auto',
+                                    minHeight: 44,
                                     px: 2,
                                     py: 1,
-                                    borderRadius: 2,
+                                    borderRadius: 999,
                                     textTransform: 'none',
-                                    fontWeight: currentPage === item.id ? 600 : 500,
+                                    fontWeight: currentPage === item.id ? 700 : 500,
                                     whiteSpace: 'nowrap',
                                     flexShrink: 0,
                                 }}

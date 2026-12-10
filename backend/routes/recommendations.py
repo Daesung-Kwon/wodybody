@@ -11,7 +11,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-import random
 from datetime import date as date_cls, datetime, timedelta
 from typing import Any
 
@@ -26,6 +25,12 @@ from models.preference import UserPreferences
 from models.program import Programs
 from models.workout_record import WorkoutRecords
 from models.exercise import WorkoutPatterns
+from utils.timezone import KOREA_TZ
+from utils.wod_dates import (
+    EMPTY_TODAY_REASON,
+    program_is_for_day,
+    title_matches_day,
+)
 
 
 bp = Blueprint('recommendations', __name__, url_prefix='/api')
@@ -374,11 +379,35 @@ def _parse_grok_response(text: str) -> dict[str, Any]:
         return {}
 
 
-def _fallback_pick(candidates: list[Programs]) -> tuple[int | None, str]:
+def _created_naive(program: Programs) -> datetime:
+    created = program.created_at
+    if isinstance(created, datetime):
+        if created.tzinfo is not None:
+            created = created.astimezone(KOREA_TZ).replace(tzinfo=None)
+        return created
+    return datetime.min
+
+
+def _fallback_pick(candidates: list[Programs], today: date_cls) -> tuple[int | None, str]:
+    """오늘 날짜 제목을 우선하고, 없으면 오늘 만든 프로그램 중 가장 최근 것을 고른다."""
     if not candidates:
-        return None, '오늘 추천할 수 있는 후보 WOD가 부족합니다. 라이브러리에 새 WOD를 추가하거나 잠시 후 다시 시도해 주세요.'
-    pick = random.choice(candidates)
-    return pick.id, '오늘은 가용 후보 중 무작위로 선정했습니다. 가볍게 몸을 풀어보세요.'
+        return None, EMPTY_TODAY_REASON
+
+    def rank(program: Programs) -> tuple[bool, datetime]:
+        dated = title_matches_day(program.title or '', today) is True
+        return (dated, _created_naive(program))
+
+    pick = max(candidates, key=rank)
+    if title_matches_day(pick.title or '', today) is True:
+        return pick.id, '오늘 날짜의 WOD입니다.'
+    return pick.id, '오늘 만든 WOD입니다.'
+
+
+def _assignment_is_today(existing: DailyAssignments, today: date_cls) -> bool:
+    program = existing.program
+    if program is None:
+        return False
+    return program_is_for_day(program.title or '', program.created_at, today)
 
 
 # --------------------------------------------------------------------
@@ -406,8 +435,9 @@ def generate_recommendation(
         DailyAssignments.query.filter_by(user_id=user_id, assignment_date=today).first()
     )
 
-    # 캐시 적중
-    if existing is not None and not force_refresh:
+    # 이미 오늘 날짜의 WOD가 붙어 있으면 그대로 쓴다.
+    # 다른 날짜 제목(예: 10/17)이 캐시돼 있으면 아래로 내려가 오늘 것으로 고친다.
+    if existing is not None and not force_refresh and _assignment_is_today(existing, today):
         return existing
 
     # 직전 7일 + 기존 같은 날 추천 program_id 모두 anti-repeat에 포함
@@ -424,8 +454,20 @@ def generate_recommendation(
     if existing is not None and existing.program_id:
         exclude_ids.add(existing.program_id)
 
-    candidates = _collect_candidate_programs(user_id, exclude_ids)
+    candidates = [
+        program for program in _collect_candidate_programs(user_id, exclude_ids)
+        if program_is_for_day(program.title or '', program.created_at, today)
+    ]
     candidate_id_set = {p.id for p in candidates}
+
+    # 오늘 후보가 없다는 결론이 이미 저장돼 있으면 매 조회마다 다시 쓰지 않는다.
+    if (
+        existing is not None
+        and not force_refresh
+        and existing.program_id is None
+        and not candidates
+    ):
+        return existing
 
     recent_records = (
         WorkoutRecords.query.filter(
@@ -452,7 +494,11 @@ def generate_recommendation(
     duration_estimate = (pref.available_minutes if pref and pref.available_minutes else 20)
     source = 'fallback'
 
-    if allow_xai:
+    if not candidates:
+        program_id = None
+        rationale = EMPTY_TODAY_REASON
+        source = 'fallback'
+    elif allow_xai:
         source = 'ai_grok'
         try:
             parsed = _call_grok(context)
@@ -485,8 +531,8 @@ def generate_recommendation(
     else:
         current_app.logger.info('xAI transfer skipped: consent not granted')
 
-    if program_id is None:
-        fallback_id, fallback_reason = _fallback_pick(candidates)
+    if program_id is None and candidates:
+        fallback_id, fallback_reason = _fallback_pick(candidates, today)
         program_id = fallback_id
         if not rationale:
             rationale = fallback_reason
@@ -505,7 +551,7 @@ def generate_recommendation(
             refresh_count=0,
         )
         db.session.add(existing)
-    else:
+    elif force_refresh:
         # refresh: 직전 program_id를 refused로 마킹
         prev_feedback = existing.feedback_dict()
         prev_feedback['previous_program_ids'] = (
@@ -514,6 +560,7 @@ def generate_recommendation(
         prev_feedback['user_feedback'] = 'refused'
         existing.set_feedback(prev_feedback)
         existing.program_id = program_id
+        existing.program = next((p for p in candidates if p.id == program_id), None)
         existing.source = source
         existing.ai_rationale = rationale
         existing.intensity_hint = intensity_hint
@@ -521,8 +568,19 @@ def generate_recommendation(
         existing.refresh_count = (existing.refresh_count or 0) + 1
         existing.completed_at = None
         existing.skipped_at = None
+    else:
+        # 다른 날짜 WOD가 오늘 행에 붙어 있던 경우. 사용자 새로고침 횟수는 올리지 않는다.
+        existing.program_id = program_id
+        existing.program = next((p for p in candidates if p.id == program_id), None)
+        existing.source = source
+        existing.ai_rationale = rationale
+        existing.intensity_hint = intensity_hint
+        existing.duration_estimate_minutes = duration_estimate
+        existing.completed_at = None
+        existing.skipped_at = None
 
     db.session.commit()
+    db.session.refresh(existing)
     return existing
 
 

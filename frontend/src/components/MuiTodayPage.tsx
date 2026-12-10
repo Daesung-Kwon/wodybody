@@ -19,6 +19,7 @@ import {
     saveXaiTransferConsent,
 } from '@burnfat/lib/xaiTransferConsent';
 import { currentStreak, recentRecords, weekStrip } from '../lib/workoutProgress';
+import { difficultyLabel, intensityLabel } from '../lib/workoutLabels';
 
 interface MuiTodayPageProps {
     goPreferences: () => void;
@@ -176,9 +177,9 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
     const recent = recentRecords(records, 4);
     const ring = Math.round((activeDays / 7) * 360);
     const meta = [
-        program?.difficulty,
+        difficultyLabel(program?.difficulty),
         assignment?.duration_estimate_minutes ? `${assignment.duration_estimate_minutes}분` : null,
-        assignment?.intensity_hint ? `강도 ${assignment.intensity_hint}` : null,
+        assignment?.intensity_hint ? `강도 ${intensityLabel(assignment.intensity_hint)}` : null,
         sourceLabel(assignment?.source),
     ].filter((part): part is string => Boolean(part));
 
@@ -317,7 +318,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
 
                     {assignment?.completed_at && (
                         <Alert severity="success" sx={{ mt: 2 }}>
-                            오늘 운동을 완료하셨어요. 기록은 History에서 확인할 수 있습니다.
+                            오늘 운동을 완료하셨어요. 기록 탭에서 확인할 수 있습니다.
                         </Alert>
                     )}
                 </Box>

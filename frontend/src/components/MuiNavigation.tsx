@@ -35,6 +35,8 @@ import {
 import { User } from '../types';
 import { useTheme } from '../theme/ThemeProvider';
 import WodyBodyLogo from './WodyBodyLogo';
+import { LiquidGlass } from '@vepando/liquid-glass-react';
+import { glass } from '@burnfat/theme/tokens';
 
 interface MuiNavigationProps {
     user: User;
@@ -84,8 +86,16 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
             {/* 상단 네비게이션 바 */}
             <AppBar
                 position="sticky"
-                sx={{ zIndex: 1100 }}
+                sx={{ zIndex: 1100, '&&': { backgroundColor: 'transparent', backdropFilter: 'none', WebkitBackdropFilter: 'none' } }}
             >
+                <LiquidGlass
+                    aria-hidden
+                    radius={0}
+                    bezel={8}
+                    tint={isDarkMode ? glass.dark.bg : glass.light.bg}
+                    data-theme={isDarkMode ? 'dark' : 'light'}
+                    style={{ position: 'absolute', inset: 0, zIndex: -1, pointerEvents: 'none' }}
+                />
                 <Toolbar sx={{ px: { xs: 2, md: 3 } }}>
                     {/* 햄버거 메뉴 */}
                     <IconButton

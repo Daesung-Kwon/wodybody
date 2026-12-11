@@ -154,6 +154,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                                     fontWeight: currentPage === item.id ? 700 : 500,
                                     whiteSpace: 'nowrap',
                                     flexShrink: 0,
+                                    color: currentPage === item.id ? 'primary.contrastText' : 'text.primary',
                                 }}
                             >
                                 {item.label}
@@ -182,7 +183,6 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                     paper: {
                         sx: {
                             width: 320,
-                            backgroundColor: 'background.paper',
                         },
                     },
                 }}
@@ -212,7 +212,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                             <Typography variant="h6">
                                 {user.name}님
                             </Typography>
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" color="text.primary">
                                 크로스핏 애호가
                             </Typography>
                         </Box>
@@ -285,6 +285,9 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                             py: 1.5,
                             borderRadius: 2,
                             fontWeight: 500,
+                            bgcolor: 'background.paper',
+                            color: (t) => (t.palette.mode === 'dark' ? t.palette.error.light : t.palette.error.main),
+                            borderColor: 'currentColor',
                         }}
                     >
                         로그아웃

@@ -91,3 +91,30 @@ export const appTypography = {
   caption: { fontSize: '0.8125rem', lineHeight: 1.45, letterSpacing: '0' },
   overline: { fontSize: '0.75rem', fontWeight: 600, lineHeight: 1.4, letterSpacing: '0.06em' },
 };
+
+/**
+ * 떠 있는 층(상단 바·드로어·다이얼로그·타이머) 전용 글래스 토큰이며,
+ * 글래스 위 글자는 text.primary만 쓴다.
+ */
+export const glass = {
+  light: {
+    bg: 'rgba(255, 255, 255, 0.80)',
+    bgStrong: 'rgba(255, 255, 255, 0.95)',
+    solid: '#ffffff',
+    border: 'rgba(255, 255, 255, 0.60)',
+    highlight: 'inset 0 1px 0 rgba(255, 255, 255, 0.70)',
+    shadow: '0 8px 32px rgba(0, 0, 0, 0.12)',
+    hairline: 'rgba(0, 0, 0, 0.08)',
+  },
+  dark: {
+    bg: 'rgba(28, 28, 30, 0.80)',
+    bgStrong: 'rgba(28, 28, 30, 0.88)',
+    solid: '#1c1c1e',
+    border: 'rgba(255, 255, 255, 0.14)',
+    highlight: 'inset 0 1px 0 rgba(255, 255, 255, 0.10)',
+    shadow: '0 8px 32px rgba(0, 0, 0, 0.40)',
+    hairline: 'rgba(255, 255, 255, 0.12)',
+  },
+  blur: 'saturate(180%) blur(20px)',
+  blurMobile: 'saturate(160%) blur(12px)',
+} as const;

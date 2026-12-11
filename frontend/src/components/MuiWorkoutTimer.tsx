@@ -23,7 +23,6 @@ import {
     Timer as TimerIcon,
     FitnessCenter as FitnessCenterIcon,
 } from '@mui/icons-material';
-import { useTheme } from '../theme/ThemeProvider';
 
 interface MuiWorkoutTimerProps {
     onComplete: (completionTime: number) => void;
@@ -36,7 +35,6 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
     onCancel,
     programTitle
 }) => {
-    const { isDarkMode } = useTheme();
     const [time, setTime] = useState<number>(0); // 초 단위
     const [isRunning, setIsRunning] = useState<boolean>(false);
     const [isPaused, setIsPaused] = useState<boolean>(false);
@@ -137,11 +135,7 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
             PaperProps={{
                 sx: {
                     borderRadius: 4,
-                    background: isDarkMode
-                        ? 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%)'
-                        : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                    color: 'white',
-                    boxShadow: '0 20px 40px rgba(0, 0, 0, 0.3)',
+                    color: 'text.primary',
                 },
             }}
         >
@@ -162,7 +156,7 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                 <Box sx={{ mb: 4 }}>
                     <Zoom in={true} timeout={500}>
                         <Paper
-                            elevation={8}
+                            elevation={0}
                             sx={{
                                 width: { xs: 180, sm: 220 },
                                 height: { xs: 180, sm: 220 },
@@ -171,13 +165,13 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                                 alignItems: 'center',
                                 justifyContent: 'center',
                                 mx: 'auto',
-                                background: 'rgba(255, 255, 255, 0.1)',
-                                border: '4px solid rgba(255, 255, 255, 0.3)',
-                                backdropFilter: 'blur(10px)',
+                                background: 'transparent',
+                                border: '4px solid',
+                                borderColor: 'divider',
                                 transition: 'all 0.3s ease',
                                 '&:hover': {
                                     transform: 'scale(1.05)',
-                                    borderColor: 'rgba(255, 255, 255, 0.5)',
+                                    borderColor: 'primary.main',
                                 },
                             }}
                         >
@@ -186,7 +180,6 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                                 sx={{
                                     fontFamily: 'monospace',
                                     fontWeight: 700,
-                                    textShadow: '0 2px 4px rgba(0, 0, 0, 0.3)',
                                     fontSize: { xs: '2.5rem', sm: '3rem' },
                                 }}
                             >
@@ -204,9 +197,9 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                         color={getStatusColor() as any}
                         variant="outlined"
                         sx={{
-                            backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                            color: 'white',
-                            borderColor: 'rgba(255, 255, 255, 0.3)',
+                            backgroundColor: 'action.hover',
+                            color: 'text.primary',
+                            borderColor: 'divider',
                             fontWeight: 600,
                             mb: 3,
                         }}
@@ -221,7 +214,7 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                             sx={{
                                 height: 6,
                                 borderRadius: 3,
-                                backgroundColor: 'rgba(255, 255, 255, 0.2)',
+                                backgroundColor: 'action.hover',
                                 '& .MuiLinearProgress-bar': {
                                     backgroundColor: '#2ecc71',
                                 },
@@ -251,10 +244,11 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                                 px: 2,
                                 fontSize: '1.1rem',
                                 fontWeight: 600,
-                                backgroundColor: '#27ae60',
+                                backgroundColor: '#15803d',
+                                color: '#ffffff',
                                 height: 48,
                                 '&:hover': {
-                                    backgroundColor: '#219a52',
+                                    backgroundColor: '#166534',
                                     transform: 'translateY(-2px)',
                                 },
                             }}
@@ -273,10 +267,11 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                                     px: 2,
                                     fontSize: '1.1rem',
                                     fontWeight: 600,
-                                    backgroundColor: '#f39c12',
+                                    backgroundColor: '#b45309',
+                                    color: '#ffffff',
                                     height: 48,
                                     '&:hover': {
-                                        backgroundColor: '#e67e22',
+                                        backgroundColor: '#92400e',
                                         transform: 'translateY(-2px)',
                                     },
                                 }}
@@ -293,10 +288,11 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                                     px: 2,
                                     fontSize: '1.1rem',
                                     fontWeight: 600,
-                                    backgroundColor: '#e74c3c',
+                                    backgroundColor: '#dc2626',
+                                    color: '#ffffff',
                                     height: 48,
                                     '&:hover': {
-                                        backgroundColor: '#c0392b',
+                                        backgroundColor: '#991b1b',
                                         transform: 'translateY(-2px)',
                                     },
                                 }}
@@ -325,17 +321,17 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                             px: 2,
                             fontSize: '1.1rem',
                             fontWeight: 600,
-                            color: 'white',
-                            borderColor: 'rgba(255, 255, 255, 0.5)',
+                            color: 'text.primary',
+                            borderColor: 'divider',
                             height: 48,
                             '&:hover': {
-                                borderColor: 'white',
-                                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                                borderColor: 'text.primary',
+                                backgroundColor: 'action.hover',
                                 transform: 'translateY(-1px)',
                             },
                             '&:disabled': {
-                                color: 'rgba(255, 255, 255, 0.3)',
-                                borderColor: 'rgba(255, 255, 255, 0.2)',
+                                color: 'text.disabled',
+                                borderColor: 'divider',
                             },
                         }}
                     >
@@ -351,12 +347,12 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                             px: 2,
                             fontSize: '1.1rem',
                             fontWeight: 600,
-                            color: 'white',
-                            borderColor: 'rgba(255, 255, 255, 0.5)',
+                            color: 'text.primary',
+                            borderColor: 'divider',
                             height: 48,
                             '&:hover': {
-                                borderColor: 'white',
-                                backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                                borderColor: 'text.primary',
+                                backgroundColor: 'action.hover',
                                 transform: 'translateY(-1px)',
                             },
                         }}

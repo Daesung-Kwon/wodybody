@@ -1,15 +1,37 @@
 import type { Components, Theme } from '@mui/material/styles';
-import { line, press, radius, shadow } from './tokens';
+import { glass, line, press, radius, shadow } from './tokens';
 
 /**
  * MUI component overrides shared by WodyBody and BurnFat.
- * Surfaces stay opaque. Translucency is reserved for bars and modal backdrops.
+ * Surfaces stay opaque. Glass (blur + tint) is reserved for floating layers: app bar, drawer, dialogs.
  */
 export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
   const dark = mode === 'dark';
   const hairline = dark ? line.dark : line.light;
-  const bar = dark ? 'rgba(28, 28, 30, 0.78)' : 'rgba(255, 255, 255, 0.78)';
-  const barSolid = dark ? '#1c1c1e' : '#ffffff';
+  const g = dark ? glass.dark : glass.light;
+
+  const glassSurface = (fill: string) => ({
+    backgroundColor: g.solid,
+    '@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))': {
+      backgroundColor: fill,
+      backdropFilter: glass.blur,
+      WebkitBackdropFilter: glass.blur,
+      '@media (max-width: 599.95px)': {
+        backdropFilter: glass.blurMobile,
+        WebkitBackdropFilter: glass.blurMobile,
+      },
+    },
+    '@media (prefers-reduced-transparency: reduce)': {
+      backgroundColor: g.solid,
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none',
+    },
+    '@media (prefers-contrast: more)': {
+      backgroundColor: g.solid,
+      backdropFilter: 'none',
+      WebkitBackdropFilter: 'none',
+    },
+  });
 
   return {
     MuiCssBaseline: {
@@ -75,17 +97,10 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
       defaultProps: { elevation: 0, color: 'inherit' },
       styleOverrides: {
         root: {
-          backgroundColor: bar,
+          ...glassSurface(g.bg),
           color: dark ? '#f5f5f7' : '#1d1d1f',
           boxShadow: 'none',
           borderBottom: `1px solid ${hairline}`,
-          backdropFilter: 'saturate(180%) blur(20px)',
-          WebkitBackdropFilter: 'saturate(180%) blur(20px)',
-          '@media (prefers-reduced-transparency: reduce)': {
-            backgroundColor: barSolid,
-            backdropFilter: 'none',
-            WebkitBackdropFilter: 'none',
-          },
         },
       },
     },
@@ -114,8 +129,20 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
       styleOverrides: {
         paper: {
           borderRadius: radius.sheet,
-          boxShadow: shadow.sheet,
           backgroundImage: 'none',
+          ...glassSurface(g.bgStrong),
+          border: `1px solid ${g.border}`,
+          boxShadow: `${g.shadow}, ${g.highlight}`,
+        },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          backgroundImage: 'none',
+          ...glassSurface(g.bg),
+          borderRight: `1px solid ${g.border}`,
+          boxShadow: g.highlight,
         },
       },
     },

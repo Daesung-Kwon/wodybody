@@ -36,6 +36,11 @@ if env_file.exists() and os.environ.get('FLASK_ENV') != 'testing':
 # Utils import
 from utils.timezone import format_korea_time, get_korea_time
 from utils.auth import get_current_user_id as get_user_id_from_session_or_cookies  # noqa: F401
+from cors_origins import (  # noqa: E402
+    configured_dev_origins,
+    dev_origins_enabled,
+    resolve_cors_origins,
+)
 
 
 # ==================================================================
@@ -44,14 +49,16 @@ from utils.auth import get_current_user_id as get_user_id_from_session_or_cookie
 
 app = Flask(__name__)
 
-_cors_origins = [
-    o.strip()
-    for o in os.environ.get(
-        'CORS_ORIGINS',
-        'http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000',
-    ).split(',')
-    if o.strip()
-]
+# Railway 는 RAILWAY_ENVIRONMENT 를 넣는다. 로컬 운영 모드는 FLASK_ENV=production.
+IS_RAILWAY = os.environ.get('RAILWAY_ENVIRONMENT') is not None
+IS_PRODUCTION = IS_RAILWAY or os.environ.get('FLASK_ENV') == 'production'
+
+# 프로덕션에서는 localhost/dev Origin 을 빼되, CORS_ORIGINS 의 공개 Origin 은 유지한다.
+_cors_origins = resolve_cors_origins(
+    cors_origins_env=os.environ.get('CORS_ORIGINS'),
+    production=IS_PRODUCTION,
+    allow_dev_flag=os.environ.get('CORS_ALLOW_DEV_ORIGINS'),
+)
 
 socketio = SocketIO(
     app,
@@ -74,9 +81,6 @@ app.logger.addHandler(fh)
 app.logger.setLevel(logging.INFO)
 
 # Config
-IS_RAILWAY = os.environ.get('RAILWAY_ENVIRONMENT') is not None
-IS_PRODUCTION = IS_RAILWAY or os.environ.get('FLASK_ENV') == 'production'
-
 _database_url = os.environ.get('DATABASE_URL', '')
 if _database_url.startswith('postgres://'):
     _database_url = 'postgresql://' + _database_url[len('postgres://'):]
@@ -93,8 +97,16 @@ if IS_PRODUCTION:
         raise RuntimeError('SECRET_KEY is required in production')
     if not _database_url.startswith('postgresql'):
         raise RuntimeError('DATABASE_URL must be postgresql in production')
-    if os.environ.get('CORS_ORIGINS', '').strip() in ('', 'http://localhost:3000'):
-        app.logger.warning('CORS_ORIGINS looks like a localhost default in production')
+    # 예전 경고는 값이 정확히 localhost:3000 일 때만 떠서, 공개 Origin 과 섞인
+    # 프로덕션 목록은 통과했다. 이제 섞여 있으면 무시된다는 사실을 남긴다.
+    if not dev_origins_enabled(True, os.environ.get('CORS_ALLOW_DEV_ORIGINS')):
+        ignored = configured_dev_origins(os.environ.get('CORS_ORIGINS'))
+        if ignored:
+            app.logger.warning(
+                'Ignoring dev CORS origins in production '
+                '(set CORS_ALLOW_DEV_ORIGINS=true to keep them): %s',
+                ', '.join(ignored),
+            )
 
 app.config['SQLALCHEMY_DATABASE_URI'] = _sqlalchemy_url or 'sqlite:///crossfit.db'
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -114,11 +126,15 @@ app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(hours=24)
 app.config['SESSION_COOKIE_PATH'] = '/'
 
 # CORS 설정
+# Flask-CORS 4 기본값 always_send=True 는 Origin 이 없어도 허용 목록을 정렬한 뒤
+# 첫 값(목록에 http://localhost:3000 이 있으면 그 값)을 ACAO + credentials 로 붙인다.
+# 일치하는 Origin 이 있을 때만 ACAO 를 보낸다.
 cors_origins = _cors_origins
 CORS(app,
      resources={r"/api/*": {
          "origins": cors_origins,
          "supports_credentials": True,
+         "always_send": False,
          "allow_headers": [
              "Content-Type", "Authorization", "X-Requested-With",
              "Cache-Control", "Accept", "Accept-Language",

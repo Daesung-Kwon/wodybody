@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState } from 'react';
 import Dialog from '@mui/material/Dialog';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
@@ -8,12 +8,12 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import TextField from '@mui/material/TextField';
 import Typography from '@mui/material/Typography';
-import { supabase } from '../lib/supabase';
 import { createSubmission } from '../lib/roomApi';
 import type { SubmissionType } from '../types';
-import ImageMaskEditor from './ImageMaskEditor';
 import { prepareDeviceSecret } from '../lib/deviceSecret';
 import { track } from '../lib/analytics';
+import BodyFatConsentFields from './BodyFatConsentFields';
+import { gateBodyFatWrite, hasBodyFatConsent, saveBodyFatConsent } from '../lib/bodyFatConsent';
 
 /** 체지방률을 5%p 구간 라벨로 버킷팅 (예: 28.0 → "25-30"). PII·정밀값 노출 방지. */
 function bodyFatBucket(rate: number): string {
@@ -32,54 +32,52 @@ interface Props {
   onSuccess: () => void;
 }
 
+/**
+ * 시작/종료 인증 — 체지방률 숫자만 입력한다.
+ *
+ * 2026-10-19 결정: 인바디 사진은 더 이상 수집·저장하지 않는다 (docs/validation/week0/G3.md).
+ * Storage 업로드를 하지 않으며 create_submission 에는 p_image_path = null 을 보낸다.
+ * 기존 이미지의 삭제 절차는 docs/validation/week0/inbody-deletion.md.
+ */
 export default function SubmitModal({ open, challengeCode, participantId, participantNickname, type, onClose, onSuccess }: Props) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [bodyFatRate, setBodyFatRate] = useState('');
+  const [consentChecked, setConsentChecked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [maskedBlob, setMaskedBlob] = useState<Blob | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const resetImage = () => {
-    setSelectedFile(null);
-    setMaskedBlob(null);
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
+  useEffect(() => {
+    if (!open) return;
+    setConsentChecked(hasBodyFatConsent(participantId));
+    setError('');
+  }, [open, participantId]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const rate = parseFloat(bodyFatRate);
+    const raw = bodyFatRate.trim();
+    if (!raw) {
+      setError('체지방률은 선택입니다. 숫자를 입력하지 않으면 인증 행은 만들지 않습니다. 닫으려면 취소를 누르세요.');
+      return;
+    }
+    const gate = gateBodyFatWrite(true, consentChecked);
+    if (!gate.ok) {
+      setError(gate.message);
+      return;
+    }
+    const rate = parseFloat(raw);
     if (isNaN(rate) || rate < 0 || rate > 100) {
       setError('0~100 사이의 체지방률을 입력하세요.');
       return;
     }
     const rateRounded = Math.round(rate * 10) / 10;
-    if (!maskedBlob) {
-      setError('인바디 인쇄물 이미지를 첨부하고 마스킹 적용을 완료해주세요.');
-      return;
-    }
     setLoading(true);
     setError('');
-
-    // Sprint 0.3: Storage path 만 저장 (표시 시 백엔드가 signed URL 발급). 버킷은 Private.
-    // RLS lockdown: upsert:false — anon UPDATE(덮어쓰기) 정책은 제거된다 (20261006000003).
-    //   파일명에 타임스탬프가 들어가므로 덮어쓸 일이 없다.
-    const path = `${participantId}/${type}-${Date.now()}.jpg`;
-    const { error: uploadErr } = await supabase.storage
-      .from('inbody')
-      .upload(path, maskedBlob, { upsert: false });
-    if (uploadErr) {
-      setError('이미지 업로드에 실패했습니다. ' + uploadErr.message);
-      setLoading(false);
-      return;
-    }
 
     // Sprint 0.2: device_secret 발급 → 해시는 서버에 저장, plain 은 INSERT 성공 후 localStorage 에 보관
     const secret = await prepareDeviceSecret('submissions');
 
-    // RLS lockdown: submissions 직접 INSERT 대신 room-code RPC.
+    // RLS lockdown: submissions 직접 INSERT 대신 room-code RPC. 사진 없음 → imagePath null.
     let inserted: { id?: string } | null = null;
     let insertErr: Error | null = null;
     try {
@@ -87,7 +85,7 @@ export default function SubmitModal({ open, challengeCode, participantId, partic
         participantId,
         type,
         bodyFatRate: rateRounded,
-        imagePath: path,
+        imagePath: null,
         deviceSecretHash: secret.hash,
       });
     } catch (e) {
@@ -102,16 +100,9 @@ export default function SubmitModal({ open, challengeCode, participantId, partic
     if (inserted?.id) {
       secret.persist(inserted.id);
     }
+    saveBodyFatConsent(participantId);
     track('submission_submitted', { type, body_fat_rate_bucket: bodyFatBucket(rateRounded) });
     onSuccess();
-  };
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const f = e.target.files?.[0];
-    if (f) {
-      setSelectedFile(f);
-      setMaskedBlob(null);
-    }
   };
 
   const label = type === 'start' ? '시작일' : '종료일';
@@ -124,34 +115,9 @@ export default function SubmitModal({ open, challengeCode, participantId, partic
       <form onSubmit={handleSubmit}>
         <DialogContent>
           <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-            인바디 인쇄물 사진을 찍어 업로드한 뒤, 개인정보를 마스킹하고 체지방률(%)을 입력하세요.
+            체지방률(%)은 선택입니다. 숫자만 입력합니다. 사진은 받지 않습니다.
+            동의하지 않으면 저장하지 않습니다.
           </Typography>
-
-          <Typography variant="subtitle2" sx={{ mb: 1 }}>
-            인바디 이미지 (필수)
-          </Typography>
-          {!selectedFile ? (
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              capture="environment"
-              onChange={handleFileChange}
-              style={{ display: 'block', marginBottom: 16 }}
-              required
-            />
-          ) : (
-            <ImageMaskEditor
-              file={selectedFile}
-              onMaskedBlob={(blob) => setMaskedBlob(blob)}
-              onReset={resetImage}
-            />
-          )}
-          {maskedBlob && (
-            <Typography variant="caption" color="success.main" sx={{ display: 'block', mt: 1 }}>
-              ✓ 마스킹 적용 완료
-            </Typography>
-          )}
 
           <TextField
             fullWidth
@@ -160,8 +126,13 @@ export default function SubmitModal({ open, challengeCode, participantId, partic
             inputProps={{ min: 0, max: 100, step: 0.1, inputMode: 'decimal' }}
             value={bodyFatRate}
             onChange={(e) => setBodyFatRate(e.target.value)}
-            sx={{ mt: 2, mb: 2 }}
-            required
+            helperText="선택. 비워 두면 저장하지 않습니다."
+            sx={{ mt: 1, mb: 2 }}
+          />
+          <BodyFatConsentFields
+            participantId={participantId}
+            checked={consentChecked}
+            onChange={setConsentChecked}
           />
           {error && (
             <Typography color="error" variant="body2" sx={{ mb: 1 }}>
@@ -171,11 +142,7 @@ export default function SubmitModal({ open, challengeCode, participantId, partic
         </DialogContent>
         <DialogActions sx={{ px: 3, pb: 2 }}>
           <Button onClick={onClose}>취소</Button>
-          <Button
-            type="submit"
-            variant="contained"
-            disabled={loading || !maskedBlob}
-          >
+          <Button type="submit" variant="contained" disabled={loading}>
             {loading ? '제출 중...' : '제출'}
           </Button>
         </DialogActions>

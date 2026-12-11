@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
 import DialogContent from '@mui/material/DialogContent';
@@ -6,29 +7,11 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import Chip from '@mui/material/Chip';
-import Divider from '@mui/material/Divider';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
-import NewReleasesIcon from '@mui/icons-material/NewReleases';
 
-const NOTICE_VERSION = '2026-04-23-v2'; // 공지 버전 — 내용 바뀌면 여기 변경
+const NOTICE_VERSION = '2026-04-23-v2'; // 지난 변경 안내. 자동으로 다시 열지 않는다.
 const STORAGE_KEY = 'bf_update_notice_dismissed';
-
-function shouldShow(): boolean {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return true;
-    const { version, date } = JSON.parse(stored) as { version: string; date: string };
-    // 버전이 다르면 무조건 다시 표시
-    if (version !== NOTICE_VERSION) return true;
-    // 같은 버전이면 오늘 날짜와 비교
-    const today = new Date().toISOString().slice(0, 10);
-    return date !== today;
-  } catch {
-    return true;
-  }
-}
 
 function dismiss(permanently = false) {
   try {
@@ -44,7 +27,7 @@ interface UpdateItem {
   icon: string;
   label: string;
   tag: '신규' | '개선' | '수정';
-  tagColor: 'success' | 'primary' | 'warning';
+  tagColor: 'success' | 'default' | 'warning';
   desc: string;
 }
 
@@ -67,14 +50,14 @@ const UPDATES: UpdateItem[] = [
     icon: '📊',
     label: '우승 산식 개선',
     tag: '개선',
-    tagColor: 'primary',
+    tagColor: 'default',
     desc: '단순 체지방 감소량 → 시작 체지방 대비 상대 감소율(%)로 변경. 시작값이 달라도 공정하게 비교합니다.',
   },
   {
     icon: '📈',
     label: '주간 그래프 개선',
     tag: '개선',
-    tagColor: 'primary',
+    tagColor: 'default',
     desc: '시작일 인증값이 그래프 기준점으로 표시됩니다. 몸무게 기록 시 체지방↔몸무게 전환 버튼도 생겼습니다.',
   },
   {
@@ -101,12 +84,9 @@ const UPDATES: UpdateItem[] = [
 ];
 
 export default function UpdateNoticeDialog() {
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [open, setOpen] = useState(false);
   const [dontShowToday, setDontShowToday] = useState(false);
-
-  useEffect(() => {
-    if (shouldShow()) setOpen(true);
-  }, []);
 
   const handleClose = () => {
     dismiss(dontShowToday);
@@ -120,82 +100,72 @@ export default function UpdateNoticeDialog() {
       maxWidth="sm"
       fullWidth
       scroll="paper"
-      PaperProps={{ sx: { borderRadius: 3, mx: 2 } }}
+      slotProps={{
+        transition: { timeout: reduceMotion ? 0 : 280 },
+        paper: { className: 'bf-sheet', sx: { mx: 2 } },
+      }}
     >
-      <DialogTitle sx={{ pb: 1 }}>
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-          <NewReleasesIcon sx={{ color: 'primary.main', fontSize: 26 }} />
-          <Box>
-            <Typography variant="h6" fontWeight={700} lineHeight={1.2}>
-              BurnFat 업데이트 안내
-            </Typography>
-            <Typography variant="caption" color="text.secondary">
-              wodybody 서비스와 통합 · 2026년 4월
-            </Typography>
-          </Box>
-        </Box>
+      <DialogTitle sx={{ pt: 4, px: 3, pb: 0 }}>
+        <Typography variant="overline" color="text.secondary" sx={{ letterSpacing: '0.16em' }}>
+          2026년 4월
+        </Typography>
+        <Typography
+          variant="h4"
+          component="div"
+          sx={{ mt: 0.5, letterSpacing: '-0.04em', fontSize: { xs: '2rem', sm: '2.4rem' }, lineHeight: 1.05 }}
+        >
+          무엇이
+          <br />
+          바뀌었나.
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1.5 }}>
+          wodybody와 한 서비스가 되었습니다. 공정한 순위와 주간 기록이 들어왔습니다.
+        </Typography>
       </DialogTitle>
 
-      <Divider />
-
-      <DialogContent sx={{ px: 2.5, py: 2 }}>
-        <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-          더 공정하고 스마트한 체지방 감량 내기를 위해 다양한 기능이 추가·개선되었습니다. 🔥
-        </Typography>
-
-        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-          {UPDATES.map((item) => (
+      <DialogContent sx={{ px: 3, pt: 3, pb: 1 }}>
+        <Box sx={{ display: 'flex', flexDirection: 'column' }}>
+          {UPDATES.map((item, index) => (
             <Box
               key={item.label}
               sx={{
-                display: 'flex',
-                gap: 1.5,
-                p: 1.5,
-                bgcolor: 'grey.50',
-                borderRadius: 2,
-                border: '1px solid',
-                borderColor: 'grey.100',
+                py: 1.75,
+                borderTop: index === 0 ? 'none' : '1px solid',
+                borderColor: 'divider',
               }}
             >
-              <Typography sx={{ fontSize: 22, lineHeight: 1, pt: 0.25, flexShrink: 0 }}>
-                {item.icon}
-              </Typography>
-              <Box sx={{ minWidth: 0 }}>
-                <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.25, flexWrap: 'wrap' }}>
-                  <Typography variant="body2" fontWeight={600}>
-                    {item.label}
-                  </Typography>
-                  <Chip
-                    label={item.tag}
-                    size="small"
-                    color={item.tagColor}
-                    sx={{ height: 18, fontSize: '0.65rem', fontWeight: 700 }}
-                  />
-                </Box>
-                <Typography variant="caption" color="text.secondary">
-                  {item.desc}
+              <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2 }}>
+                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em' }}>
+                  {item.label}
+                </Typography>
+                <Typography
+                  variant="caption"
+                  color={item.tag === '신규' ? 'primary' : 'text.secondary'}
+                  sx={{ flexShrink: 0, fontWeight: 700, letterSpacing: '0.04em' }}
+                >
+                  {item.tag}
                 </Typography>
               </Box>
+              <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                {item.desc}
+              </Typography>
             </Box>
           ))}
         </Box>
       </DialogContent>
 
-      <Divider />
-
-      <DialogActions sx={{ px: 2.5, py: 1.5, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+      <DialogActions sx={{ px: 3, pt: 1, pb: 2.5, justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
         <FormControlLabel
           control={
             <Checkbox
-              size="small"
               checked={dontShowToday}
               onChange={(e) => setDontShowToday(e.target.checked)}
             />
           }
-          label={<Typography variant="caption" color="text.secondary">오늘 그만보기</Typography>}
-          sx={{ m: 0 }}
+          label={<Typography variant="body2" color="text.secondary">오늘 그만보기</Typography>}
+          sx={{ m: 0, minHeight: 44 }}
         />
-        <Button variant="contained" onClick={handleClose} sx={{ minWidth: 80 }}>
+        <Button variant="contained" onClick={handleClose} sx={{ minWidth: 96 }}>
           확인
         </Button>
       </DialogActions>

@@ -1,7 +1,7 @@
 /**
  * Sprint 3 Phase C — 챌린지 핵심 경로 E2E.
  *
- * 대결 생성 → 진입 → 참가 → 기본정보 → 시작 인증(이미지 마스킹) → 주간 기록 →
+ * 대결 생성 → 진입 → 참가 → 기본정보 → 시작 인증(체지방률 숫자만) → 주간 기록 →
  * AI 조언 → 코치 대화 → 새로고침 후 데이터 유지까지 한 흐름으로 검증한다.
  *
  * 모든 네트워크는 MSW(e2e/fixtures/handlers.ts)로 모킹되며, 운영 도메인
@@ -10,8 +10,6 @@
  */
 import { test, expect } from './fixtures/test';
 import type { Locator } from '@playwright/test';
-
-const FIXTURE_IMAGE = 'e2e/fixtures/inbody.jpg';
 
 /** YYYY-MM-DD 로 오늘 + offset 일. */
 function dateStr(offsetDays = 0): string {
@@ -65,7 +63,7 @@ test('챌린지 핵심 경로 — 생성부터 코치 대화·새로고침 유�
 
   await test.step('1. 홈 진입', async () => {
     await page.goto('/');
-    await expect(page.getByRole('heading', { name: 'BurnFat', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Burn\s*Fat/ })).toBeVisible();
   });
 
   await test.step('2. 새 대결 만들기 진입', async () => {
@@ -77,7 +75,6 @@ test('챌린지 핵심 경로 — 생성부터 코치 대화·새로고침 유�
     await page.getByLabel('대결 이름').fill('E2E 테스트');
     await page.getByLabel('시작일').fill(dateStr(0));
     await page.getByLabel('종료일').fill(dateStr(28));
-    await page.getByLabel('참가비 (원)').fill('50000');
     await page.getByLabel('관리자 PIN (선택)').fill('1234');
     await page.getByRole('button', { name: '대결 생성' }).click();
     await page.waitForURL('**/c/**');
@@ -100,24 +97,23 @@ test('챌린지 핵심 경로 — 생성부터 코치 대화·새로고침 유�
     await selectMuiOption(dialog, '성별', '남성');
     await dialog.getByLabel('키 (cm)').fill('175');
     await dialog.getByLabel('목표 체지방률 (%)').fill('22');
+    await dialog.getByRole('checkbox', { name: /체지방 정보를 수집·저장하는 데 동의합니다/ }).check();
     await dialog.getByRole('button', { name: '저장' }).click();
     await expect(dialog).toBeHidden();
   });
 
-  await test.step('7. 시작일 인증 (이미지 마스킹)', async () => {
+  await test.step('7. 시작일 인증 (체지방률 숫자만, 사진 없음)', async () => {
     await page.getByRole('button', { name: '시작일 인증' }).first().click();
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
-    await dialog.locator('input[type="file"]').setInputFiles(FIXTURE_IMAGE);
-    // 이미지 로드 후 마스킹 캔버스를 1회 클릭 → "마스킹 적용".
-    const maskCanvas: Locator = dialog.locator('canvas').nth(1);
-    await expect(maskCanvas).toBeVisible();
-    await maskCanvas.click({ position: { x: 100, y: 130 } });
-    await dialog.getByRole('button', { name: '마스킹 적용' }).click();
-    await expect(dialog.getByText('마스킹 적용 완료')).toBeVisible();
+    // 2026-10-19: 인바디 사진은 받지 않는다 — 파일 입력이 없어야 한다.
+    await expect(dialog.locator('input[type="file"]')).toHaveCount(0);
     await dialog.getByLabel('체지방률 (%)').fill('28.0');
+    await dialog.getByRole('checkbox', { name: /체지방 정보를 수집·저장하는 데 동의합니다/ }).check();
     await dialog.getByRole('button', { name: '제출' }).click();
     await expect(dialog).toBeHidden();
+    // 사진 '보기' 버튼도 없어야 한다.
+    await expect(page.getByRole('button', { name: '인증 이미지 보기' })).toHaveCount(0);
   });
 
   await test.step('8. 주간 기록 입력', async () => {
@@ -126,6 +122,7 @@ test('챌린지 핵심 경로 — 생성부터 코치 대화·새로고침 유�
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await dialog.getByLabel('체지방률 (%)').fill('27.5');
+    await dialog.getByRole('checkbox', { name: /체지방 정보를 수집·저장하는 데 동의합니다/ }).check();
     await selectMuiOption(dialog, '운동 횟수', '3회');
     await dialog.getByLabel('평균 수면 시간 (시간)').fill('7');
     await selectMuiOption(dialog, '식단 패턴', '정상');
@@ -136,6 +133,9 @@ test('챌린지 핵심 경로 — 생성부터 코치 대화·새로고침 유�
 
   await test.step('9. AI 조언 받기', async () => {
     await page.getByRole('button', { name: 'AI 조언 보기' }).click();
+    const consent = page.getByRole('dialog', { name: 'AI 기능의 국외 이전 동의 (선택)' });
+    await consent.getByRole('checkbox', { name: '위 국외 이전에 동의합니다.' }).check();
+    await consent.getByRole('button', { name: '동의하고 AI 사용' }).click();
     await expect(page.getByText('E2E 모킹 요약 — 이번 주는 기본기에 집중하세요.')).toBeVisible();
     await expect(page.getByText('하루 물 2L 마시기')).toBeVisible();
   });

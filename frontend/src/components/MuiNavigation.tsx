@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import {
     AppBar,
     Toolbar,
@@ -29,6 +30,8 @@ import {
     Sensors as SensorsIcon,
     TrendingUp as TrendingUpIcon,
     Info as InfoIcon,
+    DarkMode as DarkModeIcon,
+    LightMode as LightModeIcon,
 } from '@mui/icons-material';
 import { User } from '../types';
 import { useTheme } from '../theme/ThemeProvider';
@@ -55,6 +58,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
     unreadCount,
 }) => {
     const { isDarkMode, toggleTheme } = useTheme();
+    const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
     const [drawerOpen, setDrawerOpen] = useState(false);
 
     const toggleDrawer = () => {
@@ -63,10 +67,10 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
 
     const menuItems = [
         { id: 'today', label: '오늘', icon: <HomeIcon /> },
-        { id: 'history', label: 'History', icon: <TrendingUpIcon /> },
-        { id: 'library', label: 'Library', icon: <FitnessCenterIcon /> },
+        { id: 'history', label: '기록', icon: <TrendingUpIcon /> },
+        { id: 'library', label: '라이브러리', icon: <FitnessCenterIcon /> },
         { id: 'preferences', label: '설정', icon: <SettingsIcon /> },
-        { id: 'live', label: 'Live', icon: <SensorsIcon /> },
+        { id: 'live', label: '라이브', icon: <SensorsIcon /> },
         { id: 'burnfat', label: 'BurnFat', icon: <TimerIcon /> },
     ];
 
@@ -82,14 +86,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
             {/* 상단 네비게이션 바 */}
             <AppBar
                 position="sticky"
-                sx={{
-                    backgroundColor: isDarkMode ? 'background.paper' : 'white',
-                    color: 'text.primary',
-                    boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-                    borderBottom: '1px solid',
-                    borderColor: 'divider',
-                    zIndex: 1100,
-                }}
+                sx={{ zIndex: 1100 }}
             >
                 <Toolbar sx={{ px: { xs: 2, md: 3 } }}>
                     {/* 햄버거 메뉴 */}
@@ -97,7 +94,9 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                         edge="start"
                         color="inherit"
                         onClick={toggleDrawer}
-                        sx={{ mr: 2 }}
+                        aria-label="프로필 메뉴"
+                        aria-expanded={drawerOpen}
+                        sx={{ mr: 1 }}
                     >
                         <Avatar
                             sx={{
@@ -118,7 +117,11 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                     </Box>
 
                     {/* 알림 버튼 */}
-                    <IconButton color="inherit" onClick={onNotifications}>
+                    <IconButton
+                        color="inherit"
+                        onClick={onNotifications}
+                        aria-label={unreadCount > 0 ? `알림 ${unreadCount}개` : '알림'}
+                    >
                         <Badge badgeContent={unreadCount} color="error">
                             <NotificationsIcon />
                         </Badge>
@@ -142,13 +145,15 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                                 variant={currentPage === item.id ? 'contained' : 'text'}
                                 onClick={() => onPageChange(item.id)}
                                 startIcon={item.icon}
+                                aria-current={currentPage === item.id ? 'page' : undefined}
                                 sx={{
                                     minWidth: 'auto',
+                                    minHeight: 44,
                                     px: 2,
                                     py: 1,
-                                    borderRadius: 2,
+                                    borderRadius: 999,
                                     textTransform: 'none',
-                                    fontWeight: currentPage === item.id ? 600 : 500,
+                                    fontWeight: currentPage === item.id ? 700 : 500,
                                     whiteSpace: 'nowrap',
                                     flexShrink: 0,
                                 }}
@@ -165,12 +170,22 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                 anchor="left"
                 open={drawerOpen}
                 onClose={toggleDrawer}
-                sx={{
-                    zIndex: 1100,
-                    '& .MuiDrawer-paper': {
-                        width: 280,
-                        backgroundColor: isDarkMode ? 'background.paper' : 'white',
-                        zIndex: 1100,
+                sx={{ zIndex: 1100 }}
+                slotProps={{
+                    transition: reduceMotion
+                        ? { timeout: 0 }
+                        : {
+                            easing: {
+                                enter: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                exit: 'cubic-bezier(0.4, 0, 1, 1)',
+                            },
+                            timeout: { enter: 420, exit: 240 },
+                        },
+                    paper: {
+                        sx: {
+                            width: 320,
+                            backgroundColor: 'background.paper',
+                        },
                     },
                 }}
             >
@@ -178,27 +193,28 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                 <Box
                     sx={{
                         p: 3,
-                        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                        color: 'white',
+                        borderBottom: '1px solid',
+                        borderColor: 'divider',
                     }}
                 >
                     <Stack direction="row" alignItems="center" spacing={2}>
                         <Avatar
                             sx={{
-                                width: 50,
-                                height: 50,
-                                bgcolor: 'rgba(255, 255, 255, 0.2)',
-                                fontSize: '1.5rem',
-                                fontWeight: 'bold',
+                                width: 48,
+                                height: 48,
+                                bgcolor: 'primary.main',
+                                color: 'primary.contrastText',
+                                fontSize: '1.25rem',
+                                fontWeight: 700,
                             }}
                         >
                             {user.name.charAt(0)}
                         </Avatar>
                         <Box>
-                            <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
+                            <Typography variant="h6">
                                 {user.name}님
                             </Typography>
-                            <Typography variant="body2" sx={{ opacity: 0.8 }}>
+                            <Typography variant="body2" color="text.secondary">
                                 크로스핏 애호가
                             </Typography>
                         </Box>
@@ -241,8 +257,8 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                             }}
                             sx={{ px: 3, py: 1.5 }}
                         >
-                            <ListItemIcon sx={{ minWidth: 40, fontSize: '1.5rem' }}>
-                                {isDarkMode ? '☀️' : '🌙'}
+                            <ListItemIcon sx={{ minWidth: 40 }}>
+                                {isDarkMode ? <LightModeIcon /> : <DarkModeIcon />}
                             </ListItemIcon>
                             <ListItemText
                                 primary={isDarkMode ? '라이트 모드' : '다크 모드'}

@@ -1,21 +1,26 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
-    Box, Typography, Button, Stack, Card, CardContent, Chip,
-    Paper, CircularProgress, Alert, Divider,
+    Box, Typography, Button, Stack, Card, CardContent,
+    CircularProgress, Alert,
 } from './common/MuiComponents';
 import {
     PlayArrow as PlayArrowIcon,
     Refresh as RefreshIcon,
     SkipNext as SkipNextIcon,
-    CheckCircle as CheckCircleIcon,
-    AutoAwesome as AutoAwesomeIcon,
-    AccessTime as AccessTimeIcon,
-    FitnessCenter as FitnessCenterIcon,
 } from '@mui/icons-material';
-import { DailyAssignment } from '../types';
-import { todayApi } from '../utils/api';
-import { useTheme } from '../theme/ThemeProvider';
+import { DailyAssignment, WorkoutRecord } from '../types';
+import { personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
 import MuiWorkoutTimer from './MuiWorkoutTimer';
+import XaiTransferConsentDialog from '@burnfat/components/XaiTransferConsentDialog';
+import {
+    clearXaiTransferConsent,
+    hasXaiTransferConsent,
+    saveXaiTransferConsent,
+} from '@burnfat/lib/xaiTransferConsent';
+import { currentStreak, recentRecords, weekStrip } from '../lib/workoutProgress';
+import { difficultyLabel, intensityLabel } from '../lib/workoutLabels';
+import { programIsForDay, seoulToday } from '../lib/wodTitleDate';
 
 interface MuiTodayPageProps {
     goPreferences: () => void;
@@ -24,7 +29,10 @@ interface MuiTodayPageProps {
 const formatDate = (iso?: string | null): string => {
     if (!iso) return '';
     try {
-        const d = new Date(iso);
+        const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+        const d = dateOnly
+            ? new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]))
+            : new Date(iso);
         return d.toLocaleDateString('ko-KR', {
             year: 'numeric', month: 'long', day: 'numeric', weekday: 'short',
         });
@@ -39,13 +47,24 @@ const formatTime = (seconds: number): string => {
     return `${m}:${s}`;
 };
 
+const sourceLabel = (source?: string | null): string | null => {
+    if (source === 'ai_grok') return 'AI 추천';
+    if (source === 'fallback') return '후보에서 선택';
+    if (source) return '직접 선택';
+    return null;
+};
+
 const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
-    const { isDarkMode } = useTheme();
+    const navigate = useNavigate();
     const [assignment, setAssignment] = useState<DailyAssignment | null>(null);
     const [busy, setBusy] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
     const [refreshing, setRefreshing] = useState<boolean>(false);
     const [timerOpen, setTimerOpen] = useState<boolean>(false);
+    const [consentOpen, setConsentOpen] = useState(false);
+    const [xaiOn, setXaiOn] = useState(hasXaiTransferConsent);
+    const [records, setRecords] = useState<WorkoutRecord[]>([]);
+    const [totalWorkouts, setTotalWorkouts] = useState<number | null>(null);
 
     const load = useCallback(async () => {
         setBusy(true);
@@ -53,8 +72,9 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
         try {
             const data = await todayApi.getToday();
             setAssignment(data);
-        } catch (e: any) {
-            setError(e?.message || '오늘의 추천을 가져오지 못했습니다');
+        } catch (e: unknown) {
+            const message = e instanceof Error ? e.message : '오늘의 추천을 가져오지 못했습니다';
+            setError(message);
         } finally {
             setBusy(false);
         }
@@ -64,13 +84,37 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
         load();
     }, [load]);
 
+    useEffect(() => {
+        let cancelled = false;
+        void (async () => {
+            try {
+                const [recordData, stats] = await Promise.all([
+                    workoutRecordsApi.getUserRecords(),
+                    personalStatsApi.getStats(),
+                ]);
+                if (cancelled) return;
+                setRecords(recordData.records ?? []);
+                setTotalWorkouts(stats.total_workouts);
+            } catch {
+                if (!cancelled) {
+                    setRecords([]);
+                    setTotalWorkouts(null);
+                }
+            }
+        })();
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
     const handleRefresh = async () => {
         setRefreshing(true);
         try {
             const data = await todayApi.refresh();
             setAssignment(data);
-        } catch (e: any) {
-            window.alert(e?.message || '추천 새로받기에 실패했습니다');
+        } catch (e: unknown) {
+            const message = e instanceof Error ? e.message : '추천 새로받기에 실패했습니다';
+            window.alert(message);
         } finally {
             setRefreshing(false);
         }
@@ -80,8 +124,9 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
         try {
             const res = await todayApi.skip();
             setAssignment(res.assignment);
-        } catch (e: any) {
-            window.alert(e?.message || '건너뛰기에 실패했습니다');
+        } catch (e: unknown) {
+            const message = e instanceof Error ? e.message : '건너뛰기에 실패했습니다';
+            window.alert(message);
         }
     };
 
@@ -96,8 +141,9 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
             const res = await todayApi.complete({ completion_time: seconds });
             setAssignment(res.assignment);
             setTimerOpen(false);
-        } catch (e: any) {
-            window.alert(e?.message || '완료 기록에 실패했습니다');
+        } catch (e: unknown) {
+            const message = e instanceof Error ? e.message : '완료 기록에 실패했습니다';
+            window.alert(message);
         }
     };
 
@@ -120,17 +166,32 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
     }
 
     const program = assignment?.program;
-    const completed = !!assignment?.completed_at;
-    const skipped = !!assignment?.skipped_at;
+    // 제목이 다른 날(10/17)이거나 예전에 만든 이름 없는 WOD면 오늘 운동으로 보여 주지 않는다.
+    const visibleProgram = program && programIsForDay(program, seoulToday()) ? program : null;
+    const completed = !!visibleProgram && !!assignment?.completed_at;
+    const skipped = !!visibleProgram && !!assignment?.skipped_at;
     const refreshLeft = Math.max(
         0,
         (assignment?.daily_refresh_limit ?? 3) - (assignment?.refresh_count ?? 0)
     );
+    const days = weekStrip(records);
+    const activeDays = days.filter((day) => day.count > 0).length;
+    const streak = currentStreak(records);
+    const recent = recentRecords(records, 4);
+    const ring = Math.round((activeDays / 7) * 360);
+    const meta = [
+        difficultyLabel(visibleProgram?.difficulty),
+        visibleProgram && assignment?.duration_estimate_minutes ? `${assignment.duration_estimate_minutes}분` : null,
+        visibleProgram && assignment?.intensity_hint ? `강도 ${intensityLabel(assignment.intensity_hint)}` : null,
+        visibleProgram ? sourceLabel(assignment?.source) : null,
+    ].filter((part): part is string => Boolean(part));
+    const headline = visibleProgram?.title || '오늘 운동이 없습니다';
+    const compactHeadline = !visibleProgram || headline.length > 24;
 
-    if (timerOpen && program) {
+    if (timerOpen && visibleProgram) {
         return (
             <MuiWorkoutTimer
-                programTitle={program.title}
+                programTitle={visibleProgram.title}
                 onComplete={handleTimerComplete}
                 onCancel={() => setTimerOpen(false)}
             />
@@ -138,131 +199,279 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
     }
 
     return (
-        <Box sx={{ maxWidth: 720, mx: 'auto', p: { xs: 2, md: 3 } }}>
-            <Stack direction="row" alignItems="baseline" justifyContent="space-between" sx={{ mb: 1 }}>
-                <Typography variant="overline" color="text.secondary">
-                    {formatDate(assignment?.assignment_date || new Date().toISOString())}
-                </Typography>
-                <Typography variant="caption" color="text.secondary">
-                    오늘의 PT
-                </Typography>
-            </Stack>
-
-            <Typography variant="h5" sx={{ fontWeight: 700, mb: 2 }}>
-                오늘의 운동
-            </Typography>
-
-            {assignment && !program && (
-                <Alert
-                    severity="info"
-                    sx={{ mb: 2 }}
-                    action={
-                        <Button color="inherit" size="small" onClick={goPreferences}>
-                            선호 입력
-                        </Button>
-                    }
-                >
-                    추천 가능한 WOD가 부족합니다. 선호도를 입력하거나 라이브러리에 새 WOD를 추가해 보세요.
-                </Alert>
-            )}
-
-            <Card
+        <Box sx={{ maxWidth: 1120, mx: 'auto', px: { xs: 2, md: 5 }, py: { xs: 3, md: 6 } }}>
+            <Box
+                className="wb-rise"
                 sx={{
-                    background: isDarkMode
-                        ? 'linear-gradient(135deg, rgba(25,118,210,0.18), rgba(66,165,245,0.08))'
-                        : 'linear-gradient(135deg, #e3f2fd, #ffffff)',
-                    border: '1px solid',
-                    borderColor: 'divider',
-                    boxShadow: '0 6px 20px rgba(0,0,0,0.06)',
-                    mb: 2,
+                    display: 'grid',
+                    gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 1.45fr) minmax(280px, 0.75fr)' },
+                    gap: { xs: 4, md: 6 },
+                    alignItems: 'start',
                 }}
             >
-                <CardContent>
-                    <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
-                        <FitnessCenterIcon color="primary" />
-                        <Typography variant="h6" sx={{ fontWeight: 700 }}>
-                            {program?.title || '추천 후보 부족'}
-                        </Typography>
-                        {completed && <Chip label="완료" color="success" size="small" icon={<CheckCircleIcon />} />}
-                        {skipped && <Chip label="건너뜀" color="warning" size="small" />}
-                    </Stack>
+                <Box>
+                    <Typography
+                        variant="overline"
+                        color="text.secondary"
+                        sx={{ letterSpacing: '0.14em' }}
+                    >
+                        {formatDate(assignment?.assignment_date || new Date().toISOString())}
+                    </Typography>
+                    <Typography
+                        variant="h1"
+                        component="h1"
+                        sx={{
+                            mt: 1,
+                            maxWidth: '100%',
+                            fontSize: compactHeadline
+                                ? 'clamp(1.65rem, 4.6vw, 3.25rem)'
+                                : 'clamp(2.5rem, 14vw, 5.6rem)',
+                            lineHeight: compactHeadline ? 1.15 : 0.95,
+                            letterSpacing: compactHeadline ? '-0.03em' : '-0.055em',
+                            fontWeight: 700,
+                            overflowWrap: 'anywhere',
+                            wordBreak: 'break-word',
+                        }}
+                    >
+                        {headline}
+                    </Typography>
 
-                    <Stack direction="row" spacing={1} sx={{ mb: 2, flexWrap: 'wrap' }}>
-                        {program?.difficulty && <Chip size="small" label={program.difficulty} />}
-                        {assignment?.duration_estimate_minutes && (
-                            <Chip
-                                size="small"
-                                icon={<AccessTimeIcon />}
-                                label={`${assignment.duration_estimate_minutes}분 예상`}
-                            />
-                        )}
-                        {assignment?.intensity_hint && (
-                            <Chip size="small" color="primary" variant="outlined" label={`강도: ${assignment.intensity_hint}`} />
-                        )}
-                        {assignment?.source && (
-                            <Chip size="small" variant="outlined" label={assignment.source === 'ai_grok' ? 'AI 추천' : (assignment.source === 'fallback' ? '폴백' : '직접')} />
-                        )}
-                    </Stack>
-
-                    {assignment?.ai_rationale && (
-                        <Paper
-                            elevation={0}
-                            sx={{
-                                p: 2, mb: 2, bgcolor: isDarkMode ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-                                borderRadius: 2, display: 'flex', gap: 1.5, alignItems: 'flex-start',
-                            }}
-                        >
-                            <AutoAwesomeIcon color="primary" />
-                            <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', lineHeight: 1.6 }}>
-                                {assignment.ai_rationale}
+                    <Card className="wb-rise" sx={{ mt: 4, animationDelay: '70ms' }}>
+                        <CardContent sx={{ p: { xs: 2.5, sm: 4 } }}>
+                            {visibleProgram ? (
+                            <>
+                            <Typography variant="overline" color="primary" sx={{ letterSpacing: '0.16em' }}>
+                                {completed ? '완료' : skipped ? '건너뜀' : '오늘의 WOD'}
                             </Typography>
-                        </Paper>
+                            {meta.length > 0 && (
+                                <Typography variant="body1" color="text.secondary" sx={{ mt: 1.5 }}>
+                                    {meta.join('  ·  ')}
+                                </Typography>
+                            )}
+                            <Typography variant="body1" sx={{ mt: 2.5, maxWidth: 560, lineHeight: 1.6 }}>
+                                {assignment?.ai_rationale
+                                    || (xaiOn
+                                        ? 'AI가 고른 오늘의 WOD입니다. 닉네임·사진·체지방은 보내지 않습니다.'
+                                        : '지금은 후보 중에서 고릅니다. AI 추천은 동의한 뒤에만 켜집니다.')}
+                            </Typography>
+                            <Button
+                                variant="text"
+                                onClick={() => {
+                                    if (xaiOn) {
+                                        clearXaiTransferConsent();
+                                        setXaiOn(false);
+                                        return;
+                                    }
+                                    setConsentOpen(true);
+                                }}
+                                sx={{
+                                    mt: 3,
+                                    px: 0,
+                                    minHeight: 44,
+                                    display: 'flex',
+                                    justifyContent: 'flex-start',
+                                }}
+                            >
+                                {xaiOn ? '동의 철회' : 'AI 추천 동의'}
+                            </Button>
+                            <Button
+                                variant="contained"
+                                size="large"
+                                fullWidth
+                                startIcon={<PlayArrowIcon />}
+                                disabled={!visibleProgram?.id || completed}
+                                onClick={handleStart}
+                                sx={{ mt: 1.5, minHeight: 56, fontSize: '1.05rem', fontWeight: 700 }}
+                            >
+                                {completed ? '오늘 운동 완료' : '시작하기'}
+                            </Button>
+                            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ mt: 1 }}>
+                                <Button
+                                    variant="text"
+                                    startIcon={<RefreshIcon />}
+                                    onClick={handleRefresh}
+                                    disabled={refreshLeft <= 0 || refreshing || completed}
+                                    sx={{ minHeight: 44 }}
+                                >
+                                    {refreshing ? '추천 중…' : `다른 추천 (${refreshLeft})`}
+                                </Button>
+                                <Button
+                                    variant="text"
+                                    color="warning"
+                                    startIcon={<SkipNextIcon />}
+                                    onClick={handleSkip}
+                                    disabled={completed || skipped}
+                                    sx={{ minHeight: 44 }}
+                                >
+                                    건너뛰기
+                                </Button>
+                            </Stack>
+                            </>
+                            ) : (
+                            <>
+                            <Typography variant="overline" color="primary" sx={{ letterSpacing: '0.16em' }}>
+                                오늘의 WOD
+                            </Typography>
+                            <Typography variant="body1" sx={{ mt: 2.5, maxWidth: 560, lineHeight: 1.6 }}>
+                                오늘 날짜의 WOD가 없습니다. 새 운동을 만들면 이 화면에 표시됩니다.
+                            </Typography>
+                            <Button
+                                variant="contained"
+                                size="large"
+                                fullWidth
+                                onClick={() => navigate('/create')}
+                                sx={{ mt: 3, minHeight: 56, fontSize: '1.05rem', fontWeight: 700 }}
+                            >
+                                WOD 만들기
+                            </Button>
+                            <Button
+                                variant="text"
+                                onClick={goPreferences}
+                                sx={{ mt: 1, px: 0, minHeight: 44, display: 'flex', justifyContent: 'flex-start' }}
+                            >
+                                선호도 설정
+                            </Button>
+                            </>
+                            )}
+                        </CardContent>
+                    </Card>
+
+                    {visibleProgram && assignment?.completed_at && (
+                        <Alert severity="success" sx={{ mt: 2 }}>
+                            오늘 운동을 완료하셨어요. 기록 탭에서 확인할 수 있습니다.
+                        </Alert>
                     )}
+                </Box>
 
-                    <Divider sx={{ my: 2 }} />
+                <Stack spacing={3} className="wb-rise" sx={{ animationDelay: '120ms', pt: { md: 8 } }}>
+                    <Card>
+                        <CardContent sx={{ p: 3 }}>
+                            <Stack direction="row" spacing={2.5} alignItems="center">
+                                <Box
+                                    role="img"
+                                    aria-label={`이번 주 ${activeDays}일 운동`}
+                                    sx={(theme) => ({
+                                        width: 92,
+                                        height: 92,
+                                        borderRadius: '50%',
+                                        background: `conic-gradient(${theme.palette.primary.main} ${ring}deg, ${theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)'} 0)`,
+                                        display: 'grid',
+                                        placeItems: 'center',
+                                        flexShrink: 0,
+                                    })}
+                                >
+                                    <Box
+                                        sx={{
+                                            width: 68,
+                                            height: 68,
+                                            borderRadius: '50%',
+                                            bgcolor: 'background.paper',
+                                            display: 'grid',
+                                            placeItems: 'center',
+                                            textAlign: 'center',
+                                            lineHeight: 1,
+                                        }}
+                                    >
+                                        <Box>
+                                            <Typography sx={{ fontWeight: 700, letterSpacing: '-0.04em', fontSize: '1.35rem', lineHeight: 1 }}>
+                                                {activeDays}
+                                            </Typography>
+                                            <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1 }}>
+                                                / 7
+                                            </Typography>
+                                        </Box>
+                                    </Box>
+                                </Box>
+                                <Box>
+                                    <Typography variant="overline" color="text.secondary">이번 주</Typography>
+                                    <Typography sx={{ fontSize: '1.65rem', fontWeight: 700, letterSpacing: '-0.04em', lineHeight: 1.1 }}>
+                                        {streak}일 연속
+                                    </Typography>
+                                    <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
+                                        {totalWorkouts == null ? '기록을 불러오는 중' : `누적 ${totalWorkouts}회`}
+                                    </Typography>
+                                </Box>
+                            </Stack>
+                            <Stack direction="row" justifyContent="space-between" sx={{ mt: 3 }}>
+                                {days.map((day) => (
+                                    <Box key={day.key} sx={{ textAlign: 'center', minWidth: 28 }}>
+                                        <Box
+                                            sx={{
+                                                width: 28,
+                                                height: 28,
+                                                mx: 'auto',
+                                                borderRadius: 1,
+                                                bgcolor: day.count > 0 ? 'primary.main' : 'action.hover',
+                                                color: day.count > 0 ? 'primary.contrastText' : 'text.secondary',
+                                                display: 'grid',
+                                                placeItems: 'center',
+                                                fontSize: '0.75rem',
+                                                fontWeight: 700,
+                                                outline: day.isToday ? '2px solid' : 'none',
+                                                outlineColor: 'text.primary',
+                                                outlineOffset: 2,
+                                            }}
+                                        >
+                                            {day.count > 0 ? day.count : ''}
+                                        </Box>
+                                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mt: 0.75 }}>
+                                            {day.label}
+                                        </Typography>
+                                    </Box>
+                                ))}
+                            </Stack>
+                        </CardContent>
+                    </Card>
 
-                    <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
-                        <Button
-                            variant="contained"
-                            size="large"
-                            startIcon={<PlayArrowIcon />}
-                            disabled={!program?.id || completed}
-                            onClick={handleStart}
-                            sx={{ flexGrow: 1, py: 1.5, fontWeight: 700 }}
-                        >
-                            {completed ? '오늘 운동 완료' : '시작하기'}
-                        </Button>
-                        <Button
-                            variant="outlined"
-                            startIcon={<RefreshIcon />}
-                            onClick={handleRefresh}
-                            disabled={refreshLeft <= 0 || refreshing || completed}
-                        >
-                            {refreshing ? '추천 중…' : `다른 추천 (${refreshLeft})`}
-                        </Button>
-                        <Button
-                            variant="text"
-                            color="warning"
-                            startIcon={<SkipNextIcon />}
-                            onClick={handleSkip}
-                            disabled={completed || skipped}
-                        >
-                            건너뛰기
-                        </Button>
-                    </Stack>
-                </CardContent>
-            </Card>
+                    <Card>
+                        <CardContent sx={{ p: 3 }}>
+                            <Stack direction="row" justifyContent="space-between" alignItems="baseline" sx={{ mb: 1.5 }}>
+                                <Typography variant="h6">최근 기록</Typography>
+                                <Button size="small" onClick={() => navigate('/history')} sx={{ minHeight: 44 }}>
+                                    전체
+                                </Button>
+                            </Stack>
+                            {recent.length === 0 ? (
+                                <Typography variant="body2" color="text.secondary">
+                                    아직 기록이 없습니다. 오늘 운동을 마치면 여기에 쌓입니다.
+                                </Typography>
+                            ) : (
+                                <Stack spacing={1.75}>
+                                    {recent.map((record) => (
+                                        <Stack key={record.id} direction="row" justifyContent="space-between" alignItems="baseline" spacing={2}>
+                                            <Box sx={{ minWidth: 0 }}>
+                                                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em' }} noWrap>
+                                                    {record.program_title || '운동'}
+                                                </Typography>
+                                                <Typography variant="caption" color="text.secondary">
+                                                    {formatDate(record.completed_at)}
+                                                </Typography>
+                                            </Box>
+                                            <Typography sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 650, flexShrink: 0 }}>
+                                                {formatTime(record.completion_time)}
+                                            </Typography>
+                                        </Stack>
+                                    ))}
+                                </Stack>
+                            )}
+                        </CardContent>
+                    </Card>
 
-            {assignment?.completed_at && (
-                <Alert severity="success" sx={{ mb: 2 }}>
-                    오늘 운동을 완료하셨어요! 기록은 History에서 확인할 수 있습니다.
-                </Alert>
-            )}
-
-            <Typography variant="body2" color="text.secondary">
-                푸시 시간/난이도/사용 기구를 바꾸려면{' '}
-                <Button size="small" onClick={goPreferences}>선호도 설정</Button>
-            </Typography>
+                    <Button variant="text" onClick={goPreferences} sx={{ alignSelf: 'flex-start', px: 0, minHeight: 44 }}>
+                        선호도 설정
+                    </Button>
+                </Stack>
+            </Box>
+            <XaiTransferConsentDialog
+                open={consentOpen}
+                onClose={() => setConsentOpen(false)}
+                onAgree={() => {
+                    saveXaiTransferConsent();
+                    setXaiOn(true);
+                    setConsentOpen(false);
+                    void load();
+                }}
+            />
         </Box>
     );
 };

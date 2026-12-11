@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect } from 'react';
+import Box from '@mui/material/Box';
 import {
     BrowserRouter,
     Navigate,
@@ -21,6 +22,7 @@ import MuiStepBasedCreateProgramPage from './components/MuiStepBasedCreateProgra
 import MuiNotificationsPage from './components/MuiNotificationsPage';
 import { isBurnFatHost } from './lib/env';
 import MuiAboutPage from './components/MuiAboutPage';
+import PremiumFakeDoorPage from './components/PremiumFakeDoorPage';
 import LiveSessionPage from './components/LiveSessionPage';
 
 const BurnFatApp = React.lazy(() => import('./pages/BurnFatApp'));
@@ -100,7 +102,9 @@ const AppShellLayout: React.FC = () => {
                 onNotifications={() => navigate('/notifications')}
                 unreadCount={unreadCount}
             />
-            <Outlet />
+            <Box key={location.pathname} className="wb-route">
+                <Outlet />
+            </Box>
             {MuiWebSocketDebugger ? (
                 <React.Suspense fallback={null}>
                     <MuiWebSocketDebugger />
@@ -124,6 +128,8 @@ const AppRoutes: React.FC = () => {
 
     return (
         <Routes>
+            <Route path="/premium" element={<PremiumFakeDoorPage />} />
+            <Route path="/pricing-test" element={<PremiumFakeDoorPage />} />
             <Route element={<GuestOnly />}>
                 <Route
                     path="/login"

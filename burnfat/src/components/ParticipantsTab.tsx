@@ -7,13 +7,15 @@ import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import AddIcon from '@mui/icons-material/Add';
 import EditIcon from '@mui/icons-material/Edit';
-import PhotoCameraIcon from '@mui/icons-material/PhotoCamera';
 import type { ParticipantWithSubmissions } from '../types';
-import { resolveImageUrl } from '../lib/signedImage';
 import { EndAuthButton } from '../theme/rankAnimations';
+import { canViewSubmissionBodyFat, formatBodyFatPercent } from '../lib/bodyFatVisibility';
 
 interface ParticipantsTabProps {
-  /** 대결방 코드 — 인증 이미지 서버측 서명(room code 검증)에 사용. */
+  /**
+   * 대결방 코드. 인증 이미지 표시를 내린 뒤(2026-10-19, 사진 미수집) 이 컴포넌트에서는 쓰지 않는다.
+   * 호출부 호환을 위해 prop 은 유지.
+   */
   challengeCode: string;
   participants: ParticipantWithSubmissions[];
   /** 전 참가자의 종료 인증이 끝났는지 — 종료 인증 값 노출 여부를 결정. */
@@ -21,6 +23,7 @@ interface ParticipantsTabProps {
   onAuthStart: (p: ParticipantWithSubmissions) => void;
   onAuthEnd: (p: ParticipantWithSubmissions) => void;
   onOpenBasicInfo: (p: ParticipantWithSubmissions) => void;
+  /** 사진 표시 제거 후 이 컴포넌트에서는 쓰지 않는다. 호출부 호환을 위해 유지. */
   onToast: (msg: string) => void;
 }
 
@@ -44,39 +47,22 @@ const getEndBtnColor = (participantId: string) => {
 
 /**
  * Sprint 3 Phase B — ChallengePage Tab 0 (참가자 / 인증) 의 카드 목록.
- * 시작 체지방률 내림차순으로 정렬해 인증 진행 상태를 보여 준다.
+ * 닉네임 순으로 보여 준다. 체지방 숫자로 줄을 세우면 가린 값이 순서로 드러난다.
  */
 export default function ParticipantsTab({
-  challengeCode,
   participants,
   allEndComplete,
   onAuthStart,
   onAuthEnd,
   onOpenBasicInfo,
-  onToast,
 }: ParticipantsTabProps) {
-  const participantsWithRank = [...participants]
-    .map((p) => {
-      const start = p.submissions.find((s) => s.type === 'start');
-      const startBodyFat = start ? Number(start.body_fat_rate) : null;
-      return { ...p, startBodyFat };
-    })
-    .sort((a, b) => {
-      if (a.startBodyFat == null && b.startBodyFat == null) return 0;
-      if (a.startBodyFat == null) return 1;
-      if (b.startBodyFat == null) return -1;
-      return b.startBodyFat - a.startBodyFat;
-    });
-  const topStartBodyFat =
-    participantsWithRank.find((p) => p.startBodyFat != null)?.startBodyFat ?? null;
+  const participantsWithRank = [...participants].sort((a, b) =>
+    a.nickname.localeCompare(b.nickname, 'ko')
+  );
 
   return (
     <Box sx={{ px: 2, pt: 2 }}>
-      {participantsWithRank.map((p, idx) => {
-        const gap =
-          topStartBodyFat != null && p.startBodyFat != null
-            ? topStartBodyFat - p.startBodyFat
-            : null;
+      {participantsWithRank.map((p) => {
         return (
           <Card key={p.id} sx={{ mb: 2 }}>
             <CardContent sx={{ p: 2 }}>
@@ -91,24 +77,9 @@ export default function ParticipantsTab({
               >
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                   <Typography variant="body2" color="text.secondary" sx={{ minWidth: 24 }}>
-                    {p.startBodyFat != null ? `#${idx + 1}` : '-'}
+                    ·
                   </Typography>
                   <Typography fontWeight={600}>{p.nickname}</Typography>
-                  {gap != null && gap > 0 && (
-                    <Typography
-                      variant="caption"
-                      sx={{
-                        color: 'warning.main',
-                        fontWeight: 600,
-                        bgcolor: 'warning.50',
-                        px: 1,
-                        py: 0.25,
-                        borderRadius: 1,
-                      }}
-                    >
-                      1등과 격차 +{gap.toFixed(1)}%p
-                    </Typography>
-                  )}
                 </Box>
                 <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
                   <Tooltip title="기본정보 수정">
@@ -188,38 +159,14 @@ export default function ParticipantsTab({
                           sx={{ flex: '1 1 auto', minWidth: 0 }}
                         >
                           {s.type === 'start' ? '시작' : '종료'}: 체지방률{' '}
-                          <strong>{Number(s.body_fat_rate).toFixed(1)}%</strong>
+                          <strong>
+                            {formatBodyFatPercent(
+                              s.body_fat_rate,
+                              canViewSubmissionBodyFat(s.id)
+                            )}
+                          </strong>
                         </Typography>
-                        {s.image_url ? (
-                          <Tooltip title="탭하여 이미지 보기">
-                            <Button
-                              size="small"
-                              variant="outlined"
-                              color="primary"
-                              startIcon={<PhotoCameraIcon sx={{ fontSize: 14 }} />}
-                              sx={{
-                                minHeight: 28,
-                                minWidth: 40,
-                                py: 0.25,
-                                px: 0.75,
-                                fontSize: '0.75rem',
-                                flexShrink: 0,
-                              }}
-                              aria-label="인증 이미지 보기"
-                              onClick={async () => {
-                                // storage path → 백엔드 서명 URL (room code 검증, 1시간)
-                                const url = await resolveImageUrl(s.image_url, challengeCode);
-                                if (!url) {
-                                  onToast('이미지를 불러오지 못했습니다.');
-                                  return;
-                                }
-                                window.open(url, '_blank', 'noopener,noreferrer');
-                              }}
-                            >
-                              보기
-                            </Button>
-                          </Tooltip>
-                        ) : null}
+                        {/* 인증 사진 표시는 내렸다 (2026-10-19 결정: 숫자만, 사진 미수집). 기존 파일은 삭제 절차 대상. */}
                       </Box>
                     );
                   })}

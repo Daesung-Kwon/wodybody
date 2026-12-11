@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { ThemeProvider as MuiThemeProvider, CssBaseline } from '@mui/material';
 import { crossfitTheme, crossfitDarkTheme } from './theme';
 
@@ -22,6 +22,15 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
         const savedTheme = localStorage.getItem('crossfit-theme');
         return savedTheme === 'dark';
     });
+
+    useEffect(() => {
+        const background = isDarkMode ? '#000000' : '#f5f5f7';
+        document.documentElement.style.backgroundColor = background;
+        document.body.style.backgroundColor = background;
+        document.documentElement.style.colorScheme = isDarkMode ? 'dark' : 'light';
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', background);
+    }, [isDarkMode]);
 
     // 테마 토글 함수
     const toggleTheme = () => {

@@ -14,7 +14,8 @@ class Config:
     SESSION_COOKIE_SECURE = os.environ.get('SESSION_COOKIE_SECURE', 'False').lower() == 'true'
     PERMANENT_SESSION_LIFETIME = timedelta(hours=24)
     
-    # CORS 설정
+    # 이 Config 클래스는 app.py 가 쓰지 않는다.
+    # 실제 허용 목록은 cors_origins.resolve_cors_origins().
     CORS_ORIGINS = os.environ.get('CORS_ORIGINS', 'http://localhost:3000').split(',')
     CORS_SUPPORTS_CREDENTIALS = True
     CORS_ALLOW_HEADERS = ["Content-Type", "Authorization"]

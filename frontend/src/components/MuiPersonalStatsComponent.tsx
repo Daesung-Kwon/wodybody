@@ -1,7 +1,6 @@
 import React from 'react';
 import {
-    Box, Typography, Card, CardContent, Stack, Chip, Avatar,
-    Paper
+    Box, Typography, Stack, Chip, Paper
 } from './common/MuiComponents';
 import {
     TrendingUp as TrendingUpIcon,
@@ -56,127 +55,50 @@ const MuiPersonalStatsComponent: React.FC<MuiPersonalStatsComponentProps> = ({ s
                 개인 통계
             </Typography>
 
-            {/* 컴팩트한 통계 카드들 */}
+            {/* 통계 타일 2×2 */}
             <Box sx={{
                 display: 'grid',
-                gridTemplateColumns: {
-                    xs: '1fr',
-                    sm: 'repeat(2, 1fr)',
-                    lg: 'repeat(4, 1fr)'
-                },
-                gap: 2
+                gridTemplateColumns: 'repeat(2, 1fr)',
+                border: '1px solid',
+                borderColor: 'divider',
+                borderRadius: 2,
+                overflow: 'hidden'
             }}>
-                {/* 총 운동 횟수 */}
-                <Card sx={{
-                    borderRadius: 2,
-                    background: 'linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%)',
-                    color: 'white',
-                    minHeight: 80
-                }}>
-                    <CardContent sx={{ p: 2 }}>
-                        <Stack direction="row" alignItems="center" spacing={2}>
-                            <Avatar sx={{
-                                bgcolor: 'rgba(255, 255, 255, 0.2)',
-                                width: 32,
-                                height: 32
-                            }}>
-                                <FitnessCenterIcon sx={{ fontSize: 18 }} />
-                            </Avatar>
-                            <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-                                    {stats.total_workouts}
-                                </Typography>
-                                <Typography variant="caption" sx={{ opacity: 0.9 }}>
-                                    총 운동 횟수
-                                </Typography>
-                            </Box>
-                        </Stack>
-                    </CardContent>
-                </Card>
+                {/* 1번: 총 운동 횟수 */}
+                <Box sx={{ p: 2 }}>
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                        <FitnessCenterIcon sx={{ color: 'success.main', fontSize: 20 }} />
+                        <Typography variant="caption" sx={{ color: 'text.secondary' }}>총 운동 횟수</Typography>
+                    </Stack>
+                    <Typography variant="h6" sx={{ fontWeight: 700, mt: 1, color: 'text.primary' }}>{stats.total_workouts}회</Typography>
+                </Box>
 
-                {/* 평균 기록 */}
-                <Card sx={{
-                    borderRadius: 2,
-                    background: 'linear-gradient(135deg, #2196F3 0%, #42A5F5 100%)',
-                    color: 'white',
-                    minHeight: 80
-                }}>
-                    <CardContent sx={{ p: 2 }}>
-                        <Stack direction="row" alignItems="center" spacing={2}>
-                            <Avatar sx={{
-                                bgcolor: 'rgba(255, 255, 255, 0.2)',
-                                width: 32,
-                                height: 32
-                            }}>
-                                <TimerIcon sx={{ fontSize: 18 }} />
-                            </Avatar>
-                            <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-                                    {formatTime(stats.average_time)}
-                                </Typography>
-                                <Typography variant="caption" sx={{ opacity: 0.9 }}>
-                                    평균 기록
-                                </Typography>
-                            </Box>
-                        </Stack>
-                    </CardContent>
-                </Card>
+                {/* 2번: 평균 기록 */}
+                <Box sx={{ p: 2, borderLeft: '1px solid', borderColor: 'divider' }}>
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                        <TimerIcon sx={{ color: 'primary.main', fontSize: 20 }} />
+                        <Typography variant="caption" sx={{ color: 'text.secondary' }}>평균 기록</Typography>
+                    </Stack>
+                    <Typography variant="h6" sx={{ fontWeight: 700, mt: 1, color: 'text.primary' }}>{formatTime(stats.average_time)}</Typography>
+                </Box>
 
-                {/* 최고 기록 */}
-                <Card sx={{
-                    borderRadius: 2,
-                    background: 'linear-gradient(135deg, #FF9800 0%, #FFB74D 100%)',
-                    color: 'white',
-                    minHeight: 80
-                }}>
-                    <CardContent sx={{ p: 2 }}>
-                        <Stack direction="row" alignItems="center" spacing={2}>
-                            <Avatar sx={{
-                                bgcolor: 'rgba(255, 255, 255, 0.2)',
-                                width: 32,
-                                height: 32
-                            }}>
-                                <EmojiEventsIcon sx={{ fontSize: 18 }} />
-                            </Avatar>
-                            <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-                                    {formatTime(stats.best_time)}
-                                </Typography>
-                                <Typography variant="caption" sx={{ opacity: 0.9 }}>
-                                    최고 기록
-                                </Typography>
-                            </Box>
-                        </Stack>
-                    </CardContent>
-                </Card>
+                {/* 3번: 최고 기록 */}
+                <Box sx={{ p: 2, borderTop: '1px solid', borderColor: 'divider' }}>
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                        <EmojiEventsIcon sx={{ color: 'warning.main', fontSize: 20 }} />
+                        <Typography variant="caption" sx={{ color: 'text.secondary' }}>최고 기록</Typography>
+                    </Stack>
+                    <Typography variant="h6" sx={{ fontWeight: 700, mt: 1, color: 'text.primary' }}>{formatTime(stats.best_time)}</Typography>
+                </Box>
 
-                {/* 개선도 */}
-                <Card sx={{
-                    borderRadius: 2,
-                    background: 'linear-gradient(135deg, #9C27B0 0%, #BA68C8 100%)',
-                    color: 'white',
-                    minHeight: 80
-                }}>
-                    <CardContent sx={{ p: 2 }}>
-                        <Stack direction="row" alignItems="center" spacing={2}>
-                            <Avatar sx={{
-                                bgcolor: 'rgba(255, 255, 255, 0.2)',
-                                width: 32,
-                                height: 32
-                            }}>
-                                {getImprovementIcon(stats.recent_improvement)}
-                            </Avatar>
-                            <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
-                                    {stats.recent_improvement > 0 ? '+' : ''}{stats.recent_improvement.toFixed(1)}%
-                                </Typography>
-                                <Typography variant="caption" sx={{ opacity: 0.9 }}>
-                                    최근 개선도
-                                </Typography>
-                            </Box>
-                        </Stack>
-                    </CardContent>
-                </Card>
+                {/* 4번: 최근 개선도 */}
+                <Box sx={{ p: 2, borderLeft: '1px solid', borderTop: '1px solid', borderColor: 'divider' }}>
+                    <Stack direction="row" alignItems="center" spacing={1}>
+                        <Box component="span" sx={{ display: 'inline-flex', color: 'secondary.main', '& svg': { fontSize: 20 } }}>{getImprovementIcon(stats.recent_improvement)}</Box>
+                        <Typography variant="caption" sx={{ color: 'text.secondary' }}>최근 개선도</Typography>
+                    </Stack>
+                    <Typography variant="h6" sx={{ fontWeight: 700, mt: 1, color: 'text.primary' }}>{stats.recent_improvement > 0 ? '+' : ''}{stats.recent_improvement.toFixed(1)}%</Typography>
+                </Box>
             </Box>
 
             {/* 개선도 상세 정보 */}

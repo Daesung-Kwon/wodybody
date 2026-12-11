@@ -19,6 +19,7 @@ import MuiTodayPage from './components/MuiTodayPage';
 import MuiPreferencesPage from './components/MuiPreferencesPage';
 import MuiPersonalRecordsPage from './components/MuiPersonalRecordsPage';
 import MuiStepBasedCreateProgramPage from './components/MuiStepBasedCreateProgramPage';
+import MuiLibraryPage from './components/MuiLibraryPage';
 import MuiNotificationsPage from './components/MuiNotificationsPage';
 import { isBurnFatHost } from './lib/env';
 import MuiAboutPage from './components/MuiAboutPage';
@@ -88,7 +89,8 @@ const AppShellLayout: React.FC = () => {
         };
     }, [navigate]);
 
-    const page = location.pathname.replace(/^\//, '').split('/')[0] || 'today';
+    const rawPage = location.pathname.replace(/^\//, '').split('/')[0] || 'today';
+    const page = rawPage === 'create' ? 'library' : rawPage;
 
     return (
         <>
@@ -158,15 +160,7 @@ const AppRoutes: React.FC = () => {
                 <Route element={<AppShell />}>
                     <Route path="/today" element={<MuiTodayPage goPreferences={() => navigate('/preferences')} />} />
                     <Route path="/history" element={<MuiPersonalRecordsPage />} />
-                    <Route
-                        path="/library"
-                        element={(
-                            <MuiStepBasedCreateProgramPage
-                                goMy={() => navigate('/library')}
-                                goPrograms={() => navigate('/today')}
-                            />
-                        )}
-                    />
+                    <Route path="/library" element={<MuiLibraryPage />} />
                     <Route
                         path="/create"
                         element={(

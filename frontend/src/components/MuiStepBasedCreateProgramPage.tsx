@@ -22,6 +22,7 @@ import MuiLoadingSpinner from './MuiLoadingSpinner';
 import MuiWodStatusCard from './MuiWodStatusCard';
 import MuiAlertDialog from './MuiAlertDialog';
 import { useTheme } from '../theme/ThemeProvider';
+import { difficultyLabel } from '../lib/workoutLabels';
 
 type ExerciseMode = 'simple' | 'wod' | null;
 
@@ -146,14 +147,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
         }
     };
 
-    const getDifficultyLabel = (difficulty: string) => {
-        switch (difficulty) {
-            case 'beginner': return '초급';
-            case 'intermediate': return '중급';
-            case 'advanced': return '고급';
-            default: return difficulty;
-        }
-    };
+    const getDifficultyLabel = (difficulty: string) => difficultyLabel(difficulty) ?? difficulty;
 
     const getDifficultyColor = (difficulty: string) => {
         switch (difficulty) {

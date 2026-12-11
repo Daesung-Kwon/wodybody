@@ -66,8 +66,8 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
 
     const menuItems = [
         { id: 'today', label: '오늘', icon: <HomeIcon /> },
-        { id: 'history', label: 'History', icon: <TrendingUpIcon /> },
-        { id: 'library', label: 'Library', icon: <FitnessCenterIcon /> },
+        { id: 'history', label: '기록', icon: <TrendingUpIcon /> },
+        { id: 'library', label: '라이브러리', icon: <FitnessCenterIcon /> },
         { id: 'preferences', label: '설정', icon: <SettingsIcon /> },
         { id: 'burnfat', label: 'BurnFat', icon: <TimerIcon /> },
     ];

@@ -20,6 +20,7 @@ import {
 } from '@burnfat/lib/xaiTransferConsent';
 import { currentStreak, recentRecords, weekStrip } from '../lib/workoutProgress';
 import { difficultyLabel, intensityLabel } from '../lib/workoutLabels';
+import { programIsForDay, seoulToday } from '../lib/wodTitleDate';
 
 interface MuiTodayPageProps {
     goPreferences: () => void;
@@ -165,8 +166,10 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
     }
 
     const program = assignment?.program;
-    const completed = !!assignment?.completed_at;
-    const skipped = !!assignment?.skipped_at;
+    // 제목이 다른 날(10/17)이거나 예전에 만든 이름 없는 WOD면 오늘 운동으로 보여 주지 않는다.
+    const visibleProgram = program && programIsForDay(program, seoulToday()) ? program : null;
+    const completed = !!visibleProgram && !!assignment?.completed_at;
+    const skipped = !!visibleProgram && !!assignment?.skipped_at;
     const refreshLeft = Math.max(
         0,
         (assignment?.daily_refresh_limit ?? 3) - (assignment?.refresh_count ?? 0)
@@ -177,16 +180,18 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
     const recent = recentRecords(records, 4);
     const ring = Math.round((activeDays / 7) * 360);
     const meta = [
-        difficultyLabel(program?.difficulty),
-        assignment?.duration_estimate_minutes ? `${assignment.duration_estimate_minutes}분` : null,
-        assignment?.intensity_hint ? `강도 ${intensityLabel(assignment.intensity_hint)}` : null,
-        sourceLabel(assignment?.source),
+        difficultyLabel(visibleProgram?.difficulty),
+        visibleProgram && assignment?.duration_estimate_minutes ? `${assignment.duration_estimate_minutes}분` : null,
+        visibleProgram && assignment?.intensity_hint ? `강도 ${intensityLabel(assignment.intensity_hint)}` : null,
+        visibleProgram ? sourceLabel(assignment?.source) : null,
     ].filter((part): part is string => Boolean(part));
+    const headline = visibleProgram?.title || '오늘 운동이 없습니다';
+    const compactHeadline = !visibleProgram || headline.length > 24;
 
-    if (timerOpen && program) {
+    if (timerOpen && visibleProgram) {
         return (
             <MuiWorkoutTimer
-                programTitle={program.title}
+                programTitle={visibleProgram.title}
                 onComplete={handleTimerComplete}
                 onCancel={() => setTimerOpen(false)}
             />
@@ -218,35 +223,23 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                         sx={{
                             mt: 1,
                             maxWidth: '100%',
-                            fontSize: (program?.title?.length ?? 0) > 24
+                            fontSize: compactHeadline
                                 ? 'clamp(1.65rem, 4.6vw, 3.25rem)'
                                 : 'clamp(2.5rem, 14vw, 5.6rem)',
-                            lineHeight: (program?.title?.length ?? 0) > 24 ? 1.15 : 0.95,
-                            letterSpacing: (program?.title?.length ?? 0) > 24 ? '-0.03em' : '-0.055em',
+                            lineHeight: compactHeadline ? 1.15 : 0.95,
+                            letterSpacing: compactHeadline ? '-0.03em' : '-0.055em',
                             fontWeight: 700,
                             overflowWrap: 'anywhere',
                             wordBreak: 'break-word',
                         }}
                     >
-                        {program?.title || '추천 후보 부족'}
+                        {headline}
                     </Typography>
-
-                    {assignment && !program && (
-                        <Alert
-                            severity="info"
-                            sx={{ mt: 2 }}
-                            action={
-                                <Button color="inherit" size="small" onClick={goPreferences}>
-                                    선호 입력
-                                </Button>
-                            }
-                        >
-                            추천 가능한 WOD가 부족합니다. 선호도를 입력하거나 라이브러리에 새 WOD를 추가해 보세요.
-                        </Alert>
-                    )}
 
                     <Card className="wb-rise" sx={{ mt: 4, animationDelay: '70ms' }}>
                         <CardContent sx={{ p: { xs: 2.5, sm: 4 } }}>
+                            {visibleProgram ? (
+                            <>
                             <Typography variant="overline" color="primary" sx={{ letterSpacing: '0.16em' }}>
                                 {completed ? '완료' : skipped ? '건너뜀' : '오늘의 WOD'}
                             </Typography>
@@ -286,7 +279,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                                 size="large"
                                 fullWidth
                                 startIcon={<PlayArrowIcon />}
-                                disabled={!program?.id || completed}
+                                disabled={!visibleProgram?.id || completed}
                                 onClick={handleStart}
                                 sx={{ mt: 1.5, minHeight: 56, fontSize: '1.05rem', fontWeight: 700 }}
                             >
@@ -313,10 +306,37 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = ({ goPreferences }) => {
                                     건너뛰기
                                 </Button>
                             </Stack>
+                            </>
+                            ) : (
+                            <>
+                            <Typography variant="overline" color="primary" sx={{ letterSpacing: '0.16em' }}>
+                                오늘의 WOD
+                            </Typography>
+                            <Typography variant="body1" sx={{ mt: 2.5, maxWidth: 560, lineHeight: 1.6 }}>
+                                오늘 날짜의 WOD가 없습니다. 새 운동을 만들면 이 화면에 표시됩니다.
+                            </Typography>
+                            <Button
+                                variant="contained"
+                                size="large"
+                                fullWidth
+                                onClick={() => navigate('/create')}
+                                sx={{ mt: 3, minHeight: 56, fontSize: '1.05rem', fontWeight: 700 }}
+                            >
+                                WOD 만들기
+                            </Button>
+                            <Button
+                                variant="text"
+                                onClick={goPreferences}
+                                sx={{ mt: 1, px: 0, minHeight: 44, display: 'flex', justifyContent: 'flex-start' }}
+                            >
+                                선호도 설정
+                            </Button>
+                            </>
+                            )}
                         </CardContent>
                     </Card>
 
-                    {assignment?.completed_at && (
+                    {visibleProgram && assignment?.completed_at && (
                         <Alert severity="success" sx={{ mt: 2 }}>
                             오늘 운동을 완료하셨어요. 기록 탭에서 확인할 수 있습니다.
                         </Alert>

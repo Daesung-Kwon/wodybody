@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Dialog from '@mui/material/Dialog';
 import DialogTitle from '@mui/material/DialogTitle';
@@ -10,23 +10,8 @@ import Typography from '@mui/material/Typography';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 
-const NOTICE_VERSION = '2026-04-23-v2'; // 공지 버전 — 내용 바뀌면 여기 변경
+const NOTICE_VERSION = '2026-04-23-v2'; // 지난 변경 안내. 자동으로 다시 열지 않는다.
 const STORAGE_KEY = 'bf_update_notice_dismissed';
-
-function shouldShow(): boolean {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return true;
-    const { version, date } = JSON.parse(stored) as { version: string; date: string };
-    // 버전이 다르면 무조건 다시 표시
-    if (version !== NOTICE_VERSION) return true;
-    // 같은 버전이면 오늘 날짜와 비교
-    const today = new Date().toISOString().slice(0, 10);
-    return date !== today;
-  } catch {
-    return true;
-  }
-}
 
 function dismiss(permanently = false) {
   try {
@@ -102,10 +87,6 @@ export default function UpdateNoticeDialog() {
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [open, setOpen] = useState(false);
   const [dontShowToday, setDontShowToday] = useState(false);
-
-  useEffect(() => {
-    if (shouldShow()) setOpen(true);
-  }, []);
 
   const handleClose = () => {
     dismiss(dontShowToday);

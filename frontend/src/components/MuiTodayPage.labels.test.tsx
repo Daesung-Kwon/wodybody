@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../theme/ThemeProvider';
+import { seoulToday } from '../lib/wodTitleDate';
 import { personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
 import MuiTodayPage from './MuiTodayPage';
 
@@ -26,10 +27,14 @@ const stats = {
 };
 
 function renderToday(difficulty: string, intensity: string) {
+    const day = seoulToday();
+    const month = String(day.getMonth() + 1).padStart(2, '0');
+    const date = String(day.getDate()).padStart(2, '0');
+    const iso = `${day.getFullYear()}-${month}-${date}`;
     vi.mocked(todayApi.getToday).mockResolvedValue({
         id: 1,
         user_id: 1,
-        assignment_date: '2026-12-10',
+        assignment_date: iso,
         program_id: 18,
         source: 'fallback',
         ai_rationale: '오늘 날짜의 WOD입니다.',
@@ -41,9 +46,9 @@ function renderToday(difficulty: string, intensity: string) {
         feedback: {},
         program: {
             id: 18,
-            title: '12/10(목) M-Fit',
+            title: `${iso} M-Fit`,
             difficulty,
-            created_at: '2026-12-10T09:00:00',
+            created_at: `${iso}T09:00:00`,
         },
     });
     render(

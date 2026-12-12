@@ -3,17 +3,18 @@ import { appComponents } from './components';
 import {
   appTypography,
   borderStrong,
-  burnfatAccent,
   canvas,
   ink,
   line,
   motionTransitions,
   signalFor,
+  wodyAccent,
 } from './tokens';
 
 function buildBurnfatTheme(mode: 'light' | 'dark') {
   const surface = canvas[mode];
-  const accent = burnfatAccent[mode];
+  // UI 포인트는 WodyBody와 같은 파랑. #4ADE80 은 success(감소율) 전용.
+  const accent = wodyAccent[mode];
   const semantic = signalFor(mode);
   return createTheme({
     palette: {

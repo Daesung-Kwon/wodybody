@@ -177,7 +177,7 @@ const MuiWebSocketDebugger: React.FC = () => {
                     onClick={() => setIsVisible(true)}
                     sx={{
                         position: 'fixed',
-                        bottom: 16,
+                        bottom: 96,
                         right: 16,
                         zIndex: 1000,
                         backgroundColor: isDarkMode ? 'background.paper' : 'background.default',

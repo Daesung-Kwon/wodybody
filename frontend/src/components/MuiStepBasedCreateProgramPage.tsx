@@ -707,10 +707,11 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
             {/* 네비게이션 - 모바일에서는 플로팅 스타일 */}
             <Paper sx={{
                 p: 2,
+                pr: { xs: '72px', sm: 2 },
                 borderRadius: '16px',
                 position: { xs: 'sticky', sm: 'static' },
                 bottom: { xs: 0, sm: 'auto' },
-                zIndex: { xs: 1000, sm: 'auto' },
+                zIndex: { xs: 1100, sm: 'auto' },
                 bgcolor: 'background.elevated',
                 border: '1px solid',
                 borderColor: 'divider',

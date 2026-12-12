@@ -13,8 +13,6 @@ import Tooltip from '@mui/material/Tooltip';
 import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
 import LockOpenOutlinedIcon from '@mui/icons-material/LockOpenOutlined';
 import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
-import TrendingDownOutlinedIcon from '@mui/icons-material/TrendingDownOutlined';
 import type { Challenge, ParticipantWithSubmissions, RankingRow } from '../types';
 import RankingShareDialog from './RankingShareDialog';
 import { canViewRankingNumbers } from '../lib/bodyFatVisibility';
@@ -143,30 +141,34 @@ export default function RankingTab({
               결과 공유
             </Button>
           </Box>
-          <TableContainer component={Paper} sx={{ borderRadius: 2 }}>
-            <Table size="small" sx={{ tableLayout: 'fixed', width: '100%' }}>
+          <TableContainer component={Paper} sx={{ borderRadius: '16px', overflow: 'visible' }}>
+            <Table
+              size="small"
+              sx={{
+                tableLayout: 'fixed',
+                width: '100%',
+                '& .MuiTableCell-root': {
+                  px: '4px',
+                  py: '12px',
+                  fontSize: 13,
+                  whiteSpace: 'nowrap',
+                },
+              }}
+            >
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ width: 64, whiteSpace: 'nowrap' }}>순위</TableCell>
+                  <TableCell sx={{ width: 36 }}>순위</TableCell>
                   <TableCell>닉네임</TableCell>
-                  <TableCell align="right" sx={{ width: 64 }}>
+                  <TableCell align="right" sx={{ width: 52 }}>
                     시작
                   </TableCell>
-                  <TableCell align="right" sx={{ width: 64 }}>
+                  <TableCell align="right" sx={{ width: 52 }}>
                     종료
                   </TableCell>
-                  <TableCell align="right" sx={{ width: 80 }}>
-                    <Tooltip title="감소율 = (시작 − 종료) ÷ 시작 × 100" arrow>
-                      <Box
-                        sx={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 0.5,
-                          cursor: 'help',
-                        }}
-                      >
+                  <TableCell align="right" sx={{ width: 68 }}>
+                    <Tooltip title="감소율 = (시작 − 종료) ÷ 시작 × 100">
+                      <Box component="span" sx={{ whiteSpace: 'nowrap', cursor: 'help' }}>
                         감소율
-                        <InfoOutlinedIcon aria-hidden="true" sx={{ fontSize: 16, color: 'text.secondary' }} />
                       </Box>
                     </Tooltip>
                   </TableCell>
@@ -177,13 +179,13 @@ export default function RankingTab({
                   const isFirst = r.rank === 1;
                   return (
                     <TableRow key={r.nickname}>
-                      <TableCell sx={{ width: 64, verticalAlign: 'middle' }}>
+                      <TableCell sx={{ width: 36, verticalAlign: 'middle' }}>
                         <Typography
                           component="span"
                           aria-label={`${r.rank}위`}
                           sx={{
                             fontWeight: 700,
-                            fontSize: r.rank <= 3 ? 24 : 20,
+                            fontSize: 20,
                             fontVariantNumeric: 'tabular-nums',
                             color: 'text.primary',
                           }}
@@ -194,20 +196,13 @@ export default function RankingTab({
                       <TableCell
                         sx={{
                           fontWeight: isFirst ? 700 : 600,
+                          fontSize: 15,
                           color: 'text.primary',
                           verticalAlign: 'middle',
-                          overflow: 'hidden',
+                          whiteSpace: 'nowrap',
                         }}
                       >
-                        <Box
-                          sx={{
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
-                          }}
-                        >
-                          {r.nickname}
-                        </Box>
+                        {r.nickname}
                       </TableCell>
                       <TableCell align="right" sx={{ verticalAlign: 'middle' }}>
                         {r.bodyFatPrivate ? '비공개' : `${r.startBodyFat.toFixed(1)}%`}
@@ -219,17 +214,13 @@ export default function RankingTab({
                         <Typography
                           component="span"
                           sx={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 0.5,
                             color: r.bodyFatPrivate ? 'text.secondary' : 'success.main',
                             fontWeight: 700,
+                            fontSize: 13,
                             fontVariantNumeric: 'tabular-nums',
+                            whiteSpace: 'nowrap',
                           }}
                         >
-                          {!r.bodyFatPrivate && (
-                            <TrendingDownOutlinedIcon aria-hidden="true" sx={{ fontSize: 16 }} />
-                          )}
                           {r.bodyFatPrivate ? '비공개' : `-${r.reductionRate.toFixed(2)}%`}
                         </Typography>
                       </TableCell>

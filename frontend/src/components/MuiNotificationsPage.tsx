@@ -163,14 +163,14 @@ const MuiNotificationsPage: React.FC<MuiNotificationsPageProps> = ({ onBack }) =
         >
             {/* 헤더 */}
             <Paper
-                elevation={2}
+                elevation={0}
                 sx={{
                     p: 2,
                     borderRadius: 0,
-                    background: isDarkMode
-                        ? 'linear-gradient(135deg, #1e293b 0%, #334155 100%)'
-                        : 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                    color: 'white',
+                    bgcolor: 'background.default',
+                    color: 'text.primary',
+                    borderBottom: '1px solid',
+                    borderColor: 'divider',
                     position: 'sticky',
                     top: 0,
                     zIndex: 10,
@@ -180,13 +180,8 @@ const MuiNotificationsPage: React.FC<MuiNotificationsPageProps> = ({ onBack }) =
                     <Stack direction="row" alignItems="center" spacing={2}>
                         <IconButton
                             onClick={onBack}
-                            sx={{
-                                color: 'white',
-                                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                                '&:hover': {
-                                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                },
-                            }}
+                            aria-label="뒤로"
+                            sx={{ color: 'text.primary' }}
                         >
                             <ArrowBackIcon />
                         </IconButton>
@@ -203,11 +198,11 @@ const MuiNotificationsPage: React.FC<MuiNotificationsPageProps> = ({ onBack }) =
                             startIcon={<CheckCircleIcon />}
                             onClick={markAllAsRead}
                             sx={{
-                                color: 'white',
-                                borderColor: 'rgba(255, 255, 255, 0.5)',
+                                color: 'text.primary',
+                                borderColor: 'background.elevated',
                                 '&:hover': {
-                                    borderColor: 'white',
-                                    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                                    borderColor: 'divider',
+                                    bgcolor: 'background.paper',
                                 },
                             }}
                         >
@@ -287,14 +282,7 @@ const MuiNotificationsPage: React.FC<MuiNotificationsPageProps> = ({ onBack }) =
                                                     borderLeftColor: !notification.is_read ? 'primary.main' : 'transparent',
                                                     backgroundColor: !notification.is_read
                                                         ? (isDarkMode ? 'grey.900' : 'primary.50')
-                                                        : (isDarkMode ? 'background.paper' : 'white'),
-                                                    '&:hover': {
-                                                        transform: 'translateY(-2px)',
-                                                        boxShadow: 3,
-                                                        backgroundColor: !notification.is_read
-                                                            ? (isDarkMode ? 'grey.800' : 'primary.100')
-                                                            : (isDarkMode ? 'grey.800' : 'grey.50'),
-                                                    },
+                                                        : (isDarkMode ? 'background.paper' : 'background.default')
                                                 }}
                                                 onClick={() => handleNotificationClick(notification)}
                                             >
@@ -376,7 +364,7 @@ const MuiNotificationsPage: React.FC<MuiNotificationsPageProps> = ({ onBack }) =
                     sx: {
                         borderRadius: 3,
                         backgroundImage: 'none',
-                        backgroundColor: isDarkMode ? 'background.paper' : 'white',
+                        backgroundColor: isDarkMode ? 'background.paper' : 'background.default',
                     }
                 }}
             >
@@ -402,7 +390,7 @@ const MuiNotificationsPage: React.FC<MuiNotificationsPageProps> = ({ onBack }) =
                                 </Box>
                             </Stack>
                             <IconButton
-                                aria-label="close"
+                                aria-label="닫기"
                                 onClick={closeDetailModal}
                                 sx={{
                                     color: (theme) => theme.palette.grey[500],

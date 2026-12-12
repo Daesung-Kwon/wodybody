@@ -147,11 +147,8 @@ const MuiRecordCard: React.FC<MuiRecordCardProps> = ({ record, goal, onUpdated }
                     borderRadius: 2,
                     border: '1px solid',
                     borderColor: isDarkMode ? 'grey.700' : 'grey.200',
-                    backgroundColor: isDarkMode ? 'grey.800' : 'white',
-                    transition: 'all 0.2s ease-in-out',
-                    '&:hover': {
-                        boxShadow: isDarkMode ? '0 4px 12px rgba(0, 0, 0, 0.3)' : '0 4px 12px rgba(0, 0, 0, 0.1)',
-                    }
+                    backgroundColor: isDarkMode ? 'grey.800' : 'background.default',
+                    transition: 'all 0.2s ease-in-out'
                 }}
             >
                 {isEditing ? (
@@ -242,7 +239,7 @@ const MuiRecordCard: React.FC<MuiRecordCardProps> = ({ record, goal, onUpdated }
 
                             <Stack direction="row" spacing={0.5}>
                                 <Tooltip title="수정">
-                                    <IconButton size="small" onClick={handleEdit}>
+                                    <IconButton size="small" onClick={handleEdit} aria-label="기록 수정">
                                         <EditIcon sx={{ fontSize: 16 }} />
                                     </IconButton>
                                 </Tooltip>
@@ -252,6 +249,7 @@ const MuiRecordCard: React.FC<MuiRecordCardProps> = ({ record, goal, onUpdated }
                                         onClick={handleDelete}
                                         disabled={isDeleting}
                                         color="error"
+                                        aria-label="기록 삭제"
                                     >
                                         <DeleteIcon sx={{ fontSize: 16 }} />
                                     </IconButton>

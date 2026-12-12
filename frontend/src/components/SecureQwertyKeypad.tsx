@@ -119,9 +119,7 @@ const SecureQwertyKeypad: React.FC<SecureQwertyKeypadProps> = ({
                 mt: 2,
                 p: { xs: 1.5, sm: 3 },
                 borderRadius: 3,
-                background: 'linear-gradient(145deg, rgba(255,152,0,0.03) 0%, rgba(255,87,34,0.03) 100%)',
-                border: '1px solid rgba(255,152,0,0.2)',
-                boxShadow: '0 8px 32px rgba(255,152,0,0.15)',
+                border: '1px solid', borderColor: 'divider',
                 maxWidth: '100%',
                 overflow: 'hidden',
             }}
@@ -153,7 +151,7 @@ const SecureQwertyKeypad: React.FC<SecureQwertyKeypadProps> = ({
                         textAlign: 'center',
                         letterSpacing: '0.3rem',
                         fontWeight: 600,
-                        backgroundColor: 'rgba(0, 0, 0, 0.02)',
+                        bgcolor: 'background.paper',
                     },
                 }}
             />
@@ -195,32 +193,17 @@ const SecureQwertyKeypad: React.FC<SecureQwertyKeypadProps> = ({
                         {row.map((key, keyIndex) => (
                             <Button
                                 key={`${rowIndex}-${keyIndex}`}
-                                variant="contained"
+                                variant="outlined"
                                 onClick={() => handleKeyClick(key)}
                                 disabled={disabled || value.length >= maxLength}
                                 sx={{
-                                    minWidth: { xs: 28, sm: 40 },
-                                    maxWidth: { xs: 32, sm: 45 },
-                                    height: { xs: 38, sm: 45 },
-                                    fontSize: { xs: '0.85rem', sm: '1rem' },
+                                    minWidth: 0,
+                                    height: 48,
+                                    minHeight: 48,
+                                    fontSize: 16,
                                     fontWeight: 600,
-                                    borderRadius: { xs: 1, sm: 1.5 },
-                                    padding: { xs: '4px', sm: '8px' },
-                                    background: 'linear-gradient(145deg, #ff9800 0%, #f57c00 100%)',
-                                    boxShadow: '0 2px 8px rgba(255,152,0,0.3)',
-                                    transition: 'all 0.2s ease',
-                                    '&:hover': {
-                                        background: 'linear-gradient(145deg, #f57c00 0%, #ef6c00 100%)',
-                                        transform: 'translateY(-1px)',
-                                        boxShadow: '0 4px 12px rgba(255,152,0,0.4)',
-                                    },
-                                    '&:active': {
-                                        transform: 'translateY(0)',
-                                    },
-                                    '&:disabled': {
-                                        background: 'linear-gradient(145deg, #e0e0e0 0%, #bdbdbd 100%)',
-                                        color: '#9e9e9e',
-                                    },
+                                    px: 0,
+                                    color: 'text.primary',
                                 }}
                             >
                                 {key}
@@ -253,11 +236,7 @@ const SecureQwertyKeypad: React.FC<SecureQwertyKeypadProps> = ({
                         borderRadius: { xs: 1, sm: 2 },
                         fontWeight: 600,
                         py: { xs: 1, sm: 1.5 },
-                        background: 'linear-gradient(145deg, #9e9e9e 0%, #757575 100%)',
-                        fontSize: { xs: '0.75rem', sm: '0.875rem' },
-                        '&:hover': {
-                            background: 'linear-gradient(145deg, #757575 0%, #616161 100%)',
-                        },
+                        fontSize: { xs: '0.75rem', sm: '0.875rem' }
                     }}
                 >
                     스페이스

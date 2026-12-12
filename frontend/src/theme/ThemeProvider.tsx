@@ -18,13 +18,14 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     // 로컬 스토리지에서 테마 설정 불러오기
+    // 저장값이 light 일 때만 라이트. 미설정·dark 는 다크 기본.
     const [isDarkMode, setIsDarkMode] = useState(() => {
         const savedTheme = localStorage.getItem('crossfit-theme');
-        return savedTheme === 'dark';
+        return savedTheme !== 'light';
     });
 
     useEffect(() => {
-        const background = isDarkMode ? '#000000' : '#f5f5f7';
+        const background = isDarkMode ? '#000000' : '#FFFFFF';
         document.documentElement.style.backgroundColor = background;
         document.body.style.backgroundColor = background;
         document.documentElement.style.colorScheme = isDarkMode ? 'dark' : 'light';
@@ -32,11 +33,11 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
         if (meta) meta.setAttribute('content', background);
     }, [isDarkMode]);
 
-    // 테마 토글 함수
     const toggleTheme = () => {
         const newTheme = !isDarkMode;
         setIsDarkMode(newTheme);
         localStorage.setItem('crossfit-theme', newTheme ? 'dark' : 'light');
+        window.dispatchEvent(new Event('wodybody-theme'));
     };
 
     // 현재 테마 선택

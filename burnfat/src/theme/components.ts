@@ -1,21 +1,35 @@
 import type { Components, Theme } from '@mui/material/styles';
-import { line, press, radius, shadow } from './tokens';
+import { borderStrong, canvas, ink, line, press, radius } from './tokens';
+import { ConstitutionFade } from './motion';
 
 /**
- * MUI component overrides shared by WodyBody and BurnFat.
- * Surfaces stay opaque. Translucency is reserved for bars and modal backdrops.
+ * MUI overrides shared by WodyBody and BurnFat.
+ * Every surface is opaque. No backdrop blur, no card shadow, no translucent bars.
+ * Touch target minimum is 48px (Android 48dp, and above iOS 44pt / web 44px).
  */
 export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
   const dark = mode === 'dark';
   const hairline = dark ? line.dark : line.light;
-  const bar = dark ? 'rgba(28, 28, 30, 0.78)' : 'rgba(255, 255, 255, 0.78)';
-  const barSolid = dark ? '#1c1c1e' : '#ffffff';
+  const strong = dark ? borderStrong.dark : borderStrong.light;
+  const canvasColor = dark ? canvas.dark.default : canvas.light.default;
+  const elevated = dark ? canvas.dark.elevated : canvas.light.elevated;
+  const textPrimary = dark ? ink.dark.primary : ink.light.primary;
+  const textDisabled = dark ? ink.dark.disabled : ink.light.disabled;
 
   return {
     MuiCssBaseline: {
       styleOverrides: {
         body: {
           textRendering: 'optimizeLegibility',
+          backgroundColor: canvasColor,
+        },
+        '@media (prefers-reduced-motion: reduce)': {
+          '*, *::before, *::after': {
+            animationDuration: '0ms !important',
+            animationIterationCount: '1 !important',
+            transitionDuration: '0ms !important',
+            scrollBehavior: 'auto !important',
+          },
         },
       },
     },
@@ -25,28 +39,63 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
           borderRadius: radius.control,
           textTransform: 'none',
           fontWeight: 600,
-          minHeight: 44,
-          padding: '10px 18px',
+          minHeight: 48,
+          padding: '12px 16px',
           boxShadow: 'none',
-          transition: `transform ${press.duration} ease-out, background-color 160ms ease`,
-          '&:hover': { boxShadow: 'none' },
-          '&:active': { transform: press.transform, opacity: 0.92 },
+          transition: `transform ${press.duration} ease-out, background-color ${press.duration} ease-out, color ${press.duration} ease-out`,
+          '&:hover': { boxShadow: 'none', transform: 'none' },
+          '&:active': { transform: press.transform },
+          '&.Mui-disabled': {
+            opacity: 1,
+            color: textDisabled,
+          },
           '@media (prefers-reduced-motion: reduce)': {
             transition: 'none',
             '&:active': { transform: 'none' },
           },
         },
+        sizeSmall: {
+          minHeight: 48,
+          fontSize: '0.9375rem',
+          padding: '8px 12px',
+        },
         contained: {
           boxShadow: 'none',
           '&:hover': { boxShadow: 'none' },
+          '&.Mui-disabled': {
+            opacity: 1,
+            backgroundColor: textDisabled,
+            color: canvasColor,
+          },
+        },
+        outlined: {
+          borderColor: strong,
+          color: textPrimary,
+          '&:hover': {
+            borderColor: strong,
+            backgroundColor: 'transparent',
+            boxShadow: 'none',
+          },
+          '&.Mui-disabled': {
+            opacity: 1,
+            borderColor: textDisabled,
+            color: textDisabled,
+          },
         },
       },
     },
     MuiIconButton: {
       styleOverrides: {
         root: {
-          minWidth: 44,
-          minHeight: 44,
+          minWidth: 48,
+          minHeight: 48,
+          width: 48,
+          height: 48,
+        },
+        sizeSmall: {
+          width: 48,
+          height: 48,
+          padding: 12,
         },
       },
     },
@@ -56,15 +105,17 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
           borderRadius: radius.card,
           border: '1px solid',
           borderColor: hairline,
-          boxShadow: dark ? 'none' : shadow.card,
+          boxShadow: 'none',
           backgroundImage: 'none',
         },
       },
     },
     MuiPaper: {
+      defaultProps: { elevation: 0 },
       styleOverrides: {
         root: {
           backgroundImage: 'none',
+          boxShadow: 'none',
         },
         rounded: {
           borderRadius: radius.card,
@@ -75,17 +126,11 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
       defaultProps: { elevation: 0, color: 'inherit' },
       styleOverrides: {
         root: {
-          backgroundColor: bar,
-          color: dark ? '#f5f5f7' : '#1d1d1f',
+          backgroundColor: canvasColor,
+          color: textPrimary,
           boxShadow: 'none',
           borderBottom: `1px solid ${hairline}`,
-          backdropFilter: 'saturate(180%) blur(20px)',
-          WebkitBackdropFilter: 'saturate(180%) blur(20px)',
-          '@media (prefers-reduced-transparency: reduce)': {
-            backgroundColor: barSolid,
-            backdropFilter: 'none',
-            WebkitBackdropFilter: 'none',
-          },
+          backgroundImage: 'none',
         },
       },
     },
@@ -94,8 +139,19 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
         root: {
           '& .MuiOutlinedInput-root': {
             borderRadius: radius.control,
-            minHeight: 44,
+            minHeight: 48,
           },
+        },
+      },
+    },
+    MuiOutlinedInput: {
+      styleOverrides: {
+        root: {
+          borderRadius: radius.control,
+          minHeight: 48,
+        },
+        notchedOutline: {
+          borderColor: strong,
         },
       },
     },
@@ -111,23 +167,33 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
       },
     },
     MuiDialog: {
+      defaultProps: {
+        slots: { transition: ConstitutionFade },
+      },
       styleOverrides: {
         paper: {
           borderRadius: radius.sheet,
-          boxShadow: shadow.sheet,
+          boxShadow: 'none',
           backgroundImage: 'none',
+          backgroundColor: elevated,
+          border: `1px solid ${hairline}`,
         },
       },
     },
     MuiBackdrop: {
       styleOverrides: {
         root: {
-          backgroundColor: 'rgba(0, 0, 0, 0.4)',
-          backdropFilter: 'blur(8px)',
-          '@media (prefers-reduced-transparency: reduce)': {
-            backdropFilter: 'none',
-            backgroundColor: 'rgba(0, 0, 0, 0.62)',
-          },
+          backgroundColor: 'rgba(0, 0, 0, 0.5)',
+        },
+      },
+    },
+    MuiDrawer: {
+      styleOverrides: {
+        paper: {
+          backgroundColor: elevated,
+          backgroundImage: 'none',
+          boxShadow: 'none',
+          borderRight: `1px solid ${hairline}`,
         },
       },
     },
@@ -139,6 +205,20 @@ export function appComponents(mode: 'light' | 'dark'): Components<Theme> {
     MuiAlert: {
       styleOverrides: {
         root: { borderRadius: radius.control },
+      },
+    },
+    MuiTableCell: {
+      styleOverrides: {
+        root: {
+          borderColor: hairline,
+          fontSize: '0.9375rem',
+          paddingTop: 16,
+          paddingBottom: 16,
+        },
+        head: {
+          fontWeight: 600,
+          fontSize: '0.8125rem',
+        },
       },
     },
   };

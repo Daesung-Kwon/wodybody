@@ -6,9 +6,8 @@ import Typography from '@mui/material/Typography';
 import IconButton from '@mui/material/IconButton';
 import Tooltip from '@mui/material/Tooltip';
 import AddIcon from '@mui/icons-material/Add';
-import EditIcon from '@mui/icons-material/Edit';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import type { ParticipantWithSubmissions } from '../types';
-import { EndAuthButton } from '../theme/rankAnimations';
 import { canViewSubmissionBodyFat, formatBodyFatPercent } from '../lib/bodyFatVisibility';
 
 interface ParticipantsTabProps {
@@ -26,24 +25,6 @@ interface ParticipantsTabProps {
   /** 사진 표시 제거 후 이 컴포넌트에서는 쓰지 않는다. 호출부 호환을 위해 유지. */
   onToast: (msg: string) => void;
 }
-
-// 종료 인증 버튼의 참가자별 글로우 색 — id 해시로 안정적으로 배정.
-const END_BTN_COLORS = [
-  { main: '#16a34a', glow: 'rgba(22, 163, 74, 0.5)' },
-  { main: '#2563eb', glow: 'rgba(37, 99, 235, 0.5)' },
-  { main: '#7c3aed', glow: 'rgba(124, 58, 237, 0.5)' },
-  { main: '#db2777', glow: 'rgba(219, 39, 119, 0.5)' },
-  { main: '#ea580c', glow: 'rgba(234, 88, 12, 0.5)' },
-  { main: '#0891b2', glow: 'rgba(8, 145, 178, 0.5)' },
-  { main: '#059669', glow: 'rgba(5, 150, 105, 0.5)' },
-  { main: '#ca8a04', glow: 'rgba(202, 138, 4, 0.5)' },
-];
-const getEndBtnColor = (participantId: string) => {
-  let hash = 0;
-  for (let i = 0; i < participantId.length; i++)
-    hash = (hash << 5) - hash + participantId.charCodeAt(i);
-  return END_BTN_COLORS[Math.abs(hash) % END_BTN_COLORS.length];
-};
 
 /**
  * Sprint 3 Phase B — ChallengePage Tab 0 (참가자 / 인증) 의 카드 목록.
@@ -89,7 +70,7 @@ export default function ParticipantsTab({
                       sx={{ p: 0.5, minWidth: 44, minHeight: 44 }}
                       aria-label={`${p.nickname} 기본정보 수정`}
                     >
-                      <EditIcon sx={{ fontSize: 18 }} />
+                      <EditOutlinedIcon sx={{ fontSize: 24 }} />
                     </IconButton>
                   </Tooltip>
                   {!p.submissions.some((s) => s.type === 'start') && (
@@ -98,29 +79,22 @@ export default function ParticipantsTab({
                       variant="outlined"
                       startIcon={<AddIcon sx={{ fontSize: 16 }} />}
                       onClick={() => onAuthStart(p)}
-                      sx={{ minHeight: 44, py: 0.75, px: 1.5, fontSize: '0.8125rem' }}
+                      sx={{ minHeight: 48, px: 1.5, fontSize: '0.9375rem' }}
                     >
                       시작일 인증
                     </Button>
                   )}
-                  {!p.submissions.some((s) => s.type === 'end') &&
-                    (() => {
-                      const { main, glow } = getEndBtnColor(p.id);
-                      const glowDim = glow.replace('0.5)', '0.4)');
-                      return (
-                        <EndAuthButton
-                          size="small"
-                          variant="outlined"
-                          startIcon={<AddIcon sx={{ fontSize: 16 }} />}
-                          onClick={() => onAuthEnd(p)}
-                          glowMain={main}
-                          glow={glow}
-                          glowDim={glowDim}
-                        >
-                          종료일 인증
-                        </EndAuthButton>
-                      );
-                    })()}
+                  {!p.submissions.some((s) => s.type === 'end') && (
+                    <Button
+                      size="small"
+                      variant="outlined"
+                      startIcon={<AddIcon sx={{ fontSize: 20 }} />}
+                      onClick={() => onAuthEnd(p)}
+                      sx={{ minHeight: 48, px: 1.5, fontSize: '0.9375rem', color: 'text.primary' }}
+                    >
+                      종료일 인증
+                    </Button>
+                  )}
                 </Box>
               </Box>
               <Box sx={{ display: 'flex', flexDirection: 'column', gap: 0.5, mt: 1 }}>

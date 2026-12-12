@@ -78,17 +78,13 @@ const MuiPremiumUpgradeModal: React.FC<MuiPremiumUpgradeModalProps> = ({
                 sx: {
                     borderRadius: 4,
                     backgroundImage: 'none',
-                    backgroundColor: isDarkMode ? 'background.paper' : 'white',
-                    boxShadow: isDarkMode
-                        ? '0 24px 48px rgba(0, 0, 0, 0.4)'
-                        : '0 24px 48px rgba(0, 0, 0, 0.12)',
+                    backgroundColor: 'background.elevated',
                 }
             }}
         >
             {/* 헤더 */}
             <Box
                 sx={{
-                    background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
                     color: 'black',
                     p: 3,
                     position: 'relative',
@@ -104,7 +100,7 @@ const MuiPremiumUpgradeModal: React.FC<MuiPremiumUpgradeModalProps> = ({
                         width: 200,
                         height: 200,
                         borderRadius: '50%',
-                        background: 'rgba(255, 255, 255, 0.1)',
+                        bgcolor: 'background.paper',
                     }}
                 />
                 <Box
@@ -115,7 +111,7 @@ const MuiPremiumUpgradeModal: React.FC<MuiPremiumUpgradeModalProps> = ({
                         width: 150,
                         height: 150,
                         borderRadius: '50%',
-                        background: 'rgba(255, 255, 255, 0.05)',
+                        bgcolor: 'background.paper',
                     }}
                 />
 
@@ -138,8 +134,7 @@ const MuiPremiumUpgradeModal: React.FC<MuiPremiumUpgradeModalProps> = ({
                     {/* 가격 정보 */}
                     <Card sx={{
                         mb: 3,
-                        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                        color: 'white',
+                        color: 'text.primary',
                         borderRadius: 3
                     }}>
                         <CardContent sx={{ textAlign: 'center', p: 3 }}>
@@ -152,8 +147,8 @@ const MuiPremiumUpgradeModal: React.FC<MuiPremiumUpgradeModalProps> = ({
                             <Chip
                                 label="30일 무료 체험"
                                 sx={{
-                                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                    color: 'white',
+                                    bgcolor: 'background.paper',
+                                    color: 'text.primary',
                                     fontWeight: 600,
                                 }}
                             />
@@ -255,11 +250,7 @@ const MuiPremiumUpgradeModal: React.FC<MuiPremiumUpgradeModalProps> = ({
                         px: 4,
                         py: 1.5,
                         fontWeight: 600,
-                        background: 'linear-gradient(135deg, #ffd700 0%, #ffed4e 100%)',
-                        color: 'black',
-                        '&:hover': {
-                            background: 'linear-gradient(135deg, #ffc107 0%, #ffeb3b 100%)',
-                        }
+                        color: 'black'
                     }}
                 >
                     프리미엄 시작하기

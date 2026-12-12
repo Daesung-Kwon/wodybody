@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import {
     Box, Typography, Button, Stack, Paper, Card, CardContent,
     TextField, FormControl, InputLabel, Select, MenuItem, Stepper, Step, StepLabel,
@@ -21,7 +22,6 @@ import MuiWODBuilder from './MuiWODBuilder';
 import MuiLoadingSpinner from './MuiLoadingSpinner';
 import MuiWodStatusCard from './MuiWodStatusCard';
 import MuiAlertDialog from './MuiAlertDialog';
-import { useTheme } from '../theme/ThemeProvider';
 import { difficultyLabel } from '../lib/workoutLabels';
 
 type ExerciseMode = 'simple' | 'wod' | null;
@@ -43,7 +43,8 @@ interface StepData {
 }
 
 const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy, goPrograms }) => {
-    const { isDarkMode } = useTheme();
+    const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+    const fadeTimeout = reduceMotion ? 0 : 200;
     const [currentStep, setCurrentStep] = useState<number>(0);
     const [busy, setBusy] = useState<boolean>(false);
     const [alertDialog, setAlertDialog] = useState<{
@@ -159,10 +160,10 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
     };
 
     const renderStep1 = () => (
-        <Fade in={true} timeout={500}>
+        <Fade in={true} timeout={fadeTimeout}>
             <Box>
                 <Typography variant="h5" sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
-                    📝 기본 정보 입력
+                    기본 정보 입력
                 </Typography>
 
                 <Stack spacing={3}>
@@ -256,10 +257,10 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
     );
 
     const renderStep2 = () => (
-        <Fade in={true} timeout={500}>
+        <Fade in={true} timeout={fadeTimeout}>
             <Box>
                 <Typography variant="h5" sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
-                    🎯 운동 방식 선택
+                    운동 방식 선택
                 </Typography>
 
                 <Stack direction={{ xs: 'column', md: 'row' }} spacing={{ xs: 2, md: 3 }}>
@@ -273,16 +274,8 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 border: stepData.exercise_mode === 'simple' ? '2px solid' : '1px solid',
                                 borderColor: stepData.exercise_mode === 'simple' ? 'primary.main' : 'divider',
                                 backgroundColor: stepData.exercise_mode === 'simple' ? 'primary.50' : 'background.paper',
-                                '&:hover': {
-                                    transform: { xs: 'none', sm: 'translateY(-4px)' },
-                                    boxShadow: {
-                                        xs: 'none',
-                                        sm: isDarkMode ? '0 8px 32px rgba(0, 0, 0, 0.3)' : '0 8px 32px rgba(0, 0, 0, 0.15)'
-                                    },
-                                },
-                                '&:active': {
-                                    transform: { xs: 'scale(0.98)', sm: 'translateY(-4px)' }
-                                }
+                                '&:hover': { borderColor: 'text.primary' },
+                                '&:active': { opacity: 0.92 }
                             }}
                             onClick={() => updateStepData({ exercise_mode: 'simple' })}
                         >
@@ -351,16 +344,8 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 border: stepData.exercise_mode === 'wod' ? '2px solid' : '1px solid',
                                 borderColor: stepData.exercise_mode === 'wod' ? 'primary.main' : 'divider',
                                 backgroundColor: stepData.exercise_mode === 'wod' ? 'primary.50' : 'background.paper',
-                                '&:hover': {
-                                    transform: { xs: 'none', sm: 'translateY(-4px)' },
-                                    boxShadow: {
-                                        xs: 'none',
-                                        sm: isDarkMode ? '0 8px 32px rgba(0, 0, 0, 0.3)' : '0 8px 32px rgba(0, 0, 0, 0.15)'
-                                    },
-                                },
-                                '&:active': {
-                                    transform: { xs: 'scale(0.98)', sm: 'translateY(-4px)' }
-                                }
+                                '&:hover': { borderColor: 'text.primary' },
+                                '&:active': { opacity: 0.92 }
                             }}
                             onClick={() => updateStepData({ exercise_mode: 'wod' })}
                         >
@@ -385,7 +370,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                     mb: { xs: 1.5, sm: 2 },
                                     fontSize: { xs: '1.1rem', sm: '1.25rem' }
                                 }}>
-                                    WOD (Workout of the Day)
+                                    WOD
                                 </Typography>
 
                                 <Typography variant="body2" color="text.secondary" sx={{
@@ -426,10 +411,10 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
     const renderStep3 = () => {
         if (stepData.exercise_mode === 'simple') {
             return (
-                <Fade in={true} timeout={500}>
+                <Fade in={true} timeout={fadeTimeout}>
                     <Box>
                         <Typography variant="h5" sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
-                            🏃‍♂️ 간단한 운동 설정
+                            간단한 운동 설정
                         </Typography>
 
                         <Stack spacing={3}>
@@ -461,10 +446,10 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
             );
         } else if (stepData.exercise_mode === 'wod') {
             return (
-                <Fade in={true} timeout={500}>
+                <Fade in={true} timeout={fadeTimeout}>
                     <Box>
                         <Typography variant="h5" sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
-                            💪 WOD 패턴 설정
+                            WOD 패턴 설정
                         </Typography>
 
                         <MuiWODBuilder
@@ -479,16 +464,16 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
     };
 
     const renderStep4 = () => (
-        <Fade in={true} timeout={500}>
+        <Fade in={true} timeout={fadeTimeout}>
             <Box>
                 <Typography variant="h5" sx={{ mb: 3, fontWeight: 600, color: 'text.primary' }}>
-                    ✅ 최종 확인
+                    최종 확인
                 </Typography>
 
                 <Card sx={{ borderRadius: 2, overflow: 'hidden' }}>
                     <CardContent sx={{ p: 3 }}>
                         <Typography variant="h6" sx={{ mb: 3, fontWeight: 600, color: 'primary.main' }}>
-                            📋 WOD 정보 요약
+                            WOD 정보 요약
                         </Typography>
 
                         <Stack spacing={3}>
@@ -577,13 +562,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                                 </Typography>
                                                 <Stack spacing={1}>
                                                     {stepData.selected_exercises.map((exercise, index) => (
-                                                        <Box key={index} sx={{
-                                                            p: 1,
-                                                            backgroundColor: isDarkMode ? 'grey.800' : 'grey.50',
-                                                            borderRadius: 1,
-                                                            border: '1px solid',
-                                                            borderColor: isDarkMode ? 'grey.700' : 'grey.200'
-                                                        }}>
+                                                        <Box key={index} sx={{ py: 1, borderBottom: '1px solid', borderColor: 'divider' }}>
                                                             <Stack direction="row" spacing={2} alignItems="center">
                                                                 <Avatar sx={{
                                                                     width: 24,
@@ -663,14 +642,12 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                     sx={{
                         fontWeight: 700,
                         mb: 3,
-                        fontSize: { xs: '1.5rem', sm: '2rem', md: '2.125rem' },
-                        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                        backgroundClip: 'text',
-                        WebkitBackgroundClip: 'text',
-                        WebkitTextFillColor: 'transparent',
+                        fontSize: 24,
+                        lineHeight: 1.25,
+                        color: 'text.primary',
                     }}
                 >
-                    🏋️‍♂️ 새 크로스핏 WOD 등록
+                    새 크로스핏 WOD 등록
                 </Typography>
 
                 {/* Stepper */}
@@ -729,12 +706,14 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
 
             {/* 네비게이션 - 모바일에서는 플로팅 스타일 */}
             <Paper sx={{
-                p: 3,
-                borderRadius: 2,
+                p: 2,
+                borderRadius: '16px',
                 position: { xs: 'sticky', sm: 'static' },
                 bottom: { xs: 0, sm: 'auto' },
                 zIndex: { xs: 1000, sm: 'auto' },
-                boxShadow: { xs: '0 -4px 12px rgba(0, 0, 0, 0.15)', sm: 'none' }
+                bgcolor: 'background.elevated',
+                border: '1px solid',
+                borderColor: 'divider',
             }}>
                 <Stack
                     direction="row"
@@ -748,10 +727,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 variant="outlined"
                                 startIcon={<ArrowBackIcon />}
                                 onClick={prevStep}
-                                sx={{
-                                    borderRadius: 2,
-                                    minHeight: { xs: '48px', sm: '36px' }
-                                }}
+                                sx={{ minHeight: 48 }}
                             >
                                 이전
                             </Button>
@@ -764,13 +740,9 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                     >
                         <Button
                             variant="outlined"
-                            color="error"
                             startIcon={<CancelIcon />}
                             onClick={goPrograms}
-                            sx={{
-                                borderRadius: 2,
-                                minHeight: { xs: '48px', sm: '36px' }
-                            }}
+                            sx={{ minHeight: 48 }}
                         >
                             취소
                         </Button>
@@ -781,24 +753,17 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 endIcon={<ArrowForwardIcon />}
                                 onClick={nextStep}
                                 disabled={!canProceedToNext()}
-                                sx={{
-                                    borderRadius: 2,
-                                    minHeight: { xs: '48px', sm: '36px' }
-                                }}
+                                sx={{ minHeight: 48 }}
                             >
                                 다음
                             </Button>
                         ) : (
                             <Button
                                 variant="contained"
-                                color="success"
                                 startIcon={<SaveIcon />}
                                 onClick={submit}
                                 disabled={!canProceedToNext() || busy}
-                                sx={{
-                                    borderRadius: 2,
-                                    minHeight: { xs: '48px', sm: '36px' }
-                                }}
+                                sx={{ minHeight: 48 }}
                             >
                                 {busy ? '등록 중...' : 'WOD 등록'}
                             </Button>

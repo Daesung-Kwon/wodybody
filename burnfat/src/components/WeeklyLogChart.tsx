@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
+import { useTheme } from '@mui/material/styles';
 import {
   LineChart,
   Line,
@@ -28,6 +29,7 @@ interface Props {
 }
 
 export default function WeeklyLogChart({ logs, participant, startBodyFat }: Props) {
+  const theme = useTheme();
   const [metric, setMetric] = useState<'bodyFat' | 'weight'>('bodyFat');
 
   const weekData: ChartPoint[] = logs
@@ -55,7 +57,7 @@ export default function WeeklyLogChart({ logs, participant, startBodyFat }: Prop
 
   const isWeight = metric === 'weight';
   const yUnit = isWeight ? 'kg' : '%';
-  const lineColor = isWeight ? '#2563eb' : '#16a34a';
+  const lineColor = isWeight ? theme.palette.text.primary : theme.palette.primary.main;
   const targetBodyFat = participant.target_body_fat;
 
   return (
@@ -85,12 +87,12 @@ export default function WeeklyLogChart({ logs, participant, startBodyFat }: Prop
       >
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 8, left: 4, bottom: 0 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="week" tick={{ fontSize: 12 }} />
+            <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} />
+            <XAxis dataKey="week" tick={{ fontSize: 13, fill: theme.palette.text.secondary }} />
             <YAxis
               domain={['auto', 'auto']}
               tickFormatter={(v: number) => `${Number(v).toFixed(1)}${yUnit}`}
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: 13, fill: theme.palette.text.secondary }}
               width={isWeight ? 58 : 52}
             />
             <Tooltip
@@ -103,7 +105,7 @@ export default function WeeklyLogChart({ logs, participant, startBodyFat }: Prop
             {!isWeight && targetBodyFat != null && (
               <ReferenceLine
                 y={targetBodyFat}
-                stroke="#f59e0b"
+                stroke={theme.palette.warning.main}
                 strokeDasharray="4 4"
                 label={{ value: `목표 ${targetBodyFat}%`, position: 'right', fontSize: 11 }}
               />

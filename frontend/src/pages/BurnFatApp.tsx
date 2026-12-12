@@ -1,12 +1,10 @@
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { ThemeProvider } from '@mui/material/styles';
-import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import HomePage from '@burnfat/pages/HomePage';
 import CreateChallengePage from '@burnfat/pages/CreateChallengePage';
 import ChallengePage from '@burnfat/pages/ChallengePage';
 import PrivacyIncidentNoticePage from '@burnfat/pages/PrivacyIncidentNoticePage';
-import { burnfatTheme } from '@burnfat/theme/theme';
+import BurnfatThemeRoot from '@burnfat/theme/BurnfatThemeRoot';
 
 /**
  * BurnFat tree mounted at /burnfat/* (Capacitor + www.wodybody.com)
@@ -15,8 +13,7 @@ import { burnfatTheme } from '@burnfat/theme/theme';
 export default function BurnFatApp() {
     const location = useLocation();
     return (
-        <ThemeProvider theme={burnfatTheme}>
-            <CssBaseline />
+        <BurnfatThemeRoot>
             <Box key={location.pathname} className="bf-route">
             <Routes>
                 <Route index element={<HomePage />} />
@@ -26,6 +23,6 @@ export default function BurnFatApp() {
                 <Route path="*" element={<HomePage />} />
             </Routes>
             </Box>
-        </ThemeProvider>
+        </BurnfatThemeRoot>
     );
 }

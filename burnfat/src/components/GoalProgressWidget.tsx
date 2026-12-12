@@ -113,7 +113,7 @@ export default function GoalProgressWidget({ participant, logs, onOpenBasicInfo 
 
         {progress.reached ? (
           <Typography variant="body2" color="success.dark" fontWeight={600}>
-            🎉 목표 체지방률을 달성했어요!
+            목표 체지방률을 달성했습니다
           </Typography>
         ) : noCurrent ? (
           <Typography variant="caption" color="text.secondary">

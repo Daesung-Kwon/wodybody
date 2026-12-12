@@ -6,8 +6,8 @@ import DialogActions from '@mui/material/DialogActions';
 import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
-import DownloadIcon from '@mui/icons-material/Download';
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
+import ContentCopyOutlinedIcon from '@mui/icons-material/ContentCopyOutlined';
 import { toPng } from 'html-to-image';
 import type { Challenge, RankingRow } from '../types';
 
@@ -20,10 +20,7 @@ interface Props {
   onToast: (message: string) => void;
 }
 
-function medalText(rank: number): string {
-  if (rank === 1) return '🥇';
-  if (rank === 2) return '🥈';
-  if (rank === 3) return '🥉';
+function rankLabel(rank: number): string {
   return `${rank}위`;
 }
 
@@ -46,15 +43,15 @@ export default function RankingShareDialog({
 
   const buildShareText = (): string => {
     const lines = [
-      '🔥 BurnFat 대결 결과',
-      `📌 ${challenge.title}`,
-      `📅 ${challenge.start_date} ~ ${challenge.end_date}`,
+      'BurnFat 대결 결과',
+      challenge.title,
+      `${challenge.start_date} ~ ${challenge.end_date}`,
       '',
       ...ranking.map((r) =>
-        `${medalText(r.rank)} ${r.nickname}  ${r.bodyFatPrivate ? '비공개' : `-${r.reductionRate.toFixed(2)}%`}`
+        `${rankLabel(r.rank)} ${r.nickname}  ${r.bodyFatPrivate ? '비공개' : `-${r.reductionRate.toFixed(2)}%`}`
       ),
     ];
-    lines.push('', `🔗 ${shareUrl}`);
+    lines.push('', shareUrl);
     return lines.join('\n');
   };
 
@@ -71,7 +68,7 @@ export default function RankingShareDialog({
     try {
       const dataUrl = await toPng(cardRef.current, {
         pixelRatio: 2,
-        backgroundColor: '#ffffff',
+        backgroundColor: '#000000',
         cacheBust: true,
       });
       // Web Share API 로 파일 공유가 가능하면 우선 사용 (모바일).
@@ -107,10 +104,11 @@ export default function RankingShareDialog({
         <Box
           ref={cardRef}
           sx={{
-            bgcolor: '#ffffff',
-            borderRadius: 3,
+            bgcolor: 'background.paper',
+            color: 'text.primary',
+            borderRadius: '16px',
             border: '1px solid',
-            borderColor: 'grey.200',
+            borderColor: 'divider',
             p: 2.5,
             display: 'flex',
             flexDirection: 'column',
@@ -118,10 +116,10 @@ export default function RankingShareDialog({
           }}
         >
           <Box>
-            <Typography variant="subtitle2" sx={{ color: '#ea580c', fontWeight: 700 }}>
-              🔥 BurnFat 대결 결과
+            <Typography variant="subtitle2" sx={{ color: 'text.secondary', fontWeight: 600 }}>
+              BurnFat 대결 결과
             </Typography>
-            <Typography variant="h6" fontWeight={800} lineHeight={1.25}>
+            <Typography variant="h6" fontWeight={700} lineHeight={1.25}>
               {challenge.title}
             </Typography>
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
@@ -141,20 +139,28 @@ export default function RankingShareDialog({
                     gap: 1,
                     px: 1.25,
                     py: 1,
-                    borderRadius: 2,
-                    bgcolor: isFirst ? '#fef3c7' : '#f8fafc',
-                    border: '1px solid',
-                    borderColor: isFirst ? '#fcd34d' : '#e2e8f0',
+                    borderBottom: '1px solid',
+                    borderColor: 'divider',
+                    borderRadius: 0,
                   }}
                 >
-                  <Box component="span" sx={{ fontSize: 22, lineHeight: 1, minWidth: 30, textAlign: 'center' }}>
-                    {medalText(r.rank)}
-                  </Box>
+                  <Typography
+                    component="span"
+                    sx={{
+                      fontSize: isFirst ? 24 : 20,
+                      fontWeight: 700,
+                      fontVariantNumeric: 'tabular-nums',
+                      minWidth: 32,
+                      color: 'text.primary',
+                    }}
+                  >
+                    {r.rank}
+                  </Typography>
                   <Typography
                     sx={{
                       flex: '1 1 auto',
                       minWidth: 0,
-                      fontWeight: isFirst ? 800 : 600,
+                      fontWeight: 700,
                       overflow: 'hidden',
                       textOverflow: 'ellipsis',
                       whiteSpace: 'nowrap',
@@ -162,7 +168,7 @@ export default function RankingShareDialog({
                   >
                     {r.nickname}
                   </Typography>
-                  <Typography sx={{ fontWeight: 700, color: isFirst ? '#b45309' : '#16a34a' }}>
+                  <Typography sx={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: r.bodyFatPrivate ? 'text.secondary' : 'success.main' }}>
                     {r.bodyFatPrivate ? '비공개' : `-${r.reductionRate.toFixed(2)}%`}
                   </Typography>
                 </Box>
@@ -175,7 +181,7 @@ export default function RankingShareDialog({
             )}
           </Box>
 
-          <Typography variant="caption" sx={{ color: 'text.disabled', textAlign: 'center' }}>
+          <Typography variant="caption" sx={{ color: 'text.secondary', textAlign: 'center' }}>
             대결 코드 {challenge.code} · burnfat.wodybody.com
           </Typography>
         </Box>
@@ -187,18 +193,18 @@ export default function RankingShareDialog({
         <Box sx={{ flex: 1 }} />
         <Button
           variant="outlined"
-          startIcon={<ContentCopyIcon />}
+          startIcon={<ContentCopyOutlinedIcon />}
           onClick={handleCopyText}
         >
           텍스트 복사
         </Button>
         <Button
           variant="contained"
-          startIcon={<DownloadIcon />}
+          startIcon={<DownloadOutlinedIcon />}
           onClick={handleSaveImage}
           disabled={exporting}
         >
-          {exporting ? '생성 중...' : '이미지 저장'}
+          {exporting ? '생성 중' : '이미지 저장'}
         </Button>
       </DialogActions>
     </Dialog>

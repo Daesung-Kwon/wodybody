@@ -9,26 +9,9 @@ interface WodyBodyLogoAnimatedProps {
     animate?: boolean;
 }
 
-// 페이드인 + 약간 위로 이동하는 애니메이션
-const fadeInUp = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-`;
-
-// 펄스 효과 (로딩 중일 때)
-const pulse = keyframes`
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.6;
-  }
+const fadeIn = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
 `;
 
 const WodyBodyLogoAnimated: React.FC<WodyBodyLogoAnimatedProps> = ({
@@ -60,10 +43,8 @@ const WodyBodyLogoAnimated: React.FC<WodyBodyLogoAnimatedProps> = ({
                 justifyContent: 'center',
                 width: '100%',
                 maxWidth: size === 'large' ? 400 : size === 'small' ? 200 : 300,
-                animation: animate ? `${fadeInUp} 0.6s ease-out` : 'none',
-                '&:hover': {
-                    animation: animate ? `${pulse} 2s ease-in-out infinite` : 'none',
-                }
+                animation: animate ? `${fadeIn} 200ms ease-out` : 'none',
+                '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
             }}
         >
             <img

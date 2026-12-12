@@ -1,15 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import {
-    Box, Typography, Button, Stack, Paper, Card, CardContent,
+    Box, Typography, Button, Stack, Card, CardContent,
     FormControl, InputLabel, Select, MenuItem, IconButton, Tooltip,
-    Chip, Avatar, Divider
+    Chip, Divider
 } from './common/MuiComponents';
 import {
-    Refresh as RefreshIcon,
-    TrendingUp as TrendingUpIcon,
-    BarChart as BarChartIcon,
-    Flag as TargetIcon,
-    FitnessCenter as FitnessCenterIcon
+    RefreshOutlined as RefreshIcon,
+    TrendingUpOutlined as TrendingUpIcon,
+    BarChartOutlined as BarChartIcon,
+    FlagOutlined as TargetIcon,
+    FitnessCenterOutlined as FitnessCenterIcon
 } from '@mui/icons-material';
 import { WorkoutRecord, PersonalStats, PersonalGoal, ProgramRecordGroup } from '../types';
 import { workoutRecordsApi, personalStatsApi, personalGoalsApi } from '../utils/api';
@@ -17,10 +17,7 @@ import MuiLoadingSpinner from './MuiLoadingSpinner';
 import MuiPersonalStatsComponent from './MuiPersonalStatsComponent';
 import MuiRecordCard from './MuiRecordCard';
 import MuiGoalSettingModal from './MuiGoalSettingModal';
-import { useTheme } from '../theme/ThemeProvider';
-
 const MuiPersonalRecordsPage: React.FC = () => {
-    const { isDarkMode } = useTheme();
     const [, setRecords] = useState<WorkoutRecord[]>([]);
     const [stats, setStats] = useState<PersonalStats | null>(null);
     const [, setGoals] = useState<PersonalGoal[]>([]);
@@ -145,23 +142,23 @@ const MuiPersonalRecordsPage: React.FC = () => {
                         variant="h5"
                         component="h1"
                         sx={{
-                            fontWeight: 'bold',
-                            color: isDarkMode ? '#ffffff' : '#1976d2',
+                            fontWeight: 700,
+                            fontSize: 28,
+                            color: 'text.primary',
                             display: 'flex',
                             alignItems: 'center',
                             gap: 1
                         }}
                     >
-                        <TrendingUpIcon />
+                        <TrendingUpIcon aria-hidden="true" sx={{ fontSize: 24, color: 'text.secondary' }} />
                         내 운동 기록
                     </Typography>
                     <Tooltip title="새로고침">
                         <IconButton
                             onClick={loadData}
                             disabled={busy}
-                            sx={{
-                                color: isDarkMode ? '#ffffff' : '#1976d2'
-                            }}
+                            aria-label="새로고침"
+                            sx={{ color: 'text.secondary' }}
                         >
                             <RefreshIcon />
                         </IconButton>
@@ -169,20 +166,17 @@ const MuiPersonalRecordsPage: React.FC = () => {
                 </Stack>
 
                 {/* 정렬 및 필터 */}
-                <Paper sx={{ p: 3, borderRadius: 2 }}>
-                    <FormControl sx={{ minWidth: 120 }}>
-                        <InputLabel>정렬</InputLabel>
-                        <Select
-                            value={sortBy}
-                            label="정렬"
-                            onChange={(e) => handleSortChange(e.target.value as 'date' | 'time')}
-                            sx={{ borderRadius: 2 }}
-                        >
-                            <MenuItem value="date">최신순</MenuItem>
-                            <MenuItem value="time">기록순</MenuItem>
-                        </Select>
-                    </FormControl>
-                </Paper>
+                <FormControl fullWidth>
+                    <InputLabel>정렬</InputLabel>
+                    <Select
+                        value={sortBy}
+                        label="정렬"
+                        onChange={(e) => handleSortChange(e.target.value as 'date' | 'time')}
+                    >
+                        <MenuItem value="date">최신순</MenuItem>
+                        <MenuItem value="time">기록순</MenuItem>
+                    </Select>
+                </FormControl>
             </Box>
 
             {/* 개인 통계 */}
@@ -197,26 +191,25 @@ const MuiPersonalRecordsPage: React.FC = () => {
 
             {/* 기록 목록 */}
             {groupedRecords.length === 0 ? (
-                <Paper sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
-                    <Avatar
-                        sx={{
-                            width: 80,
-                            height: 80,
-                            mx: 'auto',
-                            mb: 2,
-                            bgcolor: 'primary.main',
-                            fontSize: '2.5rem'
-                        }}
-                    >
-                        <FitnessCenterIcon sx={{ fontSize: 40 }} />
-                    </Avatar>
-                    <Typography variant="h6" color="text.secondary" gutterBottom>
+                <Box
+                    data-testid="history-empty"
+                    sx={{
+                        p: 3,
+                        textAlign: 'center',
+                        borderRadius: '16px',
+                        border: '1px solid',
+                        borderColor: 'divider',
+                        bgcolor: 'background.paper',
+                    }}
+                >
+                    <FitnessCenterIcon aria-hidden="true" sx={{ fontSize: 32, color: 'text.secondary', mb: 1 }} />
+                    <Typography sx={{ fontSize: 17, fontWeight: 700, color: 'text.primary' }}>
                         아직 운동 기록이 없습니다
                     </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                        프로그램에 참여하고 운동을 완료하면<br />여기에 기록이 표시됩니다.
+                    <Typography sx={{ mt: 1, fontSize: 15, color: 'text.secondary' }}>
+                        오늘 탭에서 운동을 완료하면 이 화면에 기록이 쌓입니다.
                     </Typography>
-                </Paper>
+                </Box>
             ) : (
                 <Box>
                     <Typography variant="h6" sx={{ mb: 3, fontWeight: 600, color: 'text.primary', display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -234,48 +227,24 @@ const MuiPersonalRecordsPage: React.FC = () => {
                         gap: 3
                     }}>
                         {groupedRecords.map((group) => (
-                            <Card
-                                key={group.program_id}
-                                sx={{
-                                    borderRadius: 2,
-                                    overflow: 'hidden',
-                                    transition: 'all 0.2s ease-in-out',
-                                    '&:hover': {
-                                        transform: 'translateY(-2px)',
-                                        boxShadow: isDarkMode ? '0 8px 32px rgba(0, 0, 0, 0.3)' : '0 8px 32px rgba(0, 0, 0, 0.15)',
-                                    },
-                                }}
-                            >
-                                {/* 헤더 */}
-                                <Box
-                                    sx={{
-                                        p: 2,
-                                        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                                        color: 'white',
-                                    }}
-                                >
-                                    <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
+                            <Card key={group.program_id}>
+                                <Box sx={{ p: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
+                                    <Typography variant="h6" sx={{ fontWeight: 700, mb: 1, color: 'text.primary' }}>
                                         {group.program_title}
                                     </Typography>
                                     <Stack direction="row" spacing={1} flexWrap="wrap">
                                         <Chip
                                             label={`${group.stats.count}회`}
                                             size="small"
-                                            sx={{
-                                                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                                color: 'white',
-                                                fontWeight: 600,
-                                            }}
+                                            variant="outlined"
+                                            sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700 }}
                                         />
                                         {group.stats.best_time && (
                                             <Chip
                                                 label={`최고 ${Math.floor(group.stats.best_time / 60)}:${(group.stats.best_time % 60).toString().padStart(2, '0')}`}
                                                 size="small"
-                                                sx={{
-                                                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                                    color: 'white',
-                                                    fontWeight: 600,
-                                                }}
+                                                variant="outlined"
+                                                sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700 }}
                                             />
                                         )}
                                     </Stack>

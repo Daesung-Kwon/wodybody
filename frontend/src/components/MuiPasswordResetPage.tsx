@@ -170,7 +170,6 @@ const MuiPasswordResetPage: React.FC<PasswordResetPageProps> = ({ goLogin }) => 
                     sx={{
                         width: '100%',
                         maxWidth: 500,
-                        boxShadow: isDarkMode ? '0 8px 32px rgba(0, 0, 0, 0.3)' : '0 8px 32px rgba(0, 0, 0, 0.1)',
                         borderRadius: 3,
                     }}
                 >
@@ -258,10 +257,6 @@ const MuiPasswordResetPage: React.FC<PasswordResetPageProps> = ({ goLogin }) => 
                                                 py: 1.5,
                                                 borderRadius: 2,
                                                 fontWeight: 600,
-                                                background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                                                '&:hover': {
-                                                    background: 'linear-gradient(135deg, #1565c0 0%, #1976d2 100%)',
-                                                },
                                             }}
                                         >
                                             {busy ? (
@@ -337,10 +332,6 @@ const MuiPasswordResetPage: React.FC<PasswordResetPageProps> = ({ goLogin }) => 
                                                 py: 1.5,
                                                 borderRadius: 2,
                                                 fontWeight: 600,
-                                                background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                                                '&:hover': {
-                                                    background: 'linear-gradient(135deg, #1565c0 0%, #1976d2 100%)',
-                                                },
                                             }}
                                         >
                                             {busy ? (
@@ -418,10 +409,6 @@ const MuiPasswordResetPage: React.FC<PasswordResetPageProps> = ({ goLogin }) => 
                                                 py: 1.5,
                                                 borderRadius: 2,
                                                 fontWeight: 600,
-                                                background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                                                '&:hover': {
-                                                    background: 'linear-gradient(135deg, #1565c0 0%, #1976d2 100%)',
-                                                },
                                             }}
                                         >
                                             {busy ? (

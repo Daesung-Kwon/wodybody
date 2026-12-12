@@ -29,4 +29,28 @@ describe('MuiNavigation labels', () => {
         screen.getByRole('button', { name: '라이브러리' }).click();
         expect(onPageChange).toHaveBeenCalledWith('library');
     });
+
+    it('marks the active tab and exposes Korean names for every top tab', () => {
+        render(
+            <ThemeProvider>
+                <MuiNavigation
+                    user={{ id: 1, email: 'review@example.com', name: '리뷰' }}
+                    currentPage="today"
+                    onPageChange={() => undefined}
+                    onLogout={() => undefined}
+                    onNotifications={() => undefined}
+                    unreadCount={0}
+                />
+            </ThemeProvider>,
+        );
+
+        const today = screen.getByRole('button', { name: '오늘' });
+        expect(today).toHaveAttribute('aria-current', 'page');
+        expect(screen.getByRole('button', { name: '기록' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '라이브러리' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '설정' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'BurnFat' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '프로필 메뉴' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '알림' })).toBeInTheDocument();
+    });
 });

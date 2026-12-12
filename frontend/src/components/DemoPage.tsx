@@ -212,7 +212,7 @@ const DemoPage: React.FC = () => {
                                 elevation={0}
                                 sx={{
                                     p: 2,
-                                    backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+                                    backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                     borderRadius: 2,
                                 }}
                             >
@@ -272,7 +272,7 @@ const DemoPage: React.FC = () => {
                                 elevation={0}
                                 sx={{
                                     p: 2,
-                                    backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+                                    backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                     borderRadius: 2,
                                     maxHeight: 200,
                                     overflow: 'auto',
@@ -321,7 +321,7 @@ const DemoPage: React.FC = () => {
                                 elevation={0}
                                 sx={{
                                     p: 2,
-                                    backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+                                    backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                     borderRadius: 2,
                                 }}
                             >
@@ -342,7 +342,7 @@ const DemoPage: React.FC = () => {
                                 elevation={0}
                                 sx={{
                                     p: 2,
-                                    backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)',
+                                    backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                     borderRadius: 2,
                                 }}
                             >

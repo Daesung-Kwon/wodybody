@@ -54,14 +54,14 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
         >
             {/* 헤더 */}
             <Paper
-                elevation={2}
+                elevation={0}
                 sx={{
                     p: 2,
                     borderRadius: 0,
-                    background: isDarkMode
-                        ? 'linear-gradient(135deg, #1e293b 0%, #334155 100%)'
-                        : 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                    color: 'white',
+                    bgcolor: 'background.default',
+                    color: 'text.primary',
+                    borderBottom: '1px solid',
+                    borderColor: 'divider',
                     position: 'sticky',
                     top: 0,
                     zIndex: 10,
@@ -70,13 +70,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                 <Stack direction="row" alignItems="center" spacing={2}>
                     <IconButton
                         onClick={onBack}
-                        sx={{
-                            color: 'white',
-                            backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                            '&:hover': {
-                                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                            },
-                        }}
+                        aria-label="뒤로"
+                        sx={{ color: 'text.primary' }}
                     >
                         <ArrowBackIcon />
                     </IconButton>
@@ -96,14 +91,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                         <Fade in={true} style={{ transitionDelay: '0ms' }}>
                             <Card
                                 sx={{
-                                    boxShadow: 3,
                                     borderRadius: 3,
-                                    overflow: 'hidden',
-                                    '&:hover': {
-                                        transform: 'translateY(-2px)',
-                                        boxShadow: 6,
-                                        transition: 'all 0.3s ease-in-out',
-                                    },
+                                    overflow: 'hidden'
                                 }}
                             >
                                 <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -178,8 +167,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                 sx={{
                                                     p: 3,
                                                     bgcolor: isDarkMode
-                                                        ? 'rgba(25, 118, 210, 0.1)'
-                                                        : 'rgba(25, 118, 210, 0.05)',
+                                                        ? 'background.elevated'
+                                                        : 'background.elevated',
                                                     borderLeft: '4px solid',
                                                     borderColor: 'primary.main',
                                                     borderRadius: 2,
@@ -219,14 +208,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                         <Fade in={true} style={{ transitionDelay: '200ms' }}>
                             <Card
                                 sx={{
-                                    boxShadow: 3,
                                     borderRadius: 3,
-                                    overflow: 'hidden',
-                                    '&:hover': {
-                                        transform: 'translateY(-2px)',
-                                        boxShadow: 6,
-                                        transition: 'all 0.3s ease-in-out',
-                                    },
+                                    overflow: 'hidden'
                                 }}
                             >
                                 <CardContent sx={{ p: { xs: 3, md: 4 } }}>
@@ -287,15 +270,13 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                                 alignItems: 'center',
                                                                 justifyContent: 'center',
                                                                 bgcolor: isDarkMode
-                                                                    ? 'rgba(156, 39, 176, 0.1)'
-                                                                    : 'rgba(156, 39, 176, 0.05)',
+                                                                    ? 'background.elevated'
+                                                                    : 'background.elevated',
                                                                 border: '1px solid',
                                                                 borderColor: 'divider',
                                                                 borderRadius: 2,
                                                                 transition: 'all 0.3s ease-in-out',
                                                                 '&:hover': {
-                                                                    transform: 'translateY(-4px)',
-                                                                    boxShadow: 4,
                                                                     borderColor: 'secondary.main',
                                                                 },
                                                             }}

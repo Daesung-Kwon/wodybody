@@ -246,6 +246,7 @@ const MuiExerciseSelector: React.FC<MuiExerciseSelectorProps> = ({
                                 <IconButton
                                     onClick={() => setSearchTerm('')}
                                     size="small"
+                                    aria-label="검색어 지우기"
                                     sx={{ mr: -1 }}
                                 >
                                     <ClearIcon />
@@ -283,14 +284,14 @@ const MuiExerciseSelector: React.FC<MuiExerciseSelectorProps> = ({
                                     width: '6px',
                                 },
                                 '&::-webkit-scrollbar-track': {
-                                    backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)',
+                                    backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                     borderRadius: '3px',
                                 },
                                 '&::-webkit-scrollbar-thumb': {
-                                    backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.3)',
+                                    backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                     borderRadius: '3px',
                                     '&:hover': {
-                                        backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)',
+                                        backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                     }
                                 }
                             }}>
@@ -307,8 +308,6 @@ const MuiExerciseSelector: React.FC<MuiExerciseSelectorProps> = ({
                                                 backgroundColor: isAlreadyAdded ? 'success.50' : 'background.paper',
                                                 position: 'relative',
                                                 '&:hover': !isAlreadyAdded ? {
-                                                    transform: 'translateY(-2px)',
-                                                    boxShadow: isDarkMode ? '0 4px 16px rgba(0, 0, 0, 0.2)' : '0 4px 16px rgba(0, 0, 0, 0.1)',
                                                 } : {}
                                             }}
                                             onClick={() => !isAlreadyAdded && addExercise(exercise)}
@@ -317,6 +316,7 @@ const MuiExerciseSelector: React.FC<MuiExerciseSelectorProps> = ({
                                             <IconButton
                                                 size="small"
                                                 disabled={isAlreadyAdded}
+                                                aria-label={`${exercise.name} 추가`}
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     addExercise(exercise);
@@ -450,7 +450,6 @@ const MuiExerciseSelector: React.FC<MuiExerciseSelectorProps> = ({
                                                 sx={{
                                                     borderRadius: 2,
                                                     '&:before': { display: 'none' },
-                                                    boxShadow: isDarkMode ? '0 2px 8px rgba(0, 0, 0, 0.2)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
                                                 }}
                                             >
                                                 <AccordionSummary

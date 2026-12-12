@@ -1,0 +1,49 @@
+/* 라이브 경로만. 부모 라우트의 위치 이동을 단발 페이드로 바꾼다. */
+.wb-route:has(.live-wod-root) {
+    background-color: #000000;
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .wb-route:has(.live-wod-root) {
+        animation: live-wod-enter 180ms cubic-bezier(0, 0, 0.2, 1) both !important;
+    }
+}
+
+@keyframes live-wod-enter {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wb-route:has(.live-wod-root) {
+        animation: none !important;
+    }
+}
+
+.live-wod-root {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.live-press {
+    transition: transform 90ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.live-press:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.live-state {
+    transition: color 120ms cubic-bezier(0, 0, 0.2, 1), border-color 120ms cubic-bezier(0, 0, 0.2, 1), box-shadow 120ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-press,
+    .live-state {
+        transition: none;
+    }
+
+    .live-press:active:not(:disabled) {
+        transform: none;
+    }
+}

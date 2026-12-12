@@ -5,7 +5,7 @@ import {
 } from './common/MuiComponents';
 import {
     CheckCircle as CheckCircleIcon,
-    ErrorOutline as ErrorIcon,
+    ErrorOutlined as ErrorIcon,
     WarningAmberOutlined as WarningIcon,
     InfoOutlined as InfoIcon
 } from '@mui/icons-material';

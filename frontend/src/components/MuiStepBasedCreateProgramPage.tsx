@@ -6,14 +6,14 @@ import {
     Divider, Chip, Avatar, Fade, Container
 } from './common/MuiComponents';
 import {
-    Group as GroupIcon,
+    GroupOutlined as GroupIcon,
     CheckCircle as CheckCircleIcon,
-    ArrowBack as ArrowBackIcon,
-    ArrowForward as ArrowForwardIcon,
-    Cancel as CancelIcon,
-    Save as SaveIcon,
-    SportsHandball as SportsHandballIcon,
-    EmojiEvents as EmojiEventsIcon
+    ArrowBackOutlined as ArrowBackIcon,
+    ArrowForwardOutlined as ArrowForwardIcon,
+    CancelOutlined as CancelIcon,
+    SaveOutlined as SaveIcon,
+    SportsHandballOutlined as SportsHandballIcon,
+    EmojiEventsOutlined as EmojiEventsIcon
 } from '@mui/icons-material';
 import { CreateProgramPageProps, CreateProgramForm, SelectedExercise, WorkoutPattern } from '../types';
 import { programApi } from '../utils/api';

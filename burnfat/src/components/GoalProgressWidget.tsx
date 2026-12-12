@@ -4,8 +4,8 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
-import FlagIcon from '@mui/icons-material/Flag';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import FlagIcon from '@mui/icons-material/FlagOutlined';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
 import type { ParticipantWithSubmissions, WeeklyLog } from '../types';
 import { computeGoalProgress } from '../lib/goalProgress';
 

@@ -5,12 +5,12 @@ import {
     Switch
 } from './common/MuiComponents';
 import {
-    Save as SaveIcon,
-    Timer as TimerIcon,
-    Public as PublicIcon,
-    Lock as LockIcon,
+    SaveOutlined as SaveIcon,
+    TimerOutlined as TimerIcon,
+    PublicOutlined as PublicIcon,
+    LockOutlined as LockIcon,
     CheckCircle as CheckCircleIcon,
-    Info as InfoIcon
+    InfoOutlined as InfoIcon
 } from '@mui/icons-material';
 import { CreateWorkoutRecordRequest } from '../types';
 import { useTheme } from '../theme/ThemeProvider';

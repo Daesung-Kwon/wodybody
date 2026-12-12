@@ -6,18 +6,18 @@ import {
     Alert
 } from './common/MuiComponents';
 import {
-    Add as AddIcon,
-    Search as SearchIcon,
-    Clear as ClearIcon,
-    KeyboardArrowUp as ArrowUpIcon,
-    KeyboardArrowDown as ArrowDownIcon,
-    Delete as DeleteIcon,
-    Visibility as VisibilityIcon,
-    FitnessCenter as FitnessCenterIcon,
-    Timer as TimerIcon,
-    TrendingUp as TrendingUpIcon,
-    TrendingDown as TrendingDownIcon,
-    SwapVert as SwapVertIcon,
+    AddOutlined as AddIcon,
+    SearchOutlined as SearchIcon,
+    ClearOutlined as ClearIcon,
+    KeyboardArrowUpOutlined as ArrowUpIcon,
+    KeyboardArrowDownOutlined as ArrowDownIcon,
+    DeleteOutlined as DeleteIcon,
+    VisibilityOutlined as VisibilityIcon,
+    FitnessCenterOutlined as FitnessCenterIcon,
+    TimerOutlined as TimerIcon,
+    TrendingUpOutlined as TrendingUpIcon,
+    TrendingDownOutlined as TrendingDownIcon,
+    SwapVertOutlined as SwapVertIcon,
     Check as CheckIcon
 } from '@mui/icons-material';
 import { WorkoutPattern, ExerciseSet, WorkoutType, Exercise } from '../types';

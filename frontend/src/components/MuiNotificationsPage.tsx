@@ -5,18 +5,18 @@ import {
     Badge, Avatar, Fade,
 } from './common/MuiComponents';
 import {
-    ArrowBack as ArrowBackIcon,
-    Notifications as NotificationsIcon,
+    ArrowBackOutlined as ArrowBackIcon,
+    NotificationsOutlined as NotificationsIcon,
     CheckCircle as CheckCircleIcon,
-    Cancel as CancelIcon,
-    FitnessCenter as FitnessCenterIcon,
-    Group as GroupIcon,
-    Public as PublicIcon,
-    Delete as DeleteIcon,
-    Person as PersonIcon,
-    Close as CloseIcon,
-    AccessTime as AccessTimeIcon,
-    CalendarToday as CalendarTodayIcon,
+    CancelOutlined as CancelIcon,
+    FitnessCenterOutlined as FitnessCenterIcon,
+    GroupOutlined as GroupIcon,
+    PublicOutlined as PublicIcon,
+    DeleteOutlined as DeleteIcon,
+    PersonOutlined as PersonIcon,
+    CloseOutlined as CloseIcon,
+    AccessTimeOutlined as AccessTimeIcon,
+    CalendarTodayOutlined as CalendarTodayIcon,
 } from '@mui/icons-material';
 import { useNotifications } from '../contexts/NotificationContext';
 import { Notification } from '../types';

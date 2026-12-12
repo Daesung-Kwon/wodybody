@@ -1,8 +1,8 @@
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
 import Typography from '@mui/material/Typography';
-import PsychologyIcon from '@mui/icons-material/Psychology';
-import EventNoteIcon from '@mui/icons-material/EventNote';
+import PsychologyIcon from '@mui/icons-material/PsychologyOutlined';
+import EventNoteIcon from '@mui/icons-material/EventNoteOutlined';
 import { stripRefMarkers } from '../lib/coachClient';
 import type { CoachUiMessage } from '../hooks/useCoachSession';
 

@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
+import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartmentOutlined';
 
 const STORAGE_PREFIX = 'burnfat:endingSoonNotice:';
 

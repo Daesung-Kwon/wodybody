@@ -1,7 +1,7 @@
 import Chip from '@mui/material/Chip';
-import EventIcon from '@mui/icons-material/Event';
-import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartment';
-import FlagIcon from '@mui/icons-material/Flag';
+import EventIcon from '@mui/icons-material/EventOutlined';
+import LocalFireDepartmentIcon from '@mui/icons-material/LocalFireDepartmentOutlined';
+import FlagIcon from '@mui/icons-material/FlagOutlined';
 import type { DDayDisplay } from '../lib/challengeSchedule';
 
 interface Props {

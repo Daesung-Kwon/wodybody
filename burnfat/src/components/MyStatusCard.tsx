@@ -5,9 +5,9 @@ import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUnchecked';
-import PersonIcon from '@mui/icons-material/Person';
-import AddIcon from '@mui/icons-material/Add';
+import RadioButtonUncheckedIcon from '@mui/icons-material/RadioButtonUncheckedOutlined';
+import PersonIcon from '@mui/icons-material/PersonOutlined';
+import AddIcon from '@mui/icons-material/AddOutlined';
 import type { ParticipantWithSubmissions, WeeklyLog } from '../types';
 import { useNextRecordableWeek } from '../hooks/useNextRecordableWeek';
 

@@ -92,7 +92,7 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
     }, [isRunning, isPaused]);
 
     const statusText = (() => {
-        if (!isRunning && time === 0) return '운동을 시작하려면 시작 버튼을 누르세요';
+        if (!isRunning && time === 0) return '시작 버튼을 눌러 운동을 시작하세요';
         if (isRunning && !isPaused) return '운동 진행 중';
         if (isPaused) return '일시정지 중';
         return '운동 완료. 기록을 저장하세요';

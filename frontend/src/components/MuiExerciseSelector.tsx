@@ -6,18 +6,18 @@ import {
     Alert, Fade, Collapse
 } from './common/MuiComponents';
 import {
-    Add as AddIcon,
-    Search as SearchIcon,
-    Clear as ClearIcon,
-    ExpandMore as ExpandMoreIcon,
-    KeyboardArrowUp as ArrowUpIcon,
-    KeyboardArrowDown as ArrowDownIcon,
-    Delete as DeleteIcon,
-    FitnessCenter as FitnessCenterIcon,
-    Category as CategoryIcon,
+    AddOutlined as AddIcon,
+    SearchOutlined as SearchIcon,
+    ClearOutlined as ClearIcon,
+    ExpandMoreOutlined as ExpandMoreIcon,
+    KeyboardArrowUpOutlined as ArrowUpIcon,
+    KeyboardArrowDownOutlined as ArrowDownIcon,
+    DeleteOutlined as DeleteIcon,
+    FitnessCenterOutlined as FitnessCenterIcon,
+    CategoryOutlined as CategoryIcon,
     CheckCircle as CheckCircleIcon,
-    Timer as TimerIcon,
-    Edit as EditIcon,
+    TimerOutlined as TimerIcon,
+    EditOutlined as EditIcon,
     Check as CheckIcon
 } from '@mui/icons-material';
 import { ExerciseCategory, Exercise, SelectedExercise } from '../types';

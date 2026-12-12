@@ -4,10 +4,10 @@ import {
     TextField, Button, Typography, Box, Stack, Alert, Avatar
 } from './common/MuiComponents';
 import {
-    Flag as TargetIcon,
-    Save as SaveIcon,
-    Timer as TimerIcon,
-    TrendingUp as TrendingUpIcon,
+    FlagOutlined as TargetIcon,
+    SaveOutlined as SaveIcon,
+    TimerOutlined as TimerIcon,
+    TrendingUpOutlined as TrendingUpIcon,
     CheckCircle as CheckCircleIcon
 } from '@mui/icons-material';
 import { CreateGoalRequest } from '../types';

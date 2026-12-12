@@ -4,7 +4,7 @@ import {
     Checkbox, Radio, RadioGroup, Switch, FormControl, InputLabel,
     Select, MenuItem, TextField, Alert, CircularProgress, Divider, Chip,
 } from './common/MuiComponents';
-import { Save as SaveIcon, NotificationsActive as NotificationsIcon } from '@mui/icons-material';
+import { SaveOutlined as SaveIcon, NotificationsActiveOutlined as NotificationsIcon } from '@mui/icons-material';
 import { UserPreferences } from '../types';
 import { preferencesApi, pushApi } from '../utils/api';
 import { ensureNativePushRegistered } from '../utils/native';

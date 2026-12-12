@@ -4,16 +4,16 @@ import {
     IconButton, Tooltip, Chip, Avatar, Alert
 } from './common/MuiComponents';
 import {
-    Edit as EditIcon,
-    Save as SaveIcon,
-    Cancel as CancelIcon,
-    Delete as DeleteIcon,
-    Public as PublicIcon,
-    Lock as LockIcon,
+    EditOutlined as EditIcon,
+    SaveOutlined as SaveIcon,
+    CancelOutlined as CancelIcon,
+    DeleteOutlined as DeleteIcon,
+    PublicOutlined as PublicIcon,
+    LockOutlined as LockIcon,
     CheckCircle as CheckCircleIcon,
-    AccessTime as AccessTimeIcon,
-    CalendarToday as CalendarTodayIcon,
-    Flag as TargetIcon
+    AccessTimeOutlined as AccessTimeIcon,
+    CalendarTodayOutlined as CalendarTodayIcon,
+    FlagOutlined as TargetIcon
 } from '@mui/icons-material';
 import { WorkoutRecord, PersonalGoal, UpdateWorkoutRecordRequest } from '../types';
 import { workoutRecordsApi } from '../utils/api';

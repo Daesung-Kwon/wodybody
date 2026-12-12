@@ -25,7 +25,7 @@ import {
     PersonOutlined as PersonIcon,
     SettingsOutlined as SettingsOutlinedIcon,
     Settings as SettingsIcon,
-    HelpOutline as HelpIcon,
+    HelpOutlined as HelpIcon,
     LogoutOutlined as LogoutIcon,
     HomeOutlined as HomeOutlinedIcon,
     Home as HomeIcon,

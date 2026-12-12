@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import InputAdornment from '@mui/material/InputAdornment';
-import LockIcon from '@mui/icons-material/Lock';
+import LockIcon from '@mui/icons-material/LockOutlined';
 import { supabase } from '../lib/supabase';
 
 export type AdminPinAction = 'ranking' | 'editChallenge';

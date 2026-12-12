@@ -17,13 +17,13 @@ import {
     Badge,
 } from './common/MuiComponents';
 import {
-    ExpandMore as ExpandMoreIcon,
-    ExpandLess as ExpandLessIcon,
-    Wifi as WifiIcon,
-    WifiOff as WifiOffIcon,
-    Refresh as RefreshIcon,
-    BugReport as BugReportIcon,
-    VisibilityOff as VisibilityOffIcon,
+    ExpandMoreOutlined as ExpandMoreIcon,
+    ExpandLessOutlined as ExpandLessIcon,
+    WifiOutlined as WifiIcon,
+    WifiOffOutlined as WifiOffIcon,
+    RefreshOutlined as RefreshIcon,
+    BugReportOutlined as BugReportIcon,
+    VisibilityOffOutlined as VisibilityOffIcon,
 } from '@mui/icons-material';
 import { useTheme } from '../theme/ThemeProvider';
 

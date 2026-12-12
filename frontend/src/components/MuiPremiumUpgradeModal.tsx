@@ -17,13 +17,13 @@ import {
     ListItemText
 } from './common/MuiComponents';
 import {
-    Diamond as DiamondIcon,
-    Close as CloseIcon,
-    FitnessCenter as FitnessCenterIcon,
-    Public as PublicIcon,
-    Schedule as ScheduleIcon,
-    Analytics as AnalyticsIcon,
-    Support as SupportIcon
+    DiamondOutlined as DiamondIcon,
+    CloseOutlined as CloseIcon,
+    FitnessCenterOutlined as FitnessCenterIcon,
+    PublicOutlined as PublicIcon,
+    ScheduleOutlined as ScheduleIcon,
+    AnalyticsOutlined as AnalyticsIcon,
+    SupportOutlined as SupportIcon
 } from '@mui/icons-material';
 import { useTheme } from '../theme/ThemeProvider';
 

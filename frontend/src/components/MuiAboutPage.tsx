@@ -12,12 +12,12 @@ import {
     Fade,
 } from './common/MuiComponents';
 import {
-    ArrowBack as ArrowBackIcon,
-    FitnessCenter as FitnessCenterIcon,
-    Group as GroupIcon,
-    Favorite as FavoriteIcon,
-    EmojiEvents as EmojiEventsIcon,
-    Info as InfoIcon,
+    ArrowBackOutlined as ArrowBackIcon,
+    FitnessCenterOutlined as FitnessCenterIcon,
+    GroupOutlined as GroupIcon,
+    FavoriteOutlined as FavoriteIcon,
+    EmojiEventsOutlined as EmojiEventsIcon,
+    InfoOutlined as InfoIcon,
 } from '@mui/icons-material';
 import { useTheme } from '../theme/ThemeProvider';
 

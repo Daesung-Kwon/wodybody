@@ -6,18 +6,18 @@ import {
     Alert
 } from './common/MuiComponents';
 import {
-    Add as AddIcon,
-    Search as SearchIcon,
-    Clear as ClearIcon,
-    KeyboardArrowUp as ArrowUpIcon,
-    KeyboardArrowDown as ArrowDownIcon,
-    Delete as DeleteIcon,
-    Visibility as VisibilityIcon,
-    FitnessCenter as FitnessCenterIcon,
-    Timer as TimerIcon,
-    TrendingUp as TrendingUpIcon,
-    TrendingDown as TrendingDownIcon,
-    SwapVert as SwapVertIcon,
+    AddOutlined as AddIcon,
+    SearchOutlined as SearchIcon,
+    ClearOutlined as ClearIcon,
+    KeyboardArrowUpOutlined as ArrowUpIcon,
+    KeyboardArrowDownOutlined as ArrowDownIcon,
+    DeleteOutlined as DeleteIcon,
+    VisibilityOutlined as VisibilityIcon,
+    FitnessCenterOutlined as FitnessCenterIcon,
+    TimerOutlined as TimerIcon,
+    TrendingUpOutlined as TrendingUpIcon,
+    TrendingDownOutlined as TrendingDownIcon,
+    SwapVertOutlined as SwapVertIcon,
     Check as CheckIcon
 } from '@mui/icons-material';
 import { WorkoutPattern, ExerciseSet, WorkoutType, Exercise } from '../types';
@@ -361,6 +361,7 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                         <IconButton
                                             onClick={() => setSearchTerm('')}
                                             size="small"
+                                            aria-label="검색어 지우기"
                                             sx={{ mr: -1 }}
                                         >
                                             <ClearIcon />
@@ -398,14 +399,14 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                             width: '6px',
                                         },
                                         '&::-webkit-scrollbar-track': {
-                                            backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)',
+                                            backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                             borderRadius: '3px',
                                         },
                                         '&::-webkit-scrollbar-thumb': {
-                                            backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.3)' : 'rgba(0, 0, 0, 0.3)',
+                                            backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                             borderRadius: '3px',
                                             '&:hover': {
-                                                backgroundColor: isDarkMode ? 'rgba(255, 255, 255, 0.5)' : 'rgba(0, 0, 0, 0.5)',
+                                                backgroundColor: isDarkMode ? 'background.elevated' : 'background.elevated',
                                             }
                                         }
                                     }}>
@@ -422,8 +423,6 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                                         backgroundColor: isAlreadyAdded ? 'success.50' : 'background.paper',
                                                         position: 'relative',
                                                         '&:hover': !isAlreadyAdded ? {
-                                                            transform: 'translateY(-2px)',
-                                                            boxShadow: isDarkMode ? '0 4px 16px rgba(0, 0, 0, 0.2)' : '0 4px 16px rgba(0, 0, 0, 0.1)',
                                                         } : {}
                                                     }}
                                                     onClick={() => !isAlreadyAdded && addExercise(exercise)}
@@ -432,6 +431,7 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                                     <IconButton
                                                         size="small"
                                                         disabled={isAlreadyAdded}
+                                                        aria-label={`${exercise.name} 추가`}
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             addExercise(exercise);
@@ -535,7 +535,6 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                             sx={{
                                                 borderRadius: 2,
                                                 '&:before': { display: 'none' },
-                                                boxShadow: isDarkMode ? '0 2px 8px rgba(0, 0, 0, 0.2)' : '0 2px 8px rgba(0, 0, 0, 0.1)',
                                             }}
                                         >
                                             <AccordionSummary
@@ -583,6 +582,7 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                                 <Stack direction="row" spacing={1}>
                                                     <IconButton
                                                         size="small"
+                                                        aria-label="운동 순서 위로"
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             moveExercise(index, 'up');
@@ -594,6 +594,7 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                                     </IconButton>
                                                     <IconButton
                                                         size="small"
+                                                        aria-label="운동 순서 아래로"
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             moveExercise(index, 'down');
@@ -605,6 +606,7 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                                     </IconButton>
                                                     <IconButton
                                                         size="small"
+                                                        aria-label="운동 삭제"
                                                         onClick={(e) => {
                                                             e.stopPropagation();
                                                             removeExercise(index);
@@ -752,8 +754,7 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                         <Paper sx={{
                             p: 3,
                             borderRadius: 2,
-                            background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                            color: 'white'
+                            color: 'text.primary'
                         }}>
                             <Stack direction="row" alignItems="center" spacing={2} sx={{ mb: 2 }}>
                                 <VisibilityIcon sx={{ fontSize: 24 }} />
@@ -771,8 +772,8 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                         label={workoutPattern.type === 'round_based' ? '라운드 제한' : '시간 제한'}
                                         size="small"
                                         sx={{
-                                            backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                            color: 'white',
+                                            bgcolor: 'background.paper',
+                                            color: 'text.primary',
                                             fontWeight: 600,
                                         }}
                                     />
@@ -786,8 +787,8 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                         label={`${workoutPattern.total_rounds}라운드`}
                                         size="small"
                                         sx={{
-                                            backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                            color: 'white',
+                                            bgcolor: 'background.paper',
+                                            color: 'text.primary',
                                             fontWeight: 600,
                                         }}
                                     />
@@ -803,15 +804,15 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                             size="small"
                                             icon={<TimerIcon />}
                                             sx={{
-                                                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                                color: 'white',
+                                                bgcolor: 'background.paper',
+                                                color: 'text.primary',
                                                 fontWeight: 600,
                                             }}
                                         />
                                     </Box>
                                 )}
 
-                                <Divider sx={{ backgroundColor: 'rgba(255, 255, 255, 0.3)' }} />
+                                <Divider sx={{ bgcolor: 'background.paper', }} />
 
                                 <Box>
                                     <Typography variant="body2" sx={{ fontWeight: 600, mb: 1 }}>

@@ -5,12 +5,12 @@ import {
     Switch
 } from './common/MuiComponents';
 import {
-    Save as SaveIcon,
-    Timer as TimerIcon,
-    Public as PublicIcon,
-    Lock as LockIcon,
+    SaveOutlined as SaveIcon,
+    TimerOutlined as TimerIcon,
+    PublicOutlined as PublicIcon,
+    LockOutlined as LockIcon,
     CheckCircle as CheckCircleIcon,
-    Info as InfoIcon
+    InfoOutlined as InfoIcon
 } from '@mui/icons-material';
 import { CreateWorkoutRecordRequest } from '../types';
 import { useTheme } from '../theme/ThemeProvider';
@@ -61,43 +61,20 @@ const MuiWorkoutRecordModal: React.FC<MuiWorkoutRecordModalProps> = ({
                 sx: {
                     borderRadius: 3,
                     backgroundImage: 'none',
-                    backgroundColor: isDarkMode ? 'background.paper' : 'white',
+                    backgroundColor: isDarkMode ? 'background.paper' : 'background.default',
                 }
             }}
         >
             {/* 헤더 */}
-            <Box
-                sx={{
-                    background: 'linear-gradient(135deg, #4CAF50 0%, #66BB6A 100%)',
-                    color: 'white',
-                    p: 3,
-                    position: 'relative',
-                    overflow: 'hidden',
-                }}
-            >
-                {/* 배경 장식 */}
-                <Box
-                    sx={{
-                        position: 'absolute',
-                        top: -50,
-                        right: -50,
-                        width: 200,
-                        height: 200,
-                        borderRadius: '50%',
-                        background: 'rgba(255, 255, 255, 0.1)',
-                    }}
-                />
-
-                <Stack direction="row" alignItems="center" spacing={2} sx={{ position: 'relative', zIndex: 1 }}>
-                    <Avatar sx={{ bgcolor: 'rgba(255, 255, 255, 0.2)' }}>
-                        <CheckCircleIcon />
-                    </Avatar>
+            <Box sx={{ color: 'text.primary', p: 3 }}>
+                <Stack direction="row" alignItems="center" spacing={2}>
+                    <CheckCircleIcon aria-hidden="true" sx={{ color: 'success.main', fontSize: 24 }} />
                     <Box>
-                        <Typography variant="h6" component="h1" sx={{ fontWeight: 700 }}>
+                        <Typography variant="h6" component="h2" sx={{ fontWeight: 700 }}>
                             운동 기록 저장
                         </Typography>
-                        <Typography variant="body2" sx={{ opacity: 0.9 }}>
-                            운동 완료를 축하합니다! 🎉
+                        <Typography variant="body2" color="text.secondary">
+                            운동을 완료했습니다. 기록을 저장하세요
                         </Typography>
                     </Box>
                 </Stack>
@@ -166,24 +143,12 @@ const MuiWorkoutRecordModal: React.FC<MuiWorkoutRecordModalProps> = ({
                             <Stack direction="row" alignItems="center" spacing={1}>
                                 <LockIcon sx={{
                                     fontSize: 16,
-                                    color: isPublic ? 'text.secondary' : (isDarkMode ? '#FFB74D' : '#9E9E9E')
+                                    color: isPublic ? 'text.secondary' : 'text.disabled',
                                 }} />
                                 <Switch
                                     checked={isPublic}
                                     onChange={(e) => setIsPublic(e.target.checked)}
                                     color="success"
-                                    sx={{
-                                        '& .MuiSwitch-thumb': {
-                                            backgroundColor: isPublic ? '#4CAF50' : (isDarkMode ? '#FFB74D' : '#9E9E9E')
-                                        },
-                                        '& .MuiSwitch-track': {
-                                            backgroundColor: isPublic
-                                                ? 'rgba(76, 175, 80, 0.5)'
-                                                : isDarkMode
-                                                    ? 'rgba(255, 183, 77, 0.5)'
-                                                    : 'rgba(158, 158, 158, 0.5)'
-                                        }
-                                    }}
                                 />
                                 <PublicIcon sx={{
                                     fontSize: 16,
@@ -197,32 +162,25 @@ const MuiWorkoutRecordModal: React.FC<MuiWorkoutRecordModalProps> = ({
                             bgcolor: isPublic
                                 ? 'success.50'
                                 : isDarkMode
-                                    ? 'rgba(255, 183, 77, 0.1)'
+                                    ? 'background.elevated'
                                     : 'grey.50',
                             borderRadius: 2,
                             border: '1px solid',
                             borderColor: isPublic
                                 ? 'success.200'
                                 : isDarkMode
-                                    ? 'rgba(255, 183, 77, 0.3)'
+                                    ? 'background.elevated'
                                     : 'grey.200'
                         }}>
                             <Stack direction="row" alignItems="center" spacing={1} sx={{ mb: 1 }}>
                                 {isPublic ? (
                                     <PublicIcon sx={{ fontSize: 16, color: 'success.main' }} />
                                 ) : (
-                                    <LockIcon sx={{
-                                        fontSize: 16,
-                                        color: isDarkMode ? '#FFB74D' : 'grey.600'
-                                    }} />
+                                    <LockIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
                                 )}
                                 <Typography variant="body1" sx={{
-                                    fontWeight: 500,
-                                    color: isPublic
-                                        ? 'success.main'
-                                        : isDarkMode
-                                            ? '#FFB74D'
-                                            : 'grey.600'
+                                    fontWeight: 600,
+                                    color: isPublic ? 'success.main' : 'text.secondary',
                                 }}>
                                     {isPublic ? '다른 사용자에게 기록 공개' : '기록 비공개'}
                                 </Typography>

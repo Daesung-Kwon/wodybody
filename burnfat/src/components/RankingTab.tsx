@@ -10,12 +10,10 @@ import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
 import Tooltip from '@mui/material/Tooltip';
-import ShareIcon from '@mui/icons-material/Share';
-import LockOpenIcon from '@mui/icons-material/LockOpen';
-import LockIcon from '@mui/icons-material/Lock';
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import ShareOutlinedIcon from '@mui/icons-material/ShareOutlined';
+import LockOpenOutlinedIcon from '@mui/icons-material/LockOpenOutlined';
+import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
 import type { Challenge, ParticipantWithSubmissions, RankingRow } from '../types';
-import { RankOneRow, RankMedal } from '../theme/rankAnimations';
 import RankingShareDialog from './RankingShareDialog';
 import { canViewRankingNumbers } from '../lib/bodyFatVisibility';
 
@@ -94,14 +92,14 @@ export default function RankingTab({
           <Button
             variant={showRanking ? 'contained' : 'outlined'}
             size="small"
-            startIcon={showRanking ? <LockIcon /> : <LockOpenIcon />}
+            startIcon={showRanking ? <LockOutlinedIcon /> : <LockOpenOutlinedIcon />}
             onClick={onUnlockRanking}
             color="warning"
             sx={{ flexShrink: 0 }}
           >
             {showRanking ? '순위 잠금' : '중간 공개'}
             {challenge.has_admin_pin && (
-              <LockIcon sx={{ fontSize: 12, ml: 0.5, opacity: 0.6 }} />
+              <LockOutlinedIcon aria-hidden="true" sx={{ fontSize: 16, ml: 0.5, color: 'text.secondary' }} />
             )}
           </Button>
         </Box>
@@ -125,62 +123,52 @@ export default function RankingTab({
               gap: 1,
             }}
           >
-            <Box
-              sx={{
-                p: 1.5,
-                bgcolor: 'grey.50',
-                borderRadius: 1.5,
-                border: '1px solid',
-                borderColor: 'grey.200',
-                flex: 1,
-              }}
-            >
-              <Typography variant="caption" color="text.secondary">
-                💡 감소율 = (시작 − 종료) ÷ 시작 × 100
+            <Box sx={{ flex: 1, minWidth: 0 }}>
+              <Typography variant="caption" color="text.secondary" display="block">
+                감소율 = (시작 − 종료) ÷ 시작 × 100
               </Typography>
-              <Typography
-                variant="caption"
-                color="text.secondary"
-                display="block"
-                sx={{ mt: 0.25 }}
-              >
+              <Typography variant="caption" color="text.secondary" display="block" sx={{ mt: 0.5 }}>
                 시작 체지방에 관계없이 공정하게 비교하는 상대 감소율입니다.
               </Typography>
             </Box>
             <Button
               variant="outlined"
               size="small"
-              startIcon={<ShareIcon />}
+              startIcon={<ShareOutlinedIcon />}
               onClick={() => setShareOpen(true)}
-              sx={{ flexShrink: 0, minHeight: 44 }}
+              sx={{ flexShrink: 0, minHeight: 48 }}
             >
               결과 공유
             </Button>
           </Box>
-          <TableContainer component={Paper} sx={{ borderRadius: 2 }}>
-            <Table size="small" sx={{ tableLayout: 'fixed', width: '100%' }}>
+          <TableContainer component={Paper} sx={{ borderRadius: '16px', overflow: 'visible' }}>
+            <Table
+              size="small"
+              sx={{
+                tableLayout: 'fixed',
+                width: '100%',
+                '& .MuiTableCell-root': {
+                  px: '4px',
+                  py: '12px',
+                  fontSize: 13,
+                  whiteSpace: 'nowrap',
+                },
+              }}
+            >
               <TableHead>
                 <TableRow>
-                  <TableCell sx={{ width: 64, whiteSpace: 'nowrap' }}>순위</TableCell>
+                  <TableCell sx={{ width: 36 }}>순위</TableCell>
                   <TableCell>닉네임</TableCell>
-                  <TableCell align="right" sx={{ width: 64 }}>
+                  <TableCell align="right" sx={{ width: 52 }}>
                     시작
                   </TableCell>
-                  <TableCell align="right" sx={{ width: 64 }}>
+                  <TableCell align="right" sx={{ width: 52 }}>
                     종료
                   </TableCell>
-                  <TableCell align="right" sx={{ width: 80 }}>
-                    <Tooltip title="감소율 = (시작 − 종료) ÷ 시작 × 100" arrow>
-                      <Box
-                        sx={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: 0.5,
-                          cursor: 'help',
-                        }}
-                      >
+                  <TableCell align="right" sx={{ width: 68 }}>
+                    <Tooltip title="감소율 = (시작 − 종료) ÷ 시작 × 100">
+                      <Box component="span" sx={{ whiteSpace: 'nowrap', cursor: 'help' }}>
                         감소율
-                        <InfoOutlinedIcon sx={{ fontSize: 13, opacity: 0.55 }} />
                       </Box>
                     </Tooltip>
                   </TableCell>
@@ -188,41 +176,33 @@ export default function RankingTab({
               </TableHead>
               <TableBody>
                 {shareRanking.map((r) => {
-                  const medal =
-                    r.rank === 1 ? '🥇' : r.rank === 2 ? '🥈' : r.rank === 3 ? '🥉' : null;
                   const isFirst = r.rank === 1;
-                  const RowComp = isFirst ? RankOneRow : TableRow;
                   return (
-                    <RowComp
-                      key={r.nickname}
-                      sx={!isFirst && r.rank <= 3 ? { bgcolor: 'success.50' } : undefined}
-                    >
-                      <TableCell sx={{ width: 64, verticalAlign: 'middle' }}>
-                        {medal ? (
-                          <RankMedal role="img" aria-label={`${r.rank}위`} twinkle={isFirst}>
-                            {medal}
-                          </RankMedal>
-                        ) : (
-                          r.rank
-                        )}
+                    <TableRow key={r.nickname}>
+                      <TableCell sx={{ width: 36, verticalAlign: 'middle' }}>
+                        <Typography
+                          component="span"
+                          aria-label={`${r.rank}위`}
+                          sx={{
+                            fontWeight: 700,
+                            fontSize: 20,
+                            fontVariantNumeric: 'tabular-nums',
+                            color: 'text.primary',
+                          }}
+                        >
+                          {r.rank}
+                        </Typography>
                       </TableCell>
                       <TableCell
                         sx={{
-                          fontWeight: r.rank === 1 ? 700 : 400,
-                          color: isFirst ? '#92400e' : 'inherit',
+                          fontWeight: isFirst ? 700 : 600,
+                          fontSize: 15,
+                          color: 'text.primary',
                           verticalAlign: 'middle',
-                          overflow: 'hidden',
+                          whiteSpace: 'nowrap',
                         }}
                       >
-                        <Box
-                          sx={{
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
-                          }}
-                        >
-                          {r.nickname}
-                        </Box>
+                        {r.nickname}
                       </TableCell>
                       <TableCell align="right" sx={{ verticalAlign: 'middle' }}>
                         {r.bodyFatPrivate ? '비공개' : `${r.startBodyFat.toFixed(1)}%`}
@@ -234,15 +214,17 @@ export default function RankingTab({
                         <Typography
                           component="span"
                           sx={{
-                            color: isFirst ? '#b45309' : 'success.main',
-                            fontWeight: isFirst ? 700 : 600,
-                            textShadow: isFirst ? '0 0 8px rgba(245, 158, 11, 0.5)' : 'none',
+                            color: r.bodyFatPrivate ? 'text.secondary' : 'success.main',
+                            fontWeight: 700,
+                            fontSize: 13,
+                            fontVariantNumeric: 'tabular-nums',
+                            whiteSpace: 'nowrap',
                           }}
                         >
                           {r.bodyFatPrivate ? '비공개' : `-${r.reductionRate.toFixed(2)}%`}
                         </Typography>
                       </TableCell>
-                    </RowComp>
+                    </TableRow>
                   );
                 })}
               </TableBody>

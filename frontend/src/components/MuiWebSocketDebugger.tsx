@@ -17,13 +17,13 @@ import {
     Badge,
 } from './common/MuiComponents';
 import {
-    ExpandMore as ExpandMoreIcon,
-    ExpandLess as ExpandLessIcon,
-    Wifi as WifiIcon,
-    WifiOff as WifiOffIcon,
-    Refresh as RefreshIcon,
-    BugReport as BugReportIcon,
-    VisibilityOff as VisibilityOffIcon,
+    ExpandMoreOutlined as ExpandMoreIcon,
+    ExpandLessOutlined as ExpandLessIcon,
+    WifiOutlined as WifiIcon,
+    WifiOffOutlined as WifiOffIcon,
+    RefreshOutlined as RefreshIcon,
+    BugReportOutlined as BugReportIcon,
+    VisibilityOffOutlined as VisibilityOffIcon,
 } from '@mui/icons-material';
 import { useTheme } from '../theme/ThemeProvider';
 
@@ -177,15 +177,10 @@ const MuiWebSocketDebugger: React.FC = () => {
                     onClick={() => setIsVisible(true)}
                     sx={{
                         position: 'fixed',
-                        bottom: 16,
+                        bottom: 96,
                         right: 16,
                         zIndex: 1000,
-                        backgroundColor: isDarkMode ? 'background.paper' : 'white',
-                        boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
-                        '&:hover': {
-                            backgroundColor: isDarkMode ? 'background.paper' : 'white',
-                            boxShadow: '0 6px 16px rgba(0, 0, 0, 0.2)',
-                        },
+                        backgroundColor: isDarkMode ? 'background.paper' : 'background.default',
                     }}
                 >
                     <BugReportIcon />
@@ -205,7 +200,7 @@ const MuiWebSocketDebugger: React.FC = () => {
                 maxWidth: { xs: 'calc(100vw - 32px)', sm: 400 },
                 maxHeight: isExpanded ? { xs: 'calc(100vh - 100px)', sm: 500 } : 60,
                 zIndex: 1000,
-                backgroundColor: isDarkMode ? 'background.paper' : 'white',
+                backgroundColor: isDarkMode ? 'background.paper' : 'background.default',
                 border: '1px solid',
                 borderColor: 'divider',
                 transition: 'all 0.3s ease-in-out',

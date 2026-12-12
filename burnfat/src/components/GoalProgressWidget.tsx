@@ -4,8 +4,8 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Typography from '@mui/material/Typography';
 import LinearProgress from '@mui/material/LinearProgress';
-import FlagIcon from '@mui/icons-material/Flag';
-import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
+import FlagIcon from '@mui/icons-material/FlagOutlined';
+import EmojiEventsIcon from '@mui/icons-material/EmojiEventsOutlined';
 import type { ParticipantWithSubmissions, WeeklyLog } from '../types';
 import { computeGoalProgress } from '../lib/goalProgress';
 
@@ -113,7 +113,7 @@ export default function GoalProgressWidget({ participant, logs, onOpenBasicInfo 
 
         {progress.reached ? (
           <Typography variant="body2" color="success.dark" fontWeight={600}>
-            🎉 목표 체지방률을 달성했어요!
+            목표 체지방률을 달성했습니다
           </Typography>
         ) : noCurrent ? (
           <Typography variant="caption" color="text.secondary">

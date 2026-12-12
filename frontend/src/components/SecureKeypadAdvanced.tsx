@@ -114,9 +114,7 @@ const SecureKeypadAdvanced: React.FC<SecureKeypadAdvancedProps> = ({
                 mt: 2,
                 p: 3,
                 borderRadius: 3,
-                background: 'linear-gradient(145deg, rgba(156,39,176,0.03) 0%, rgba(233,30,99,0.03) 100%)',
-                border: '1px solid rgba(156,39,176,0.2)',
-                boxShadow: '0 8px 32px rgba(156,39,176,0.15)',
+                border: '1px solid', borderColor: 'divider',
             }}
         >
             <Typography
@@ -145,7 +143,7 @@ const SecureKeypadAdvanced: React.FC<SecureKeypadAdvancedProps> = ({
                         textAlign: 'center',
                         letterSpacing: '0.5rem',
                         fontWeight: 600,
-                        backgroundColor: 'rgba(0, 0, 0, 0.02)',
+                        bgcolor: 'background.paper',
                     },
                 }}
             />
@@ -165,7 +163,7 @@ const SecureKeypadAdvanced: React.FC<SecureKeypadAdvancedProps> = ({
                         sx={{
                             height: 8,
                             borderRadius: 1,
-                            backgroundColor: 'rgba(0, 0, 0, 0.1)',
+                            bgcolor: 'background.paper',
                             '& .MuiLinearProgress-bar': {
                                 backgroundColor: strength.color,
                                 borderRadius: 1,
@@ -188,30 +186,16 @@ const SecureKeypadAdvanced: React.FC<SecureKeypadAdvancedProps> = ({
                     <Button
                         key={num}
                         fullWidth
-                        variant="contained"
-                        color="secondary"
+                        variant="outlined"
                         onClick={() => handleNumberClick(num)}
                         disabled={disabled || value.length >= maxLength}
                         sx={{
-                            height: 60,
-                            fontSize: '1.5rem',
-                            fontWeight: 600,
-                            borderRadius: 2,
-                            background: 'linear-gradient(145deg, #9c27b0 0%, #7b1fa2 100%)',
-                            boxShadow: '0 4px 12px rgba(156,39,176,0.3)',
-                            transition: 'all 0.2s ease',
-                            '&:hover': {
-                                background: 'linear-gradient(145deg, #7b1fa2 0%, #6a1b9a 100%)',
-                                transform: 'translateY(-2px)',
-                                boxShadow: '0 6px 16px rgba(156,39,176,0.4)',
-                            },
-                            '&:active': {
-                                transform: 'translateY(0)',
-                            },
-                            '&:disabled': {
-                                background: 'linear-gradient(145deg, #e0e0e0 0%, #bdbdbd 100%)',
-                                color: '#9e9e9e',
-                            },
+                            height: 48,
+                            minHeight: 48,
+                            fontSize: 24,
+                            fontWeight: 700,
+                            fontVariantNumeric: 'tabular-nums',
+                            color: 'text.primary',
                         }}
                     >
                         {num}
@@ -284,9 +268,9 @@ const SecureKeypadAdvanced: React.FC<SecureKeypadAdvancedProps> = ({
                     elevation={0}
                     sx={{
                         p: 2,
-                        backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                        bgcolor: 'background.paper',
                         borderRadius: 2,
-                        border: '1px solid rgba(76, 175, 80, 0.3)',
+                        border: '1px solid', borderColor: 'divider',
                     }}
                 >
                     <Typography variant="caption" sx={{ fontWeight: 600, color: 'success.main', display: 'block', mb: 1 }}>

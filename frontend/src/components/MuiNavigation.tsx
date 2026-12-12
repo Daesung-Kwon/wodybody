@@ -19,22 +19,28 @@ import {
     Stack,
 } from './common/MuiComponents';
 import {
-    Notifications as NotificationsIcon,
+    NotificationsOutlined as NotificationsIcon,
+    FitnessCenterOutlined as FitnessCenterOutlinedIcon,
     FitnessCenter as FitnessCenterIcon,
-    Person as PersonIcon,
+    PersonOutlined as PersonIcon,
+    SettingsOutlined as SettingsOutlinedIcon,
     Settings as SettingsIcon,
-    Help as HelpIcon,
-    ExitToApp as LogoutIcon,
+    HelpOutlined as HelpIcon,
+    LogoutOutlined as LogoutIcon,
+    HomeOutlined as HomeOutlinedIcon,
     Home as HomeIcon,
+    TimerOutlined as TimerOutlinedIcon,
     Timer as TimerIcon,
+    TrendingUpOutlined as TrendingUpOutlinedIcon,
     TrendingUp as TrendingUpIcon,
-    Info as InfoIcon,
-    DarkMode as DarkModeIcon,
-    LightMode as LightModeIcon,
+    InfoOutlined as InfoIcon,
+    DarkModeOutlined as DarkModeIcon,
+    LightModeOutlined as LightModeIcon,
 } from '@mui/icons-material';
 import { User } from '../types';
 import { useTheme } from '../theme/ThemeProvider';
 import WodyBodyLogo from './WodyBodyLogo';
+import { ConstitutionFade } from '@burnfat/theme/motion';
 
 interface MuiNavigationProps {
     user: User;
@@ -45,7 +51,6 @@ interface MuiNavigationProps {
     unreadCount: number;
 }
 
-// 드로어 메뉴 중 실제 라우트(App.tsx)가 연결된 항목
 const ROUTED_DRAWER_ITEMS = new Set<string>(['about']);
 
 const MuiNavigation: React.FC<MuiNavigationProps> = ({
@@ -65,29 +70,24 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
     };
 
     const menuItems = [
-        { id: 'today', label: '오늘', icon: <HomeIcon /> },
-        { id: 'history', label: '기록', icon: <TrendingUpIcon /> },
-        { id: 'library', label: '라이브러리', icon: <FitnessCenterIcon /> },
-        { id: 'preferences', label: '설정', icon: <SettingsIcon /> },
-        { id: 'burnfat', label: 'BurnFat', icon: <TimerIcon /> },
+        { id: 'today', label: '오늘', outlined: <HomeOutlinedIcon />, filled: <HomeIcon /> },
+        { id: 'history', label: '기록', outlined: <TrendingUpOutlinedIcon />, filled: <TrendingUpIcon /> },
+        { id: 'library', label: '라이브러리', outlined: <FitnessCenterOutlinedIcon />, filled: <FitnessCenterIcon /> },
+        { id: 'preferences', label: '설정', outlined: <SettingsOutlinedIcon />, filled: <SettingsIcon /> },
+        { id: 'burnfat', label: 'BurnFat', outlined: <TimerOutlinedIcon />, filled: <TimerIcon /> },
     ];
 
     const drawerItems = [
         { id: 'profile', label: '프로필 설정', icon: <PersonIcon /> },
         { id: 'about', label: '서비스 소개', icon: <InfoIcon /> },
-        { id: 'settings', label: '설정', icon: <SettingsIcon /> },
+        { id: 'settings', label: '설정', icon: <SettingsOutlinedIcon /> },
         { id: 'help', label: '도움말', icon: <HelpIcon /> },
     ];
 
     return (
         <>
-            {/* 상단 네비게이션 바 */}
-            <AppBar
-                position="sticky"
-                sx={{ zIndex: 1100 }}
-            >
-                <Toolbar sx={{ px: { xs: 2, md: 3 } }}>
-                    {/* 햄버거 메뉴 */}
+            <AppBar position="sticky" sx={{ zIndex: 1100 }}>
+                <Toolbar sx={{ px: 2, minHeight: 56 }}>
                     <IconButton
                         edge="start"
                         color="inherit"
@@ -98,23 +98,24 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                     >
                         <Avatar
                             sx={{
-                                width: 40,
-                                height: 40,
-                                bgcolor: 'primary.main',
-                                fontSize: '1.2rem',
-                                fontWeight: 'bold',
+                                width: 32,
+                                height: 32,
+                                bgcolor: 'background.elevated',
+                                color: 'text.primary',
+                                fontSize: '0.875rem',
+                                fontWeight: 700,
+                                border: '1px solid',
+                                borderColor: 'divider',
                             }}
                         >
                             {user.name.charAt(0)}
                         </Avatar>
                     </IconButton>
 
-                    {/* 브랜드 로고 */}
                     <Box sx={{ flexGrow: 1, minWidth: 0 }}>
                         <WodyBodyLogo variant="simple" size="small" />
                     </Box>
 
-                    {/* 알림 버튼 */}
                     <IconButton
                         color="inherit"
                         onClick={onNotifications}
@@ -126,82 +127,99 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                     </IconButton>
                 </Toolbar>
 
-                {/* 하단 탭 네비게이션 */}
-                <Box sx={{ px: { xs: 2, md: 3 }, pb: 1 }}>
-                    <Stack
-                        direction="row"
-                        spacing={1}
-                        sx={{
-                            overflowX: 'auto',
-                            '&::-webkit-scrollbar': { display: 'none' },
-                            scrollbarWidth: 'none',
-                        }}
-                    >
-                        {menuItems.map((item) => (
+                <Box
+                    aria-label="주요 메뉴"
+                    sx={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
+                        height: 56,
+                        borderTop: '1px solid',
+                        borderColor: 'divider',
+                    }}
+                >
+                    {menuItems.map((item) => {
+                        const active = currentPage === item.id;
+                        return (
                             <Button
                                 key={item.id}
-                                variant={currentPage === item.id ? 'contained' : 'text'}
                                 onClick={() => onPageChange(item.id)}
-                                startIcon={item.icon}
-                                aria-current={currentPage === item.id ? 'page' : undefined}
+                                aria-current={active ? 'page' : undefined}
                                 sx={{
-                                    minWidth: 'auto',
-                                    minHeight: 44,
-                                    px: 2,
-                                    py: 1,
-                                    borderRadius: 999,
-                                    textTransform: 'none',
-                                    fontWeight: currentPage === item.id ? 700 : 500,
-                                    whiteSpace: 'nowrap',
-                                    flexShrink: 0,
+                                    minWidth: 0,
+                                    width: '100%',
+                                    height: 56,
+                                    minHeight: 56,
+                                    px: 0.5,
+                                    py: 0,
+                                    borderRadius: 0,
+                                    flexDirection: 'column',
+                                    gap: '2px',
+                                    color: active ? 'text.primary' : 'text.secondary',
+                                    fontWeight: active ? 700 : 600,
+                                    fontSize: 12,
+                                    lineHeight: 1.2,
+                                    position: 'relative',
+                                    '& .MuiButton-startIcon': { m: 0 },
+                                    '&::after': active
+                                        ? {
+                                            content: '""',
+                                            position: 'absolute',
+                                            left: 12,
+                                            right: 12,
+                                            bottom: 0,
+                                            height: 2,
+                                            bgcolor: 'primary.main',
+                                        }
+                                        : undefined,
                                 }}
                             >
+                                <Box
+                                    component="span"
+                                    aria-hidden="true"
+                                    sx={{
+                                        color: active ? 'primary.main' : 'text.secondary',
+                                        display: 'flex',
+                                        '& .MuiSvgIcon-root': { fontSize: 24 },
+                                    }}
+                                >
+                                    {active ? item.filled : item.outlined}
+                                </Box>
                                 {item.label}
                             </Button>
-                        ))}
-                    </Stack>
+                        );
+                    })}
                 </Box>
             </AppBar>
 
-            {/* 사이드 드로어 */}
             <Drawer
                 anchor="left"
                 open={drawerOpen}
                 onClose={toggleDrawer}
-                sx={{ zIndex: 1100 }}
+                slots={{ transition: ConstitutionFade }}
                 slotProps={{
-                    transition: reduceMotion
-                        ? { timeout: 0 }
-                        : {
-                            easing: {
-                                enter: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                                exit: 'cubic-bezier(0.4, 0, 1, 1)',
-                            },
-                            timeout: { enter: 420, exit: 240 },
-                        },
+                    transition: {
+                        timeout: reduceMotion ? 0 : { enter: 200, exit: 150 },
+                    },
                     paper: {
                         sx: {
                             width: 320,
-                            backgroundColor: 'background.paper',
+                            maxWidth: '100%',
+                            backgroundColor: 'background.elevated',
                         },
                     },
                 }}
+                sx={{ zIndex: 1200 }}
             >
-                {/* 드로어 헤더 */}
-                <Box
-                    sx={{
-                        p: 3,
-                        borderBottom: '1px solid',
-                        borderColor: 'divider',
-                    }}
-                >
+                <Box sx={{ p: 2, borderBottom: '1px solid', borderColor: 'divider' }}>
                     <Stack direction="row" alignItems="center" spacing={2}>
                         <Avatar
                             sx={{
                                 width: 48,
                                 height: 48,
-                                bgcolor: 'primary.main',
-                                color: 'primary.contrastText',
+                                bgcolor: 'background.paper',
+                                color: 'text.primary',
+                                border: '1px solid',
+                                borderColor: 'divider',
                                 fontSize: '1.25rem',
                                 fontWeight: 700,
                             }}
@@ -209,9 +227,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                             {user.name.charAt(0)}
                         </Avatar>
                         <Box>
-                            <Typography variant="h6">
-                                {user.name}님
-                            </Typography>
+                            <Typography variant="h6">{user.name}님</Typography>
                             <Typography variant="body2" color="text.secondary">
                                 크로스핏 애호가
                             </Typography>
@@ -219,50 +235,43 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                     </Stack>
                 </Box>
 
-                {/* 드로어 메뉴 */}
-                <List sx={{ pt: 2 }}>
+                <List sx={{ pt: 1 }}>
                     {drawerItems.map((item) => (
                         <ListItem key={item.id} disablePadding>
                             <ListItemButton
                                 onClick={() => {
-                                    // 라우트가 있는 메뉴만 이동 (profile/settings/help 는 아직 페이지 없음 → /today 리다이렉트 방지)
                                     if (ROUTED_DRAWER_ITEMS.has(item.id)) {
                                         onPageChange(item.id);
                                     }
                                     toggleDrawer();
                                 }}
-                                sx={{ px: 3, py: 1.5 }}
+                                sx={{ px: 2, minHeight: 48 }}
                             >
-                                <ListItemIcon sx={{ minWidth: 40 }}>
+                                <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
                                     {item.icon}
                                 </ListItemIcon>
                                 <ListItemText
                                     primary={item.label}
-                                    primaryTypographyProps={{
-                                        fontWeight: 500,
-                                    }}
+                                    primaryTypographyProps={{ fontWeight: 600 }}
                                 />
                             </ListItemButton>
                         </ListItem>
                     ))}
 
-                    {/* 테마 토글 */}
                     <ListItem disablePadding>
                         <ListItemButton
                             onClick={() => {
                                 toggleTheme();
                                 toggleDrawer();
                             }}
-                            sx={{ px: 3, py: 1.5 }}
+                            sx={{ px: 2, minHeight: 48 }}
                         >
-                            <ListItemIcon sx={{ minWidth: 40 }}>
+                            <ListItemIcon sx={{ minWidth: 40, color: 'text.secondary' }}>
                                 {isDarkMode ? <LightModeIcon /> : <DarkModeIcon />}
                             </ListItemIcon>
                             <ListItemText
                                 primary={isDarkMode ? '라이트 모드' : '다크 모드'}
-                                primaryTypographyProps={{
-                                    fontWeight: 500,
-                                }}
+                                primaryTypographyProps={{ fontWeight: 600 }}
                             />
                         </ListItemButton>
                     </ListItem>
@@ -270,22 +279,16 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
 
                 <Divider sx={{ my: 2 }} />
 
-                {/* 로그아웃 버튼 */}
                 <Box sx={{ p: 2 }}>
                     <Button
                         fullWidth
                         variant="outlined"
-                        color="error"
                         startIcon={<LogoutIcon />}
                         onClick={() => {
                             onLogout();
                             toggleDrawer();
                         }}
-                        sx={{
-                            py: 1.5,
-                            borderRadius: 2,
-                            fontWeight: 500,
-                        }}
+                        sx={{ minHeight: 48, fontWeight: 600 }}
                     >
                         로그아웃
                     </Button>

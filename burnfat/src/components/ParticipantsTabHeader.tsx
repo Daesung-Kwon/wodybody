@@ -131,14 +131,14 @@ export default function ParticipantsTabHeader({
             placeholder="닉네임"
             value={joinNickname}
             onChange={(e) => setJoinNickname(e.target.value)}
-            sx={{ flex: 1, minWidth: 0, '& .MuiInputBase-root': { minHeight: 40 } }}
+            sx={{ flex: 1, minWidth: 0, '& .MuiInputBase-root': { minHeight: 48 } }}
           />
           <Button
             type="submit"
             variant="contained"
             size="small"
             disabled={joinLoading || !joinNickname.trim()}
-            sx={{ minWidth: 80, minHeight: 40 }}
+            sx={{ minWidth: 80, minHeight: 48 }}
           >
             참가
           </Button>

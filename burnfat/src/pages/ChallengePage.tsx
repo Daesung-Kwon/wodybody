@@ -5,7 +5,7 @@ import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import ArrowBackIcon from '@mui/icons-material/ArrowBackOutlined';
 import { supabase } from '../lib/supabase';
 import type { ParticipantWithSubmissions } from '../types';
 import { useChallengeData } from '../hooks/useChallengeData';

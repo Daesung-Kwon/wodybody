@@ -4,10 +4,10 @@ import {
     TextField, Button, Typography, Box, Stack, Alert, Avatar
 } from './common/MuiComponents';
 import {
-    Flag as TargetIcon,
-    Save as SaveIcon,
-    Timer as TimerIcon,
-    TrendingUp as TrendingUpIcon,
+    FlagOutlined as TargetIcon,
+    SaveOutlined as SaveIcon,
+    TimerOutlined as TimerIcon,
+    TrendingUpOutlined as TrendingUpIcon,
     CheckCircle as CheckCircleIcon
 } from '@mui/icons-material';
 import { CreateGoalRequest } from '../types';
@@ -134,15 +134,14 @@ const MuiGoalSettingModal: React.FC<MuiGoalSettingModalProps> = ({
                     sx: {
                         borderRadius: 3,
                         backgroundImage: 'none',
-                        backgroundColor: isDarkMode ? 'background.paper' : 'white',
+                        backgroundColor: isDarkMode ? 'background.paper' : 'background.default',
                     }
                 }}
             >
                 {/* 헤더 */}
                 <Box
                     sx={{
-                        background: 'linear-gradient(135deg, #1976d2 0%, #42a5f5 100%)',
-                        color: 'white',
+                        color: 'text.primary',
                         p: 3,
                         position: 'relative',
                         overflow: 'hidden',
@@ -157,12 +156,12 @@ const MuiGoalSettingModal: React.FC<MuiGoalSettingModalProps> = ({
                             width: 200,
                             height: 200,
                             borderRadius: '50%',
-                            background: 'rgba(255, 255, 255, 0.1)',
+                            bgcolor: 'background.paper',
                         }}
                     />
 
                     <Stack direction="row" alignItems="center" spacing={2} sx={{ position: 'relative', zIndex: 1 }}>
-                        <Avatar sx={{ bgcolor: 'rgba(255, 255, 255, 0.2)' }}>
+                        <Avatar sx={{ bgcolor: 'background.elevated' }}>
                             <TargetIcon />
                         </Avatar>
                         <Box>

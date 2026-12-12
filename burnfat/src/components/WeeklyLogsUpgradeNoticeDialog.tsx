@@ -6,7 +6,7 @@ import Button from '@mui/material/Button';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
-import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
+import AutoAwesomeIcon from '@mui/icons-material/AutoAwesomeOutlined';
 
 const NOTICE_VERSION = '2026-04-27-weekly-ai-upgrade-v1';
 const STORAGE_KEY = 'bf_weekly_logs_upgrade_notice';

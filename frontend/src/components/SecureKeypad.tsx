@@ -81,9 +81,7 @@ const SecureKeypad: React.FC<SecureKeypadProps> = ({
                 mt: 2,
                 p: 3,
                 borderRadius: 3,
-                background: 'linear-gradient(145deg, rgba(33,150,243,0.03) 0%, rgba(156,39,176,0.03) 100%)',
-                border: '1px solid rgba(33,150,243,0.2)',
-                boxShadow: '0 8px 32px rgba(33,150,243,0.15)',
+                border: '1px solid', borderColor: 'divider',
             }}
         >
             <Typography
@@ -112,7 +110,7 @@ const SecureKeypad: React.FC<SecureKeypadProps> = ({
                         textAlign: 'center',
                         letterSpacing: '0.5rem',
                         fontWeight: 600,
-                        backgroundColor: 'rgba(0, 0, 0, 0.02)',
+                        bgcolor: 'background.paper',
                     },
                 }}
             />
@@ -130,29 +128,16 @@ const SecureKeypad: React.FC<SecureKeypadProps> = ({
                     <Button
                         key={num}
                         fullWidth
-                        variant="contained"
+                        variant="outlined"
                         onClick={() => handleNumberClick(num)}
                         disabled={disabled || value.length >= maxLength}
                         sx={{
-                            height: 60,
-                            fontSize: '1.5rem',
-                            fontWeight: 600,
-                            borderRadius: 2,
-                            background: 'linear-gradient(145deg, #2196f3 0%, #1976d2 100%)',
-                            boxShadow: '0 4px 12px rgba(33,150,243,0.3)',
-                            transition: 'all 0.2s ease',
-                            '&:hover': {
-                                background: 'linear-gradient(145deg, #1976d2 0%, #1565c0 100%)',
-                                transform: 'translateY(-2px)',
-                                boxShadow: '0 6px 16px rgba(33,150,243,0.4)',
-                            },
-                            '&:active': {
-                                transform: 'translateY(0)',
-                            },
-                            '&:disabled': {
-                                background: 'linear-gradient(145deg, #e0e0e0 0%, #bdbdbd 100%)',
-                                color: '#9e9e9e',
-                            },
+                            height: 48,
+                            minHeight: 48,
+                            fontSize: 24,
+                            fontWeight: 700,
+                            fontVariantNumeric: 'tabular-nums',
+                            color: 'text.primary',
                         }}
                     >
                         {num}

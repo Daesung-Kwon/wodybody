@@ -14,7 +14,7 @@ html, body, #root {
 
 /* 첫 페인트용. 테마가 켜지면 ThemeProvider 가 html/body 배경을 덮어쓴다. */
 html, body {
-    background-color: #f5f5f7;
+    background-color: #000000;
 }
 
 body {

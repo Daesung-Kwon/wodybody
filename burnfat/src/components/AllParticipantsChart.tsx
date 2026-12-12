@@ -1,5 +1,6 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import { useTheme } from '@mui/material/styles';
 import {
   LineChart,
   Line,
@@ -14,19 +15,10 @@ import type { ParticipantWithSubmissions } from '../types';
 import type { WeeklyLog } from '../types';
 import { canViewWeeklyLogBodyFat } from '../lib/bodyFatVisibility';
 
-export const CHART_COLORS = [
-  '#16a34a',
-  '#2563eb',
-  '#7c3aed',
-  '#db2777',
-  '#ea580c',
-  '#0891b2',
-  '#059669',
-  '#ca8a04',
-];
+// 참가자 선은 포인트·상태·본문색 6종과 점선으로만 구분한다. 8색 장식 팔레트는 쓰지 않는다.
 
 // Sprint 1 a11y: 색약/흑백 인쇄 사용자를 위해 라인을 색상만이 아니라
-// 점선/실선 스타일로도 구분한다. CHART_COLORS 와 같은 길이로 순환.
+// 점선/실선 스타일로도 구분한다. 시리즈 색과 함께 순환한다.
 export const CHART_LINE_DASHES = [
   '0',        // 실선
   '6 3',      // 긴 점선
@@ -44,6 +36,15 @@ interface Props {
 }
 
 export default function AllParticipantsChart({ participants, logsByParticipant }: Props) {
+  const theme = useTheme();
+  const series = [
+    theme.palette.primary.main,
+    theme.palette.text.primary,
+    theme.palette.success.main,
+    theme.palette.warning.main,
+    theme.palette.error.main,
+    theme.palette.text.secondary,
+  ];
   const allWeeks = new Set<number>();
   for (const logs of Object.values(logsByParticipant)) {
     for (const l of logs) {
@@ -83,12 +84,12 @@ export default function AllParticipantsChart({ participants, logsByParticipant }
     <Box sx={{ width: '100%', height: 280 }} role="img" aria-label={chartAlt}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 8, left: 4, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-          <XAxis dataKey="week" tick={{ fontSize: 12 }} />
+          <CartesianGrid strokeDasharray="3 3" stroke={theme.palette.divider} />
+          <XAxis dataKey="week" tick={{ fontSize: 13, fill: theme.palette.text.secondary }} />
           <YAxis
             domain={['auto', 'auto']}
             tickFormatter={(v: number) => `${Number(v).toFixed(1)}%`}
-            tick={{ fontSize: 11 }}
+            tick={{ fontSize: 13, fill: theme.palette.text.secondary }}
             width={52}
           />
           <Tooltip
@@ -101,7 +102,7 @@ export default function AllParticipantsChart({ participants, logsByParticipant }
               key={p.id}
               type="monotone"
               dataKey={p.nickname}
-              stroke={CHART_COLORS[idx % CHART_COLORS.length]}
+              stroke={series[idx % series.length]}
               strokeDasharray={CHART_LINE_DASHES[idx % CHART_LINE_DASHES.length]}
               strokeWidth={2}
               dot={{ r: 3 }}

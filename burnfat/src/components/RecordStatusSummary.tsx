@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import LinearProgress from '@mui/material/LinearProgress';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
-import ScheduleIcon from '@mui/icons-material/Schedule';
+import ScheduleIcon from '@mui/icons-material/ScheduleOutlined';
 import type { ParticipantWithSubmissions } from '../types';
 
 interface Props {

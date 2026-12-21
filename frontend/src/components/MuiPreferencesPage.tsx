@@ -8,6 +8,7 @@ import { Save as SaveIcon, NotificationsActive as NotificationsIcon } from '@mui
 import { UserPreferences } from '../types';
 import { preferencesApi, pushApi } from '../utils/api';
 import { ensureNativePushRegistered } from '../utils/native';
+import { useAuth } from '../contexts/AuthContext';
 
 interface MuiPreferencesPageProps {
     goBack?: () => void;
@@ -33,6 +34,7 @@ const EQUIPMENT_OPTIONS: { value: string; label: string }[] = [
 const DURATION_OPTIONS = [10, 20, 30, 45, 60];
 
 const MuiPreferencesPage: React.FC<MuiPreferencesPageProps> = () => {
+    const { logout } = useAuth();
     const [busy, setBusy] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -252,6 +254,13 @@ const MuiPreferencesPage: React.FC<MuiPreferencesPageProps> = () => {
                     {saving ? '저장 중…' : '저장'}
                 </Button>
             </Stack>
+            <Button
+                variant="text"
+                onClick={() => { void logout(); }}
+                sx={{ alignSelf: 'flex-start', minHeight: 48, px: 0 }}
+            >
+                로그아웃
+            </Button>
         </Box>
     );
 };

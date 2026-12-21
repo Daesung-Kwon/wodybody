@@ -1,5 +1,9 @@
 import React, { useCallback, useEffect } from 'react';
 import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import Badge from '@mui/material/Badge';
+import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
+import NotificationsIcon from '@mui/icons-material/Notifications';
 import {
     BrowserRouter,
     Navigate,
@@ -14,7 +18,6 @@ import { NotificationProvider, useNotifications } from './contexts/NotificationC
 import MuiLoginPage from './components/MuiLoginPage';
 import MuiRegisterPage from './components/MuiRegisterPage';
 import MuiPasswordResetPage from './components/MuiPasswordResetPage';
-import MuiNavigation from './components/MuiNavigation';
 import MuiTodayPage from './components/MuiTodayPage';
 import MuiPreferencesPage from './components/MuiPreferencesPage';
 import MuiPersonalRecordsPage from './components/MuiPersonalRecordsPage';
@@ -24,6 +27,14 @@ import MuiNotificationsPage from './components/MuiNotificationsPage';
 import { isBurnFatHost } from './lib/env';
 import MuiAboutPage from './components/MuiAboutPage';
 import PremiumFakeDoorPage from './components/PremiumFakeDoorPage';
+import RootRoute from './pages/public/RootRoute';
+import TermsPage from './pages/public/TermsPage';
+import PrivacyPage from './pages/public/PrivacyPage';
+import TimerPage from './pages/timer/TimerPage';
+import TopBar from './components/shell/TopBar';
+import BottomTabBar from './components/shell/BottomTabBar';
+import NavRail from './components/shell/NavRail';
+import { useWindowClass } from './hooks/useWindowClass';
 
 const BurnFatApp = React.lazy(() => import('./pages/BurnFatApp'));
 import {
@@ -39,6 +50,17 @@ const DemoPage = import.meta.env.DEV
 const MuiWebSocketDebugger = import.meta.env.DEV
     ? React.lazy(() => import('./components/MuiWebSocketDebugger'))
     : null;
+
+const PAGE_TITLE: Record<string, string> = {
+    today: '오늘',
+    history: '기록',
+    library: '라이브러리',
+    create: '라이브러리',
+    preferences: '설정',
+    notifications: '알림',
+    about: '소개',
+    burnfat: 'BurnFat',
+};
 
 const RequireAuth: React.FC = () => {
     const { user, ready } = useAuth();
@@ -56,10 +78,11 @@ const GuestOnly: React.FC = () => {
 };
 
 const AppShellLayout: React.FC = () => {
-    const { user, logout } = useAuth();
     const { unreadCount } = useNotifications();
     const navigate = useNavigate();
     const location = useLocation();
+    const windowClass = useWindowClass();
+    const expanded = windowClass === 'expanded';
 
     useEffect(() => {
         initNativeShell().catch(() => undefined);
@@ -91,26 +114,73 @@ const AppShellLayout: React.FC = () => {
 
     const rawPage = location.pathname.replace(/^\//, '').split('/')[0] || 'today';
     const page = rawPage === 'create' ? 'library' : rawPage;
+    const title = PAGE_TITLE[page] || '오늘';
+    const onPageChange = (p: string) => navigate(`/${p}`);
+
+    const outlet = (
+        <Box key={location.pathname} className="wb-route" sx={{ flex: 1, minWidth: 0 }}>
+            <Outlet />
+        </Box>
+    );
 
     return (
-        <>
-            <MuiNavigation
-                user={user!}
-                currentPage={page}
-                onPageChange={(p: string) => navigate(`/${p}`)}
-                onLogout={() => { void logout(); }}
-                onNotifications={() => navigate('/notifications')}
-                unreadCount={unreadCount}
-            />
-            <Box key={location.pathname} className="wb-route">
-                <Outlet />
+        <Box sx={{ minHeight: '100vh', bgcolor: 'var(--wb-canvas)', color: 'var(--wb-text)', display: 'flex' }}>
+            {expanded ? (
+                <Box sx={{ display: 'flex', flexDirection: 'column', width: 96, flexShrink: 0 }}>
+                    <Box
+                        sx={{
+                            height: 56,
+                            display: 'grid',
+                            placeItems: 'center',
+                            fontWeight: 800,
+                            borderBottom: '1px solid var(--wb-border-subtle)',
+                        }}
+                    >
+                        W
+                    </Box>
+                    <NavRail currentPage={page} onPageChange={onPageChange} />
+                </Box>
+            ) : null}
+            <Box sx={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column' }}>
+                {expanded ? (
+                    <Box
+                        sx={{
+                            height: 56,
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'flex-end',
+                            px: 2,
+                            borderBottom: '1px solid var(--wb-border-subtle)',
+                        }}
+                    >
+                        <IconButton
+                            aria-label={unreadCount > 0 ? `알림 ${unreadCount}개` : '알림'}
+                            onClick={() => navigate('/notifications')}
+                            sx={{ color: 'var(--wb-text)' }}
+                        >
+                            <Badge badgeContent={unreadCount} color="error">
+                                {unreadCount > 0 ? <NotificationsIcon /> : <NotificationsNoneOutlinedIcon />}
+                            </Badge>
+                        </IconButton>
+                    </Box>
+                ) : (
+                    <TopBar
+                        title={title}
+                        unreadCount={unreadCount}
+                        onNotifications={() => navigate('/notifications')}
+                    />
+                )}
+                {outlet}
             </Box>
+            {!expanded ? (
+                <BottomTabBar currentPage={page} onPageChange={onPageChange} />
+            ) : null}
             {MuiWebSocketDebugger ? (
                 <React.Suspense fallback={null}>
                     <MuiWebSocketDebugger />
                 </React.Suspense>
             ) : null}
-        </>
+        </Box>
     );
 };
 
@@ -130,6 +200,10 @@ const AppRoutes: React.FC = () => {
         <Routes>
             <Route path="/premium" element={<PremiumFakeDoorPage />} />
             <Route path="/pricing-test" element={<PremiumFakeDoorPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/" element={<RootRoute />} />
+            <Route path="/timer" element={<TimerPage />} />
             <Route element={<GuestOnly />}>
                 <Route
                     path="/login"
@@ -184,8 +258,7 @@ const AppRoutes: React.FC = () => {
                     </React.Suspense>
                 )}
             />
-            <Route path="/" element={<Navigate to="/today" replace />} />
-            <Route path="*" element={<Navigate to="/today" replace />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );
 };

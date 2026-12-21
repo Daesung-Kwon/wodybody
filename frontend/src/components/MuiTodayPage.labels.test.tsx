@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../theme/ThemeProvider';
 import { seoulToday } from '../lib/wodTitleDate';
-import { personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
+import { exerciseApi, personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
 import MuiTodayPage from './MuiTodayPage';
 
 vi.mock('../utils/api', () => ({
@@ -15,6 +15,7 @@ vi.mock('../utils/api', () => ({
     },
     workoutRecordsApi: { getUserRecords: vi.fn() },
     personalStatsApi: { getStats: vi.fn() },
+    exerciseApi: { getProgramExercises: vi.fn() },
 }));
 
 const stats = {
@@ -62,8 +63,10 @@ function renderToday(difficulty: string, intensity: string) {
 
 describe('today workout labels', () => {
     beforeEach(() => {
+        sessionStorage.clear();
         vi.mocked(workoutRecordsApi.getUserRecords).mockResolvedValue({ records: [], total_count: 0 });
         vi.mocked(personalStatsApi.getStats).mockResolvedValue(stats);
+        vi.mocked(exerciseApi.getProgramExercises).mockResolvedValue({ exercises: [] });
     });
 
     it('shows Korean labels and does not change the stored codes', async () => {

@@ -57,6 +57,32 @@ export function weekStrip(records: DatedRecord[], now = new Date()): WeekDay[] {
     return days;
 }
 
+/** 이번 주 일요일부터 토요일. 요일 강조는 실제 오늘 날짜를 따른다. */
+export function calendarWeek(records: DatedRecord[], now = new Date()): WeekDay[] {
+    const counts = new Map<string, number>();
+    for (const record of records) {
+        const key = recordKey(record.completed_at);
+        if (!key) continue;
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    const todayKey = localDateKey(now);
+    const start = atNoon(now);
+    start.setDate(start.getDate() - start.getDay());
+    const days: WeekDay[] = [];
+    for (let offset = 0; offset < 7; offset += 1) {
+        const day = atNoon(start);
+        day.setDate(start.getDate() + offset);
+        const key = localDateKey(day);
+        days.push({
+            key,
+            label: WEEKDAY[day.getDay()],
+            count: counts.get(key) ?? 0,
+            isToday: key === todayKey,
+        });
+    }
+    return days;
+}
+
 /** 오늘이 비어 있으면 어제부터 센다. 오늘을 아직 안 했어도 이어진 기록은 유지된다. */
 export function currentStreak(records: DatedRecord[], now = new Date()): number {
     const keys = new Set<string>();

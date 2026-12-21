@@ -1,45 +1,64 @@
 import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { ThemeProvider as MuiThemeProvider, CssBaseline } from '@mui/material';
 import { crossfitTheme, crossfitDarkTheme } from './theme';
+import { tokensFor } from './constitution';
 
-// 테마 컨텍스트 타입 정의
 interface ThemeContextType {
     isDarkMode: boolean;
     toggleTheme: () => void;
 }
 
-// 테마 컨텍스트 생성
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-// 테마 프로바이더 컴포넌트
 interface ThemeProviderProps {
     children: ReactNode;
 }
 
+function applyCssVars(mode: 'light' | 'dark'): void {
+    const t = tokensFor(mode);
+    const root = document.documentElement;
+    root.style.setProperty('--wb-canvas', t.canvas);
+    root.style.setProperty('--wb-surface', t.surface);
+    root.style.setProperty('--wb-elevated', t.elevated);
+    root.style.setProperty('--wb-text', t.text);
+    root.style.setProperty('--wb-text-secondary', t.textSecondary);
+    root.style.setProperty('--wb-text-tertiary', t.textTertiary);
+    root.style.setProperty('--wb-border-strong', t.borderStrong);
+    root.style.setProperty('--wb-border-subtle', t.borderSubtle);
+    root.style.setProperty('--wb-accent', t.accent);
+    root.style.setProperty('--wb-accent-contrast', t.accentContrast);
+    root.style.setProperty('--wb-success', t.success);
+    root.style.setProperty('--wb-error', t.error);
+    root.style.setProperty('--wb-scrim', t.scrim);
+    root.style.setProperty('--wb-modal-surface', t.modalSurface);
+    root.style.setProperty('--wb-modal-border', t.modalBorder);
+    root.style.setProperty('--wb-modal-scrim', t.modalScrim);
+}
+
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
-    // 로컬 스토리지에서 테마 설정 불러오기
     const [isDarkMode, setIsDarkMode] = useState(() => {
         const savedTheme = localStorage.getItem('crossfit-theme');
-        return savedTheme === 'dark';
+        if (savedTheme === 'light') return false;
+        return true;
     });
 
     useEffect(() => {
-        const background = isDarkMode ? '#000000' : '#f5f5f7';
+        const mode = isDarkMode ? 'dark' : 'light';
+        const background = tokensFor(mode).canvas;
         document.documentElement.style.backgroundColor = background;
         document.body.style.backgroundColor = background;
-        document.documentElement.style.colorScheme = isDarkMode ? 'dark' : 'light';
+        document.documentElement.style.colorScheme = mode;
+        applyCssVars(mode);
         const meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', background);
     }, [isDarkMode]);
 
-    // 테마 토글 함수
     const toggleTheme = () => {
         const newTheme = !isDarkMode;
         setIsDarkMode(newTheme);
         localStorage.setItem('crossfit-theme', newTheme ? 'dark' : 'light');
     };
 
-    // 현재 테마 선택
     const currentTheme = isDarkMode ? crossfitDarkTheme : crossfitTheme;
 
     return (
@@ -52,7 +71,6 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     );
 };
 
-// 테마 컨텍스트 훅
 export const useTheme = (): ThemeContextType => {
     const context = useContext(ThemeContext);
     if (context === undefined) {

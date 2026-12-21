@@ -1,0 +1,57 @@
+import Box from '@mui/material/Box';
+import ButtonBase from '@mui/material/ButtonBase';
+import Typography from '@mui/material/Typography';
+import { NAV_ITEMS } from './navItems';
+import { wbSize } from '../../theme/constitution';
+
+interface BottomTabBarProps {
+    currentPage: string;
+    onPageChange: (page: string) => void;
+}
+
+export default function BottomTabBar({ currentPage, onPageChange }: BottomTabBarProps) {
+    return (
+        <Box
+            component="nav"
+            aria-label="주요 메뉴"
+            sx={{
+                position: 'fixed',
+                left: 0,
+                right: 0,
+                bottom: 0,
+                bgcolor: 'var(--wb-canvas)',
+                borderTop: '1px solid var(--wb-border-subtle)',
+                pb: 'env(safe-area-inset-bottom, 0px)',
+                zIndex: 20,
+            }}
+        >
+            <Box sx={{ display: 'flex', height: wbSize.tabBar }}>
+                {NAV_ITEMS.map((item) => {
+                    const active = currentPage === item.id;
+                    const Icon = active ? item.Filled : item.Outlined;
+                    return (
+                        <ButtonBase
+                            key={item.id}
+                            onClick={() => onPageChange(item.id)}
+                            aria-label={item.label}
+                            aria-current={active ? 'page' : undefined}
+                            sx={{
+                                flex: 1,
+                                minHeight: 48,
+                                display: 'flex',
+                                flexDirection: 'column',
+                                gap: 0.25,
+                                color: active ? 'var(--wb-accent)' : 'var(--wb-text-tertiary)',
+                            }}
+                        >
+                            <Icon fontSize="small" />
+                            <Typography sx={{ fontSize: '0.7rem', fontWeight: active ? 700 : 500 }}>
+                                {item.label}
+                            </Typography>
+                        </ButtonBase>
+                    );
+                })}
+            </Box>
+        </Box>
+    );
+}

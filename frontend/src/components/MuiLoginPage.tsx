@@ -18,6 +18,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { getAccessToken } from '../lib/tokenStore';
 import { useTheme } from '../theme/ThemeProvider';
 import WodyBodyLogo from './WodyBodyLogo';
+import { Link as RouterLink } from 'react-router-dom';
 
 interface ExtendedLoginPageProps extends LoginPageProps {
     goPasswordReset?: () => void;
@@ -85,9 +86,18 @@ const MuiLoginPage: React.FC<ExtendedLoginPageProps> = ({ setUser, goRegister, g
 
     return (
         <Container maxWidth="sm">
+            <Box sx={{ pt: 2 }}>
+                <Button
+                    component={RouterLink}
+                    to="/"
+                    sx={{ minHeight: 48, px: 0, color: 'var(--wb-text)' }}
+                >
+                    홈으로
+                </Button>
+            </Box>
             <Box
                 sx={{
-                    minHeight: '100vh',
+                    minHeight: 'calc(100vh - 64px)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

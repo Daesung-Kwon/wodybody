@@ -1,355 +1,328 @@
-import React, { useState, useEffect } from 'react';
-import {
-    Box, Typography, Button, Stack, Paper, Card, CardContent,
-    FormControl, InputLabel, Select, MenuItem, IconButton, Tooltip,
-    Chip, Avatar, Divider
-} from './common/MuiComponents';
-import {
-    Refresh as RefreshIcon,
-    TrendingUp as TrendingUpIcon,
-    BarChart as BarChartIcon,
-    Flag as TargetIcon,
-    FitnessCenter as FitnessCenterIcon
-} from '@mui/icons-material';
-import { WorkoutRecord, PersonalStats, PersonalGoal, ProgramRecordGroup } from '../types';
-import { workoutRecordsApi, personalStatsApi, personalGoalsApi } from '../utils/api';
-import MuiLoadingSpinner from './MuiLoadingSpinner';
-import MuiPersonalStatsComponent from './MuiPersonalStatsComponent';
-import MuiRecordCard from './MuiRecordCard';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+import IconButton from '@mui/material/IconButton';
+import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+import { PersonalStats, WorkoutRecord } from '../types';
+import { personalStatsApi, workoutRecordsApi } from '../utils/api';
+import { formatClock, formatMinutesSeconds, formatShortDate } from '../lib/formatDisplay';
+import { seoulToday } from '../lib/wodTitleDate';
+import { useWindowClass } from '../hooks/useWindowClass';
+import { horizontalPadding } from '../lib/windowClass';
+import { WbPrimaryButton, WbOutlineButton } from './wb/WbButtons';
+import WbSkeleton from './wb/WbSkeleton';
 import MuiGoalSettingModal from './MuiGoalSettingModal';
-import { useTheme } from '../theme/ThemeProvider';
+
+type SortKey = 'recent' | 'best';
+
+const HISTORY_CACHE = 'wb-history-cache';
+
+interface HistoryCache {
+    records: WorkoutRecord[];
+    stats: PersonalStats | null;
+}
+
+function readCache(): HistoryCache {
+    try {
+        const raw = sessionStorage.getItem(HISTORY_CACHE);
+        return raw ? (JSON.parse(raw) as HistoryCache) : { records: [], stats: null };
+    } catch {
+        return { records: [], stats: null };
+    }
+}
+
+function writeCache(value: HistoryCache): void {
+    try {
+        sessionStorage.setItem(HISTORY_CACHE, JSON.stringify(value));
+    } catch {
+        /* ignore */
+    }
+}
+
+function bestByProgram(records: WorkoutRecord[]): Map<number, number> {
+    const map = new Map<number, number>();
+    for (const record of records) {
+        if (!record.completion_time) continue;
+        const prev = map.get(record.program_id);
+        if (prev == null || record.completion_time < prev) map.set(record.program_id, record.completion_time);
+    }
+    return map;
+}
 
 const MuiPersonalRecordsPage: React.FC = () => {
-    const { isDarkMode } = useTheme();
-    const [, setRecords] = useState<WorkoutRecord[]>([]);
-    const [stats, setStats] = useState<PersonalStats | null>(null);
-    const [, setGoals] = useState<PersonalGoal[]>([]);
-    const [groupedRecords, setGroupedRecords] = useState<ProgramRecordGroup[]>([]);
-    const [busy, setBusy] = useState<boolean>(false);
-    const [showGoalModal, setShowGoalModal] = useState<boolean>(false);
-    const [selectedProgramId, setSelectedProgramId] = useState<number | null>(null);
-    const [sortBy, setSortBy] = useState<'date' | 'time'>('date');
+    const navigate = useNavigate();
+    const windowClass = useWindowClass();
+    const pad = horizontalPadding(windowClass);
+    const expanded = windowClass === 'expanded';
+    const cached = readCache();
+    const [records, setRecords] = useState<WorkoutRecord[]>(cached.records);
+    const [stats, setStats] = useState<PersonalStats | null>(cached.stats);
+    const [busy, setBusy] = useState(true);
+    const [error, setError] = useState<string | null>(null);
+    const [sortBy, setSortBy] = useState<SortKey>('recent');
+    const [goalProgram, setGoalProgram] = useState<{ id: number; title: string } | null>(null);
 
-    const loadData = async (): Promise<void> => {
+    const load = async () => {
         setBusy(true);
+        setError(null);
         try {
-            // 병렬로 데이터 로드
-            const [recordsData, statsData, goalsData] = await Promise.all([
+            const [recordsData, statsData] = await Promise.all([
                 workoutRecordsApi.getUserRecords(),
                 personalStatsApi.getStats(),
-                personalGoalsApi.getGoals()
             ]);
-
-            setRecords(recordsData.records);
+            setRecords(recordsData.records ?? []);
             setStats(statsData);
-            setGoals(goalsData.goals);
-
-            // 프로그램별로 기록 그룹화
-            const grouped = groupRecordsByProgram(recordsData.records, goalsData.goals);
-            setGroupedRecords(grouped);
-
-        } catch (error) {
-            console.error('데이터 로딩 실패:', error);
-            window.alert('데이터를 불러오는 중 오류가 발생했습니다.');
+            writeCache({ records: recordsData.records ?? [], stats: statsData });
+        } catch (e: unknown) {
+            setError(e instanceof Error ? e.message : '기록을 불러오지 못했습니다');
+            const fallback = readCache();
+            setRecords((prev) => (prev.length > 0 ? prev : fallback.records));
+            setStats((prev) => prev ?? fallback.stats);
         } finally {
             setBusy(false);
         }
     };
 
-    const groupRecordsByProgram = (records: WorkoutRecord[], goals: PersonalGoal[]): ProgramRecordGroup[] => {
-        const groups: { [key: number]: ProgramRecordGroup } = {};
-
-        records.forEach(record => {
-            const programId = record.program_id;
-            if (!groups[programId]) {
-                groups[programId] = {
-                    program_id: programId,
-                    program_title: record.program_title || 'Unknown Program',
-                    records: [],
-                    stats: {
-                        count: 0,
-                        best_time: 0,
-                        average_time: 0
-                    },
-                    goal: goals.find(g => g.program_id === programId) || undefined
-                };
-            }
-
-            groups[programId].records.push(record);
-            groups[programId].stats.count++;
-
-            // 최고 기록 계산
-            if (record.completion_time) {
-                const currentTime = record.completion_time;
-                if (groups[programId].stats.best_time === 0 || currentTime < groups[programId].stats.best_time) {
-                    groups[programId].stats.best_time = currentTime;
-                }
-            }
-
-            // 평균 기록 계산
-            const validTimes = groups[programId].records
-                .map(r => r.completion_time)
-                .filter(time => time > 0);
-
-            if (validTimes.length > 0) {
-                groups[programId].stats.average_time = validTimes.reduce((sum, time) => sum + time, 0) / validTimes.length;
-            }
-        });
-
-        return Object.values(groups);
-    };
-
-    const handleSortChange = (newSortBy: 'date' | 'time') => {
-        setSortBy(newSortBy);
-
-        const sorted = [...groupedRecords].sort((a, b) => {
-            switch (newSortBy) {
-                case 'date':
-                    return new Date(b.records[0]?.completed_at || 0).getTime() - new Date(a.records[0]?.completed_at || 0).getTime();
-                case 'time':
-                    if (a.stats.best_time === 0 && b.stats.best_time === 0) return 0;
-                    if (a.stats.best_time === 0) return 1;
-                    if (b.stats.best_time === 0) return -1;
-                    return a.stats.best_time - b.stats.best_time;
-                default:
-                    return 0;
-            }
-        });
-
-        setGroupedRecords(sorted);
-    };
-
-    const handleSetGoal = (programId: number) => {
-        setSelectedProgramId(programId);
-        setShowGoalModal(true);
-    };
-
-    const handleGoalSaved = () => {
-        setShowGoalModal(false);
-        setSelectedProgramId(null);
-        loadData(); // 데이터 새로고침
-    };
-
     useEffect(() => {
-        loadData();
-    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+        void load();
+    }, []);
 
-    if (busy) return <MuiLoadingSpinner label="개인 기록 로딩 중..." />;
+    const bestMap = useMemo(() => bestByProgram(records), [records]);
+    const sorted = useMemo(() => {
+        const copy = [...records];
+        if (sortBy === 'best') {
+            copy.sort((a, b) => (a.completion_time || 1e9) - (b.completion_time || 1e9));
+        } else {
+            copy.sort((a, b) => new Date(b.completed_at).getTime() - new Date(a.completed_at).getTime());
+        }
+        return copy;
+    }, [records, sortBy]);
 
-    return (
-        <Box sx={{ p: 3 }}>
-            {/* 헤더 */}
-            <Box sx={{ mb: 4 }}>
-                <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 3 }}>
+    const today = seoulToday();
+    const monthLabel = `${today.getMonth() + 1}월`;
+    const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+    const recordDays = new Set(
+        records
+            .map((record) => new Date(record.completed_at))
+            .filter((d) => d.getMonth() === today.getMonth() && d.getFullYear() === today.getFullYear())
+            .map((d) => d.getDate()),
+    );
+
+    const statsGrid = stats ? (
+        <Box
+            sx={{
+                display: 'grid',
+                gridTemplateColumns: '1fr 1fr',
+                bgcolor: 'var(--wb-surface)',
+                borderRadius: '16px',
+                overflow: 'hidden',
+            }}
+        >
+            {[
+                { label: '총 운동', value: `${stats.total_workouts}회` },
+                { label: '평균 기록', value: formatMinutesSeconds(stats.average_time) },
+                { label: '최고 기록', value: formatMinutesSeconds(stats.best_time) },
+                {
+                    label: '최근 변화',
+                    value: `${stats.recent_improvement > 0 ? '+' : ''}${stats.recent_improvement}%`,
+                    success: stats.recent_improvement > 0,
+                },
+            ].map((cell, index) => (
+                <Box
+                    key={cell.label}
+                    sx={{
+                        p: 2,
+                        borderRight: index % 2 === 0 ? '1px solid var(--wb-border-subtle)' : 'none',
+                        borderBottom: index < 2 ? '1px solid var(--wb-border-subtle)' : 'none',
+                    }}
+                >
+                    <Typography sx={{ color: 'var(--wb-text-secondary)', fontSize: '0.875rem' }}>{cell.label}</Typography>
                     <Typography
-                        variant="h5"
-                        component="h1"
                         sx={{
-                            fontWeight: 'bold',
-                            color: isDarkMode ? '#ffffff' : '#1976d2',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 1
+                            mt: 0.5,
+                            fontWeight: 800,
+                            fontSize: '1.35rem',
+                            fontVariantNumeric: 'tabular-nums',
+                            color: cell.success ? 'var(--wb-success)' : 'var(--wb-text)',
                         }}
                     >
-                        <TrendingUpIcon />
-                        내 운동 기록
+                        {cell.value}
                     </Typography>
-                    <Tooltip title="새로고침">
-                        <IconButton
-                            onClick={loadData}
-                            disabled={busy}
+                </Box>
+            ))}
+        </Box>
+    ) : null;
+
+    if (busy && records.length === 0 && !stats) {
+        return (
+            <Box sx={{ px: `${pad}px`, py: 2 }} aria-busy="true">
+                <WbSkeleton height={160} radius={16} />
+                <Box sx={{ mt: 3 }}><WbSkeleton height={24} width={120} /></Box>
+                <Box sx={{ mt: 1.5 }}><WbSkeleton height={72} radius={16} /></Box>
+                <Box sx={{ mt: 1.5 }}><WbSkeleton height={72} radius={16} /></Box>
+                <Box sx={{ mt: 1.5 }}><WbSkeleton height={72} radius={16} /></Box>
+            </Box>
+        );
+    }
+
+    const list = (
+        <Box>
+            {error ? (
+                <Box sx={{ mb: 2 }}>
+                    <Typography sx={{ color: 'var(--wb-error)' }}>{error}</Typography>
+                    <WbOutlineButton onClick={() => void load()} sx={{ mt: 1 }}>다시 시도</WbOutlineButton>
+                </Box>
+            ) : null}
+
+            {statsGrid}
+
+            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 1.5 }}>
+                <Typography sx={{ fontWeight: 700, fontSize: '1.15rem' }}>최근 기록</Typography>
+                <Box sx={{ display: 'flex', bgcolor: 'var(--wb-elevated)', borderRadius: 999, p: 0.5 }}>
+                    {([
+                        ['recent', '최신순'],
+                        ['best', '최고 기록'],
+                    ] as const).map(([key, label]) => (
+                        <Button
+                            key={key}
+                            onClick={() => setSortBy(key)}
                             sx={{
-                                color: isDarkMode ? '#ffffff' : '#1976d2'
+                                minHeight: 40,
+                                px: 1.5,
+                                borderRadius: 999,
+                                bgcolor: sortBy === key ? 'var(--wb-surface)' : 'transparent',
+                                color: 'var(--wb-text)',
                             }}
                         >
-                            <RefreshIcon />
-                        </IconButton>
-                    </Tooltip>
-                </Stack>
-
-                {/* 정렬 및 필터 */}
-                <Paper sx={{ p: 3, borderRadius: 2 }}>
-                    <FormControl sx={{ minWidth: 120 }}>
-                        <InputLabel>정렬</InputLabel>
-                        <Select
-                            value={sortBy}
-                            label="정렬"
-                            onChange={(e) => handleSortChange(e.target.value as 'date' | 'time')}
-                            sx={{ borderRadius: 2 }}
-                        >
-                            <MenuItem value="date">최신순</MenuItem>
-                            <MenuItem value="time">기록순</MenuItem>
-                        </Select>
-                    </FormControl>
-                </Paper>
+                            {label}
+                        </Button>
+                    ))}
+                </Box>
             </Box>
 
-            {/* 개인 통계 */}
-            {stats && (
-                <Box sx={{ mb: 4 }}>
-                    <MuiPersonalStatsComponent
-                        stats={stats}
-                        onSetGoal={handleSetGoal}
-                    />
+            {sorted.length === 0 ? (
+                <Box sx={{ bgcolor: 'var(--wb-surface)', borderRadius: '16px', p: 2 }}>
+                    <Typography>아직 기록이 없습니다</Typography>
+                    <WbPrimaryButton sx={{ mt: 2 }} onClick={() => navigate('/today')}>
+                        오늘 WOD 시작하기
+                    </WbPrimaryButton>
                 </Box>
-            )}
-
-            {/* 기록 목록 */}
-            {groupedRecords.length === 0 ? (
-                <Paper sx={{ p: 6, textAlign: 'center', borderRadius: 2 }}>
-                    <Avatar
-                        sx={{
-                            width: 80,
-                            height: 80,
-                            mx: 'auto',
-                            mb: 2,
-                            bgcolor: 'primary.main',
-                            fontSize: '2.5rem'
-                        }}
-                    >
-                        <FitnessCenterIcon sx={{ fontSize: 40 }} />
-                    </Avatar>
-                    <Typography variant="h6" color="text.secondary" gutterBottom>
-                        아직 운동 기록이 없습니다
-                    </Typography>
-                    <Typography variant="body2" color="text.secondary">
-                        프로그램에 참여하고 운동을 완료하면<br />여기에 기록이 표시됩니다.
-                    </Typography>
-                </Paper>
             ) : (
-                <Box>
-                    <Typography variant="h6" sx={{ mb: 3, fontWeight: 600, color: 'text.primary', display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <BarChartIcon />
-                        프로그램별 기록
-                    </Typography>
-
-                    <Box sx={{
-                        display: 'grid',
-                        gridTemplateColumns: {
-                            xs: '1fr',
-                            sm: 'repeat(2, 1fr)',
-                            lg: 'repeat(3, 1fr)'
-                        },
-                        gap: 3
-                    }}>
-                        {groupedRecords.map((group) => (
-                            <Card
-                                key={group.program_id}
+                sorted.map((record) => {
+                    const isPr = bestMap.get(record.program_id) === record.completion_time;
+                    return (
+                        <Box
+                            key={record.id}
+                            sx={{
+                                bgcolor: 'var(--wb-surface)',
+                                borderRadius: '16px',
+                                p: 2,
+                                mb: 1.5,
+                                display: 'flex',
+                                justifyContent: 'space-between',
+                                gap: 2,
+                            }}
+                        >
+                            <Box>
+                                <Typography sx={{ fontWeight: 700 }}>{record.program_title || '운동'}</Typography>
+                                <Typography sx={{ color: 'var(--wb-text-secondary)', fontSize: '0.875rem' }}>
+                                    {formatShortDate(record.completed_at)}
+                                </Typography>
+                                <Button
+                                    onClick={() => setGoalProgram({ id: record.program_id, title: record.program_title || '운동' })}
+                                    sx={{ px: 0, minHeight: 40, color: 'var(--wb-text-tertiary)' }}
+                                >
+                                    목표 설정
+                                </Button>
+                            </Box>
+                            <Typography
                                 sx={{
-                                    borderRadius: 2,
-                                    overflow: 'hidden',
-                                    transition: 'all 0.2s ease-in-out',
-                                    '&:hover': {
-                                        transform: 'translateY(-2px)',
-                                        boxShadow: isDarkMode ? '0 8px 32px rgba(0, 0, 0, 0.3)' : '0 8px 32px rgba(0, 0, 0, 0.15)',
-                                    },
+                                    fontWeight: 800,
+                                    fontVariantNumeric: 'tabular-nums',
+                                    color: isPr ? 'var(--wb-success)' : 'var(--wb-text)',
                                 }}
                             >
-                                {/* 헤더 */}
-                                <Box
-                                    sx={{
-                                        p: 2,
-                                        background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-                                        color: 'white',
-                                    }}
-                                >
-                                    <Typography variant="h6" sx={{ fontWeight: 600, mb: 1 }}>
-                                        {group.program_title}
-                                    </Typography>
-                                    <Stack direction="row" spacing={1} flexWrap="wrap">
-                                        <Chip
-                                            label={`${group.stats.count}회`}
-                                            size="small"
-                                            sx={{
-                                                backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                                color: 'white',
-                                                fontWeight: 600,
-                                            }}
-                                        />
-                                        {group.stats.best_time && (
-                                            <Chip
-                                                label={`최고 ${Math.floor(group.stats.best_time / 60)}:${(group.stats.best_time % 60).toString().padStart(2, '0')}`}
-                                                size="small"
-                                                sx={{
-                                                    backgroundColor: 'rgba(255, 255, 255, 0.2)',
-                                                    color: 'white',
-                                                    fontWeight: 600,
-                                                }}
-                                            />
-                                        )}
-                                    </Stack>
-                                </Box>
+                                {isPr ? `PR ${formatClock(record.completion_time)}` : formatClock(record.completion_time)}
+                            </Typography>
+                        </Box>
+                    );
+                })
+            )}
+        </Box>
+    );
 
-                                <CardContent sx={{ p: 0 }}>
-                                    {/* 통계 정보 */}
-                                    <Box sx={{ p: 2 }}>
-                                        <Stack spacing={2}>
-                                            <Stack direction="row" justifyContent="space-between" alignItems="center">
-                                                <Stack direction="row" alignItems="center" spacing={1}>
-                                                    <BarChartIcon sx={{ fontSize: 16, color: 'text.secondary' }} />
-                                                    <Typography variant="body2" color="text.secondary">
-                                                        평균 기록:
-                                                    </Typography>
-                                                </Stack>
-                                                <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                                                    {group.stats.average_time
-                                                        ? `${Math.floor(group.stats.average_time / 60)}:${(group.stats.average_time % 60).toString().padStart(2, '0')}`
-                                                        : '-'
-                                                    }
-                                                </Typography>
-                                            </Stack>
-
-
-                                            <Divider />
-
-                                            {/* 목표 설정 버튼 */}
-                                            <Button
-                                                variant="outlined"
-                                                size="small"
-                                                startIcon={<TargetIcon />}
-                                                onClick={() => handleSetGoal(group.program_id)}
-                                                sx={{ borderRadius: 2 }}
-                                            >
-                                                목표 설정
-                                            </Button>
-                                        </Stack>
-                                    </Box>
-
-                                    {/* 기록 목록 */}
-                                    <Box sx={{ p: 2, pt: 0 }}>
-                                        <Typography variant="subtitle2" sx={{ mb: 1, fontWeight: 600 }}>
-                                            개별 기록
-                                        </Typography>
-                                        <Stack spacing={1}>
-                                            {group.records.map((record, index) => (
-                                                <MuiRecordCard
-                                                    key={`${record.id}-${index}`}
-                                                    record={record}
-                                                />
-                                            ))}
-                                        </Stack>
-                                    </Box>
-                                </CardContent>
-                            </Card>
-                        ))}
+    const side = (
+        <Box>
+            <Typography sx={{ fontWeight: 700, mb: 1.5 }}>{monthLabel}</Typography>
+            <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 0.5 }}>
+                {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((day) => (
+                    <Box
+                        key={day}
+                        sx={{
+                            height: 32,
+                            display: 'grid',
+                            placeItems: 'center',
+                            borderRadius: '8px',
+                            fontVariantNumeric: 'tabular-nums',
+                            bgcolor: recordDays.has(day) ? 'var(--wb-elevated)' : 'transparent',
+                            color: day === today.getDate() ? 'var(--wb-accent)' : 'var(--wb-text-secondary)',
+                            fontWeight: day === today.getDate() ? 700 : 500,
+                        }}
+                    >
+                        {day}
                     </Box>
-                </Box>
-            )}
+                ))}
+            </Box>
+            <Typography sx={{ fontWeight: 700, mt: 3, mb: 1 }}>개인 최고 기록</Typography>
+            {[...bestMap.entries()].slice(0, 5).map(([programId, time]) => {
+                const title = records.find((r) => r.program_id === programId)?.program_title || '운동';
+                return (
+                    <Box key={programId} sx={{ display: 'flex', justifyContent: 'space-between', py: 1 }}>
+                        <Typography>{title}</Typography>
+                        <Typography sx={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums', color: 'var(--wb-success)' }}>
+                            {formatClock(time)}
+                        </Typography>
+                    </Box>
+                );
+            })}
+        </Box>
+    );
 
-            {/* 목표 설정 모달 */}
-            {showGoalModal && selectedProgramId && (
+    return (
+        <Box
+            sx={{
+                display: expanded ? 'grid' : 'block',
+                gridTemplateColumns: expanded ? '2fr 1fr' : undefined,
+                pb: expanded ? 3 : '112px',
+            }}
+        >
+            <Box sx={{ px: `${pad}px`, py: 2 }}>
+                <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 1 }}>
+                    <IconButton aria-label="달력" sx={{ color: 'var(--wb-text)' }}>
+                        <CalendarMonthOutlinedIcon />
+                    </IconButton>
+                </Box>
+                {list}
+            </Box>
+            {expanded ? (
+                <Box sx={{ px: `${pad}px`, py: 2, borderLeft: '1px solid var(--wb-border-subtle)' }}>
+                    {side}
+                </Box>
+            ) : null}
+            {goalProgram ? (
                 <MuiGoalSettingModal
-                    isOpen={showGoalModal}
-                    onClose={() => {
-                        setShowGoalModal(false);
-                        setSelectedProgramId(null);
+                    isOpen
+                    onClose={() => setGoalProgram(null)}
+                    onSave={() => {
+                        setGoalProgram(null);
+                        void load();
                     }}
-                    onSave={handleGoalSaved}
-                    programId={selectedProgramId}
-                    programTitle={groupedRecords.find(g => g.program_id === selectedProgramId)?.program_title || ''}
+                    programId={goalProgram.id}
+                    programTitle={goalProgram.title}
                 />
-            )}
+            ) : null}
         </Box>
     );
 };

@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../theme/ThemeProvider';
 import { seoulToday } from '../lib/wodTitleDate';
-import { personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
+import { exerciseApi, personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
 import MuiTodayPage from './MuiTodayPage';
 
 vi.mock('../utils/api', () => ({
@@ -15,6 +15,7 @@ vi.mock('../utils/api', () => ({
     },
     workoutRecordsApi: { getUserRecords: vi.fn() },
     personalStatsApi: { getStats: vi.fn() },
+    exerciseApi: { getProgramExercises: vi.fn() },
 }));
 
 const stats = {
@@ -61,8 +62,10 @@ function renderToday() {
 
 describe('MuiTodayPage dated WOD', () => {
     beforeEach(() => {
+        sessionStorage.clear();
         vi.mocked(workoutRecordsApi.getUserRecords).mockResolvedValue({ records: [], total_count: 0 });
         vi.mocked(personalStatsApi.getStats).mockResolvedValue(stats);
+        vi.mocked(exerciseApi.getProgramExercises).mockResolvedValue({ exercises: [] });
     });
 
     it('hides an older dated title and offers a way to make today\'s WOD', async () => {
@@ -70,10 +73,10 @@ describe('MuiTodayPage dated WOD', () => {
             assignment('10/17(금) M-Fit', '2026-10-17T09:00:00'),
         );
         renderToday();
-        expect(await screen.findByRole('heading', { name: '오늘 운동이 없습니다' })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'WOD 만들기' })).toBeInTheDocument();
+        expect(await screen.findByText('오늘 등록된 WOD가 없습니다')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'WOD 직접 고르기' })).toBeInTheDocument();
         expect(screen.queryByText('10/17(금) M-Fit')).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: '시작하기' })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: '운동 시작하기' })).not.toBeInTheDocument();
     });
 
     it('shows a WOD whose title date is today', async () => {
@@ -88,6 +91,6 @@ describe('MuiTodayPage dated WOD', () => {
         await waitFor(() => {
             expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
         });
-        expect(screen.getByRole('button', { name: '시작하기' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '운동 시작하기' })).toBeInTheDocument();
     });
 });

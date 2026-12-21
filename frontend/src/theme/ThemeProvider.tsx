@@ -30,6 +30,9 @@ function applyCssVars(mode: 'light' | 'dark'): void {
     root.style.setProperty('--wb-success', t.success);
     root.style.setProperty('--wb-error', t.error);
     root.style.setProperty('--wb-scrim', t.scrim);
+    root.style.setProperty('--wb-modal-surface', t.modalSurface);
+    root.style.setProperty('--wb-modal-border', t.modalBorder);
+    root.style.setProperty('--wb-modal-scrim', t.modalScrim);
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {

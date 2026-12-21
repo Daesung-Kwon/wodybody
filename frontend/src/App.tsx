@@ -203,6 +203,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/" element={<RootRoute />} />
+            <Route path="/timer" element={<TimerPage />} />
             <Route element={<GuestOnly />}>
                 <Route
                     path="/login"
@@ -230,7 +231,6 @@ const AppRoutes: React.FC = () => {
             </Route>
 
             <Route element={<RequireAuth />}>
-                <Route path="/timer" element={<TimerPage />} />
                 <Route element={<AppShell />}>
                     <Route path="/today" element={<MuiTodayPage goPreferences={() => navigate('/preferences')} />} />
                     <Route path="/history" element={<MuiPersonalRecordsPage />} />

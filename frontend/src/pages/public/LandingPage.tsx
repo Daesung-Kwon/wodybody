@@ -110,7 +110,7 @@ export default function LandingPage() {
 
     const start = () => {
         track('start_today_wod');
-        navigate('/login', { state: { from: { pathname: '/today' } } });
+        navigate('/timer');
     };
 
     const openPlan = (next: FakeDoorPlan) => {

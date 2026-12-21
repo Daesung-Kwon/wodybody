@@ -2,8 +2,10 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../../theme/ThemeProvider';
+import { AuthProvider } from '../../contexts/AuthContext';
 import { seoulToday } from '../../lib/wodTitleDate';
 import { exerciseApi, todayApi } from '../../utils/api';
+import { setAccessToken } from '../../lib/tokenStore';
 import TimerPage from './TimerPage';
 
 vi.mock('../../utils/api', () => ({
@@ -12,6 +14,11 @@ vi.mock('../../utils/api', () => ({
         complete: vi.fn(),
     },
     exerciseApi: { getProgramExercises: vi.fn() },
+    userApi: {
+        getProfile: vi.fn(),
+        logout: vi.fn(),
+    },
+    setGlobalRedirectToLogin: vi.fn(),
 }));
 
 function todayAssignment() {
@@ -41,8 +48,22 @@ function todayAssignment() {
     };
 }
 
+function renderTimer() {
+    render(
+        <ThemeProvider>
+            <AuthProvider onRedirectToLogin={() => undefined}>
+                <MemoryRouter>
+                    <TimerPage />
+                </MemoryRouter>
+            </AuthProvider>
+        </ThemeProvider>,
+    );
+}
+
 describe('TimerPage CDO pause rule', () => {
-    beforeEach(() => {
+    beforeEach(async () => {
+        localStorage.clear();
+        await setAccessToken(null);
         vi.mocked(todayApi.getToday).mockResolvedValue(todayAssignment());
         vi.mocked(exerciseApi.getProgramExercises).mockResolvedValue({ exercises: [] });
         vi.mocked(todayApi.complete).mockResolvedValue({
@@ -53,19 +74,31 @@ describe('TimerPage CDO pause rule', () => {
     });
 
     it('shows pause while running and reset only after pause', async () => {
-        render(
-            <ThemeProvider>
-                <MemoryRouter>
-                    <TimerPage />
-                </MemoryRouter>
-            </ThemeProvider>,
-        );
+        localStorage.setItem('access_token', 'test-token');
+        const { userApi } = await import('../../utils/api');
+        vi.mocked(userApi.getProfile).mockResolvedValue({ id: 1, email: 'a@b.c', name: '민수' });
+        renderTimer();
         expect(await screen.findByRole('button', { name: '일시정지' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: '리셋' })).not.toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: '일시정지' }));
         await waitFor(() => {
             expect(screen.getByRole('button', { name: '리셋' })).toBeInTheDocument();
         });
+        expect(screen.getByRole('button', { name: '계속하기' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: '일시정지' })).not.toBeInTheDocument();
+    });
+
+    it('lets a guest start the public WOD timer without login', async () => {
+        renderTimer();
+        expect(await screen.findByText(/Engine 20/)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '일시정지' })).toBeInTheDocument();
+        expect(todayApi.getToday).not.toHaveBeenCalled();
+        fireEvent.click(screen.getByRole('button', { name: '일시정지' }));
+        expect(await screen.findByRole('button', { name: '리셋' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: '운동 완료' }));
+        expect(await screen.findByText('기록이 완료되었습니다')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '로그인해서 저장' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '홈으로' })).toBeInTheDocument();
+        expect(todayApi.complete).not.toHaveBeenCalled();
     });
 });

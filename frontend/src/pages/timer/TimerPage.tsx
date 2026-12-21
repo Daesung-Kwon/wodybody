@@ -20,11 +20,42 @@ import { useWindowClass } from '../../hooks/useWindowClass';
 import { horizontalPadding } from '../../lib/windowClass';
 import { WbOutlineButton, WbPrimaryButton, WbTonalButton } from '../../components/wb/WbButtons';
 import WbSkeleton from '../../components/wb/WbSkeleton';
+import { useAuth } from '../../contexts/AuthContext';
+import { LANDING_SAMPLE_WOD } from '../../content/landingSample';
 
 type TimerPhase = 'loading' | 'ready' | 'running' | 'paused' | 'saving' | 'done' | 'error' | 'empty';
 
+function guestAssignment(): DailyAssignment {
+    const day = seoulToday();
+    const month = String(day.getMonth() + 1).padStart(2, '0');
+    const date = String(day.getDate()).padStart(2, '0');
+    const iso = `${day.getFullYear()}-${month}-${date}`;
+    return {
+        id: 0,
+        user_id: 0,
+        assignment_date: iso,
+        program_id: 0,
+        source: 'fallback',
+        ai_rationale: null,
+        intensity_hint: 'moderate',
+        duration_estimate_minutes: LANDING_SAMPLE_WOD.minutes,
+        refresh_count: 0,
+        completed_at: null,
+        skipped_at: null,
+        feedback: {},
+        program: {
+            id: 0,
+            title: LANDING_SAMPLE_WOD.title,
+            difficulty: 'intermediate',
+            workout_type: 'time_based',
+            created_at: `${iso}T08:00:00`,
+        },
+    };
+}
+
 export default function TimerPage() {
     const navigate = useNavigate();
+    const { user, ready } = useAuth();
     const windowClass = useWindowClass();
     const pad = horizontalPadding(windowClass);
     const expanded = windowClass === 'expanded';
@@ -50,8 +81,17 @@ export default function TimerPage() {
     };
 
     const load = useCallback(async () => {
+        if (!ready) return;
         setPhase('loading');
         setError(null);
+        if (!user) {
+            const data = guestAssignment();
+            setAssignment(data);
+            setMoves(LANDING_SAMPLE_WOD.moves.map((move) => ({ reps: move.reps, name: move.name })));
+            setElapsed(0);
+            setPhase('running');
+            return;
+        }
         try {
             const data = await todayApi.getToday();
             setAssignment(data);
@@ -72,7 +112,7 @@ export default function TimerPage() {
             setError(e instanceof Error ? e.message : '타이머를 불러오지 못했습니다');
             setPhase('error');
         }
-    }, []);
+    }, [ready, user]);
 
     useEffect(() => {
         void load();
@@ -99,6 +139,12 @@ export default function TimerPage() {
     const complete = async () => {
         const seconds = Math.max(1, elapsed);
         setPhase('saving');
+        if (!user) {
+            track('workout_complete');
+            setSavedSeconds(seconds);
+            setPhase('done');
+            return;
+        }
         try {
             await todayApi.complete({ completion_time: seconds });
             track('workout_complete');
@@ -139,8 +185,8 @@ export default function TimerPage() {
         return (
             <Box sx={{ minHeight: '100vh', bgcolor: 'var(--wb-canvas)', px: `${pad}px`, py: 3 }}>
                 <Typography sx={{ color: 'var(--wb-text)' }}>오늘 등록된 WOD가 없습니다</Typography>
-                <WbPrimaryButton sx={{ mt: 2 }} onClick={() => navigate('/today')}>
-                    오늘로 돌아가기
+                <WbPrimaryButton sx={{ mt: 2 }} onClick={() => navigate(user ? '/today' : '/')}>
+                    {user ? '오늘로 돌아가기' : '홈으로'}
                 </WbPrimaryButton>
             </Box>
         );
@@ -151,7 +197,9 @@ export default function TimerPage() {
             <Box sx={{ minHeight: '100vh', bgcolor: 'var(--wb-canvas)', px: `${pad}px`, py: 4 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                     <CheckCircleOutlineIcon sx={{ color: 'var(--wb-success)' }} />
-                    <Typography variant="h5" sx={{ fontWeight: 700 }}>기록이 저장되었습니다</Typography>
+                    <Typography variant="h5" sx={{ fontWeight: 700 }}>
+                        {user ? '기록이 저장되었습니다' : '기록이 완료되었습니다'}
+                    </Typography>
                 </Box>
                 <Typography sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700, fontSize: '2rem' }}>
                     {formatClockPadded(savedSeconds ?? elapsed)}
@@ -159,9 +207,20 @@ export default function TimerPage() {
                 <Typography sx={{ color: 'var(--wb-text-secondary)', mt: 1 }}>
                     {round}라운드
                 </Typography>
-                <WbPrimaryButton sx={{ mt: 3 }} onClick={() => navigate('/history')}>
-                    기록 보기
-                </WbPrimaryButton>
+                {user ? (
+                    <WbPrimaryButton sx={{ mt: 3 }} onClick={() => navigate('/history')}>
+                        기록 보기
+                    </WbPrimaryButton>
+                ) : (
+                    <>
+                        <WbPrimaryButton sx={{ mt: 3 }} onClick={() => navigate('/login')}>
+                            로그인해서 저장
+                        </WbPrimaryButton>
+                        <WbTonalButton fullWidth sx={{ mt: 1.5 }} onClick={() => navigate('/')}>
+                            홈으로
+                        </WbTonalButton>
+                    </>
+                )}
             </Box>
         );
     }
@@ -180,7 +239,7 @@ export default function TimerPage() {
                     borderBottom: '1px solid var(--wb-border-subtle)',
                 }}
             >
-                <IconButton aria-label="닫기" onClick={() => navigate('/today')} sx={{ color: 'var(--wb-text)' }}>
+                <IconButton aria-label="닫기" onClick={() => navigate(user ? '/today' : '/')} sx={{ color: 'var(--wb-text)' }}>
                     <CloseIcon />
                 </IconButton>
                 <Typography sx={{ flex: 1, textAlign: 'center', fontWeight: 700 }}>{title}</Typography>
@@ -258,7 +317,7 @@ export default function TimerPage() {
                         )}
                         {paused ? (
                             <WbTonalButton startIcon={<PlayArrowIcon />} onClick={() => setPhase('running')}>
-                                재개
+                                계속하기
                             </WbTonalButton>
                         ) : (
                             <WbTonalButton startIcon={<AddIcon />} onClick={() => setRound((n) => n + 1)}>

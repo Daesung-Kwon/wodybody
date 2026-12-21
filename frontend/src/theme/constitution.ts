@@ -17,6 +17,9 @@ export const wbDark = {
     success: '#4ADE80',
     error: '#F87171',
     scrim: 'rgba(0, 0, 0, 0.5)',
+    modalSurface: '#1C1C1E',
+    modalBorder: '#2F3336',
+    modalScrim: 'rgba(0, 0, 0, 0.72)',
 } as const;
 
 export const wbLight = {
@@ -33,6 +36,9 @@ export const wbLight = {
     success: '#15803D',
     error: '#DC2626',
     scrim: 'rgba(0, 0, 0, 0.5)',
+    modalSurface: '#FFFFFF',
+    modalBorder: '#2F3336',
+    modalScrim: 'rgba(0, 0, 0, 0.72)',
 } as const;
 
 export type WbTokens = {
@@ -49,6 +55,9 @@ export type WbTokens = {
     success: string;
     error: string;
     scrim: string;
+    modalSurface: string;
+    modalBorder: string;
+    modalScrim: string;
 };
 
 export const wbRadius = {

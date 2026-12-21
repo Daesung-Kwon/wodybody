@@ -1,9 +1,12 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../theme/ThemeProvider';
+import { LocaleProvider } from '../contexts/LocaleContext';
 import { seoulToday } from '../lib/wodTitleDate';
 import { exerciseApi, personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
+import { assignmentDate, dayIndexForDate, poolWodFor } from '../lib/wodPool';
+import { getMovement } from '../lib/catalog';
 import MuiTodayPage from './MuiTodayPage';
 
 vi.mock('../utils/api', () => ({
@@ -53,9 +56,11 @@ function assignment(title: string, createdAt: string) {
 function renderToday() {
     render(
         <ThemeProvider>
-            <MemoryRouter>
-                <MuiTodayPage goPreferences={() => undefined} />
-            </MemoryRouter>
+            <LocaleProvider>
+                <MemoryRouter>
+                    <MuiTodayPage goPreferences={() => undefined} />
+                </MemoryRouter>
+            </LocaleProvider>
         </ThemeProvider>,
     );
 }
@@ -63,23 +68,29 @@ function renderToday() {
 describe('MuiTodayPage dated WOD', () => {
     beforeEach(() => {
         sessionStorage.clear();
+        localStorage.clear();
+        localStorage.setItem('wb-lang', 'ko');
         vi.mocked(workoutRecordsApi.getUserRecords).mockResolvedValue({ records: [], total_count: 0 });
         vi.mocked(personalStatsApi.getStats).mockResolvedValue(stats);
         vi.mocked(exerciseApi.getProgramExercises).mockResolvedValue({ exercises: [] });
+        vi.mocked(todayApi.refresh).mockRejectedValue(new Error('offline'));
+        vi.mocked(todayApi.skip).mockRejectedValue(new Error('offline'));
     });
 
-    it('hides an older dated title and offers a way to make today\'s WOD', async () => {
+    it('falls back to the 30-day pool when the API program is not for today', async () => {
         vi.mocked(todayApi.getToday).mockResolvedValue(
             assignment('10/17(금) M-Fit', '2026-10-17T09:00:00'),
         );
         renderToday();
-        expect(await screen.findByText('오늘 등록된 WOD가 없습니다')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'WOD 직접 고르기' })).toBeInTheDocument();
+        const wod = poolWodFor(dayIndexForDate(assignmentDate()), 'bodyweight');
+        expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('오늘의 운동');
+        expect(screen.getByText(wod!.title.ko)).toBeInTheDocument();
         expect(screen.queryByText('10/17(금) M-Fit')).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: '운동 시작하기' })).not.toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '운동 시작하기' })).toBeInTheDocument();
+        expect(todayApi.getToday).toHaveBeenCalled();
     });
 
-    it('shows a WOD whose title date is today', async () => {
+    it('shows the pool WOD even when the API returns a dated program for today', async () => {
         const day = seoulToday();
         const month = String(day.getMonth() + 1).padStart(2, '0');
         const date = String(day.getDate()).padStart(2, '0');
@@ -88,9 +99,40 @@ describe('MuiTodayPage dated WOD', () => {
             assignment(title, `${day.getFullYear()}-${month}-${date}T08:00:00`),
         );
         renderToday();
+        const wod = poolWodFor(dayIndexForDate(assignmentDate()), 'bodyweight');
         await waitFor(() => {
-            expect(screen.getByRole('heading', { name: title })).toBeInTheDocument();
+            expect(screen.getByText(wod!.title.ko)).toBeInTheDocument();
         });
         expect(screen.getByRole('button', { name: '운동 시작하기' })).toBeInTheDocument();
+        expect(screen.queryByRole('heading', { name: title })).not.toBeInTheDocument();
+    });
+
+    it('switches tracks without dropping the start button', async () => {
+        vi.mocked(todayApi.getToday).mockResolvedValue(
+            assignment('10/17(금) M-Fit', '2026-10-17T09:00:00'),
+        );
+        renderToday();
+        expect(await screen.findByRole('tab', { name: '맨몸' })).toHaveAttribute('aria-selected', 'true');
+        fireEvent.click(screen.getByRole('tab', { name: '입문' }));
+        const starter = poolWodFor(dayIndexForDate(assignmentDate()), 'starter');
+        expect(await screen.findByText(starter!.title.ko)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '운동 시작하기' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('tab', { name: '덤벨' }));
+        const dumbbell = poolWodFor(dayIndexForDate(assignmentDate()), 'dumbbell');
+        expect(await screen.findByText(dumbbell!.title.ko)).toBeInTheDocument();
+    });
+
+    it('opens a movement sheet and applies a home swap', async () => {
+        vi.mocked(todayApi.getToday).mockResolvedValue(
+            assignment('10/17(금) M-Fit', '2026-10-17T09:00:00'),
+        );
+        renderToday();
+        const wod = poolWodFor(dayIndexForDate(assignmentDate()), 'bodyweight');
+        const first = getMovement(wod!.movements[0].movementId);
+        fireEvent.click(await screen.findByRole('button', { name: first!.name.ko }));
+        expect(await screen.findByRole('dialog')).toBeInTheDocument();
+        expect(screen.getByText('10초 동작 영상 보기 ↗')).toBeInTheDocument();
+        fireEvent.click(screen.getAllByText('이 동작으로 바꾸기')[0]);
+        expect(await screen.findByText('대안')).toBeInTheDocument();
     });
 });

@@ -5,12 +5,16 @@ import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNone
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import Badge from '@mui/material/Badge';
 import { wbSize } from '../../theme/constitution';
+import LangToggle from '../today/LangToggle';
+import type { Lang } from '../../lib/locale';
 
 interface TopBarProps {
     title: string;
     unreadCount?: number;
     onNotifications?: () => void;
     showBell?: boolean;
+    lang?: Lang;
+    onToggleLang?: () => void;
 }
 
 export default function TopBar({
@@ -18,6 +22,8 @@ export default function TopBar({
     unreadCount = 0,
     onNotifications,
     showBell = true,
+    lang,
+    onToggleLang,
 }: TopBarProps) {
     return (
         <Box
@@ -54,6 +60,7 @@ export default function TopBar({
             >
                 {title}
             </Typography>
+            {lang && onToggleLang ? <LangToggle lang={lang} onToggle={onToggleLang} /> : null}
             {showBell ? (
                 <IconButton
                     aria-label={unreadCount > 0 ? `알림 ${unreadCount}개` : '알림'}

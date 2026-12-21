@@ -1,0 +1,3738 @@
+{
+  "version": "1.1",
+  "generatedAt": "2026-12-21",
+  "license": "자체 작성 데이터, 외부 데이터 복사 없음",
+  "movements": [
+    {
+      "id": "air-squat",
+      "name": {
+        "ko": "맨몸 스쿼트",
+        "en": "Air Squat"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "발은 어깨너비로 두고 엉덩이를 뒤로 빼며 앉는다.",
+          "무릎이 안쪽으로 모이거나 허리가 말리지 않게 한다."
+        ],
+        "en": [
+          "Set feet shoulder width and sit back with the hips.",
+          "Do not let knees cave in or the lower back round."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "box-squat-chair",
+          "reason": {
+            "ko": "깊이를 잡기 어려울 때",
+            "en": "Hard to find depth"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "무릎이 불편할 때",
+            "en": "Knee discomfort"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "reverse-lunge",
+          "reason": {
+            "ko": "한쪽씩 하고 싶을 때",
+            "en": "Prefer one leg at a time"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "squat",
+      "demoQuery": {
+        "ko": "에어 스쿼트 자세",
+        "en": "air squat proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "box-squat-chair",
+      "name": {
+        "ko": "의자 스쿼트",
+        "en": "Chair Squat"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "chair-or-step"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "의자 앞에 서서 엉덩이를 뒤로 빼며 앉는다.",
+          "의자에 털썩 주저앉지 말고 살짝 닿으면 일어난다."
+        ],
+        "en": [
+          "Stand in front of a chair and sit back with the hips.",
+          "Do not drop onto the chair; stand up as soon as you touch it."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "의자가 없을 때",
+            "en": "No chair"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-sit",
+          "reason": {
+            "ko": "앉았다 일어서기가 힘들 때",
+            "en": "Standing up is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "seconds",
+          "fixedSeconds": 30,
+          "conversion": "시간 동작으로 바꿀 때는 횟수와 관계없이 30초 버티기로 표시한다"
+        }
+      ],
+      "svgId": "squat",
+      "demoQuery": {
+        "ko": "의자 스쿼트 자세",
+        "en": "box squat to chair form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "wall-sit",
+      "name": {
+        "ko": "벽 기대 앉기",
+        "en": "Wall Sit"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "등을 벽에 붙이고 무릎이 직각이 될 때까지 내려간다.",
+          "무릎이 발끝보다 앞으로 나가지 않게 하고 숨을 참지 않는다."
+        ],
+        "en": [
+          "Put your back on the wall and lower until knees reach right angles.",
+          "Keep knees behind toes and do not hold your breath."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "버티기보다 움직이고 싶을 때",
+            "en": "Prefer moving to holding"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "무릎이 불편할 때",
+            "en": "Knee discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "squat",
+      "demoQuery": {
+        "ko": "월 싯 자세",
+        "en": "wall sit proper form"
+      },
+      "measureUnit": "seconds"
+    },
+    {
+      "id": "squat-jump",
+      "name": {
+        "ko": "스쿼트 점프",
+        "en": "Squat Jump"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "스쿼트 자세에서 팔을 흔들며 위로 뛰어오른다.",
+          "착지는 무릎을 굽혀 조용히 하고 무릎이 모이지 않게 한다."
+        ],
+        "en": [
+          "From a squat, swing the arms and jump up.",
+          "Land quietly with bent knees and keep knees from caving in."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "점프가 부담되거나 층간소음이 걱정될 때",
+            "en": "Jumping feels too hard or noisy downstairs"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "reverse-lunge",
+          "reason": {
+            "ko": "무릎 착지가 불안할 때",
+            "en": "Landing feels unstable"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "jump-squat",
+      "demoQuery": {
+        "ko": "스쿼트 점프 자세",
+        "en": "squat jump proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "forward-lunge",
+      "name": {
+        "ko": "앞으로 런지",
+        "en": "Forward Lunge"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "한 발을 앞으로 내딛고 뒷무릎을 바닥 가까이 내린다.",
+          "앞무릎이 발끝을 넘거나 안쪽으로 꺾이지 않게 한다."
+        ],
+        "en": [
+          "Step forward and lower the back knee close to the floor.",
+          "Keep the front knee from passing the toes or caving inward."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "reverse-lunge",
+          "reason": {
+            "ko": "균형이 불안할 때",
+            "en": "Balance feels shaky"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "무릎이 불편할 때",
+            "en": "Knee discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "lunge",
+      "demoQuery": {
+        "ko": "포워드 런지 자세",
+        "en": "forward lunge proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "reverse-lunge",
+      "name": {
+        "ko": "뒤로 런지",
+        "en": "Reverse Lunge"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "한 발을 뒤로 빼고 상체를 곧게 세운 채 내려간다.",
+          "앞으로 쏠리지 말고 앞발로 바닥을 밀어 돌아온다."
+        ],
+        "en": [
+          "Step back and lower with the torso upright.",
+          "Do not lean forward; push through the front foot to return."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "forward-lunge",
+          "reason": {
+            "ko": "뒤로 빼기가 어색할 때",
+            "en": "Stepping back feels awkward"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "무릎이 불편할 때",
+            "en": "Knee discomfort"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "lunge",
+      "demoQuery": {
+        "ko": "리버스 런지 자세",
+        "en": "reverse lunge proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "jump-lunge",
+      "name": {
+        "ko": "점프 런지",
+        "en": "Jump Lunge"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "런지 자세에서 뛰어올라 공중에서 다리를 바꾼다.",
+          "착지할 때 무릎이 흔들리면 점프 없이 번갈아 런지로 바꾼다."
+        ],
+        "en": [
+          "Jump from a lunge and switch legs in the air.",
+          "If knees wobble on landing, switch to alternating lunges without jumping."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "reverse-lunge",
+          "reason": {
+            "ko": "점프가 부담되거나 층간소음이 걱정될 때",
+            "en": "Jumping is hard or noisy"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "squat-jump",
+          "reason": {
+            "ko": "런지 균형이 어려울 때",
+            "en": "Lunge balance is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "lunge",
+      "demoQuery": {
+        "ko": "점프 런지 자세",
+        "en": "jump lunge proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "step-up",
+      "name": {
+        "ko": "계단 오르기",
+        "en": "Step-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "chair-or-step"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "단단히 고정된 계단이나 의자 위에 발 전체를 올린다.",
+          "바퀴 달린 의자는 쓰지 않고 내려올 때 뛰어내리지 않는다."
+        ],
+        "en": [
+          "Place the whole foot on a sturdy step or fixed chair.",
+          "Never use a chair with wheels and do not jump down."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "reverse-lunge",
+          "reason": {
+            "ko": "올라설 곳이 없을 때",
+            "en": "No step available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "균형이 불안할 때",
+            "en": "Balance feels shaky"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "step-up",
+      "demoQuery": {
+        "ko": "스텝업 자세",
+        "en": "step up exercise proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "calf-raise",
+      "name": {
+        "ko": "까치발 들기",
+        "en": "Calf Raise"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "발은 골반너비로 두고 발끝으로 최대한 높이 올라간다.",
+          "발목이 바깥으로 꺾이지 않게 하고 천천히 내려온다."
+        ],
+        "en": [
+          "Set feet hip width and rise as high as possible on the toes.",
+          "Keep ankles from rolling outward and lower slowly."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "하체 전체 자극으로 바꾸고 싶을 때",
+            "en": "Want full leg work"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-sit",
+          "reason": {
+            "ko": "버티는 동작으로 바꾸고 싶을 때",
+            "en": "Prefer a hold"
+          },
+          "repMultiplier": 1,
+          "unit": "seconds",
+          "fixedSeconds": 30,
+          "conversion": "시간 동작으로 바꿀 때는 횟수와 관계없이 30초 버티기로 표시한다"
+        }
+      ],
+      "svgId": "calf-raise",
+      "demoQuery": {
+        "ko": "카프 레이즈 자세",
+        "en": "calf raise proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "glute-bridge",
+      "name": {
+        "ko": "엉덩이 들기",
+        "en": "Glute Bridge"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "누워 무릎을 세우고 엉덩이에 힘을 주며 들어 올린다.",
+          "허리를 꺾어 올리지 말고 엉덩이로 들어 올린다."
+        ],
+        "en": [
+          "Lie down, bend the knees and lift the hips by squeezing the glutes.",
+          "Do not arch the lower back to lift higher."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "superman",
+          "reason": {
+            "ko": "몸 뒤쪽 전체를 쓰고 싶을 때",
+            "en": "Want full posterior focus"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-sit",
+          "reason": {
+            "ko": "눕는 자세가 불편할 때",
+            "en": "Lying down is uncomfortable"
+          },
+          "repMultiplier": 1,
+          "unit": "seconds",
+          "fixedSeconds": 30,
+          "conversion": "시간 동작으로 바꿀 때는 횟수와 관계없이 30초 버티기로 표시한다"
+        }
+      ],
+      "svgId": "glute-bridge",
+      "demoQuery": {
+        "ko": "글루트 브리지 자세",
+        "en": "glute bridge proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "box-jump",
+      "name": {
+        "ko": "박스 점프",
+        "en": "Box Jump"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "box"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "팔을 흔들며 두 발로 뛰고 박스 위에 부드럽게 내려앉는다.",
+          "지친 상태에서는 점프하지 말고 한 발씩 걸어 내려온다."
+        ],
+        "en": [
+          "Swing the arms, jump with both feet and land softly on the box.",
+          "When tired, do not jump down; step down one foot at a time."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "squat-jump",
+          "reason": {
+            "ko": "박스가 없을 때",
+            "en": "No box"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "step-up",
+          "reason": {
+            "ko": "점프 없이 계단을 쓸 때",
+            "en": "Step instead of jumping"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "점프가 부담되거나 층간소음이 걱정될 때",
+            "en": "Jumping is hard or noisy"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "box-jump",
+      "demoQuery": {
+        "ko": "박스 점프 자세",
+        "en": "box jump proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "jumping-jack",
+      "name": {
+        "ko": "팔 벌려 뛰기",
+        "en": "Jumping Jack"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "뛰면서 다리를 벌리고 팔을 머리 위로 올린다.",
+          "착지는 가볍게 하고 무릎이 안쪽으로 모이지 않게 한다."
+        ],
+        "en": [
+          "Jump the feet out and raise the arms overhead.",
+          "Land lightly and keep knees from caving inward."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "step-jack",
+          "reason": {
+            "ko": "점프가 부담되거나 층간소음이 걱정될 때",
+            "en": "Jumping is hard or noisy"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "공간을 넓게 쓰기 어려울 때",
+            "en": "Not enough space"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "jumping-jack",
+      "demoQuery": {
+        "ko": "점핑잭 자세",
+        "en": "jumping jack proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "step-jack",
+      "name": {
+        "ko": "팔 벌려 걷기",
+        "en": "Step Jack"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "뛰지 않고 한 발씩 옆으로 내디디며 팔을 머리 위로 올린다.",
+          "발을 끌다가 걸리지 않게 발을 살짝 들어 옮긴다."
+        ],
+        "en": [
+          "Without jumping, step one foot out to the side and raise the arms overhead.",
+          "Lift the feet slightly so they do not catch on the floor."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "팔 들기가 힘들 때",
+            "en": "Raising arms is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "side-step",
+          "reason": {
+            "ko": "팔을 쓰지 않고 싶을 때",
+            "en": "Prefer legs only"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "jumping-jack",
+      "demoQuery": {
+        "ko": "스텝잭 자세",
+        "en": "step jack low impact"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "high-knees",
+      "name": {
+        "ko": "무릎 높이 들기",
+        "en": "High Knees"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "무릎을 골반 높이까지 번갈아 들며 가볍게 뛴다.",
+          "상체가 뒤로 젖혀지지 않게 배를 단단히 잡는다."
+        ],
+        "en": [
+          "Drive the knees up to hip height, alternating with light hops.",
+          "Brace the abs so the torso does not lean back."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "점프가 부담되거나 층간소음이 걱정될 때",
+            "en": "Jumping is hard or noisy"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "step-jack",
+          "reason": {
+            "ko": "무릎 들기가 힘들 때",
+            "en": "Knee drive is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "high-knees",
+      "demoQuery": {
+        "ko": "하이니 자세",
+        "en": "high knees proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "march-in-place",
+      "name": {
+        "ko": "제자리 걷기",
+        "en": "March in Place"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "제자리에서 무릎을 높이 들며 걷는다.",
+          "발을 쿵쿵 구르지 말고 부드럽게 딛는다."
+        ],
+        "en": [
+          "March in place, lifting the knees high.",
+          "Step softly instead of stomping."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "step-jack",
+          "reason": {
+            "ko": "강도를 올리고 싶을 때",
+            "en": "Want more intensity"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "side-step",
+          "reason": {
+            "ko": "무릎 들기가 힘들 때",
+            "en": "Knee lift is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "high-knees",
+      "demoQuery": {
+        "ko": "제자리 걷기 운동",
+        "en": "march in place exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "mountain-climber",
+      "name": {
+        "ko": "마운틴 클라이머",
+        "en": "Mountain Climber"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "팔굽혀펴기 버티기 자세에서 무릎을 가슴 쪽으로 번갈아 당긴다.",
+          "엉덩이가 솟거나 허리가 처지지 않게 한다."
+        ],
+        "en": [
+          "From a push-up plank, drive the knees toward the chest one at a time.",
+          "Do not let the hips rise or the lower back sag."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "slow-mountain-climber",
+          "reason": {
+            "ko": "속도가 부담될 때",
+            "en": "Pace feels too fast"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "바닥 자세나 손목이 힘들 때",
+            "en": "Floor position or wrists are hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "mountain-climber",
+      "demoQuery": {
+        "ko": "마운틴 클라이머 자세",
+        "en": "mountain climber proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "slow-mountain-climber",
+      "name": {
+        "ko": "느린 마운틴 클라이머",
+        "en": "Slow Mountain Climber"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "팔굽혀펴기 버티기 자세에서 무릎을 하나씩 천천히 당긴다.",
+          "손목이 아프면 손바닥 전체를 바닥에 고르게 누른다."
+        ],
+        "en": [
+          "From a push-up plank, slowly bring one knee at a time toward the chest.",
+          "If wrists hurt, press the whole palm evenly into the floor."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "bird-dog",
+          "reason": {
+            "ko": "손목이 불편할 때",
+            "en": "Wrist discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "바닥 자세가 힘들 때",
+            "en": "Floor position is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "mountain-climber",
+      "demoQuery": {
+        "ko": "마운틴 클라이머 초보",
+        "en": "slow mountain climber beginner"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "burpee",
+      "name": {
+        "ko": "버피",
+        "en": "Burpee"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "손을 짚고 다리를 뒤로 뻗어 가슴을 바닥에 댄 뒤 일어나 뛴다.",
+          "허리가 꺾이지 않게 배에 힘을 주고 착지는 부드럽게 한다."
+        ],
+        "en": [
+          "Place hands down, jump back, touch the chest down, then stand and jump.",
+          "Brace the abs so the lower back does not sag and land softly."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "step-back-burpee",
+          "reason": {
+            "ko": "점프나 층간소음이 부담될 때",
+            "en": "Jumping is hard or noisy"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "squat-thrust",
+          "reason": {
+            "ko": "바닥까지 내려가기 힘들 때",
+            "en": "Getting to the floor is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "burpee",
+      "demoQuery": {
+        "ko": "버피 자세",
+        "en": "burpee proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "step-back-burpee",
+      "name": {
+        "ko": "뒤로 걷기 버피",
+        "en": "Step-Back Burpee"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "뛰지 않고 한 발씩 뒤로 물러나 버티기 자세로 간다.",
+          "손을 짚을 때 허리가 둥글게 말리지 않게 한다."
+        ],
+        "en": [
+          "Step back one foot at a time into a plank without jumping.",
+          "Keep the lower back from rounding when placing the hands down."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "squat-thrust",
+          "reason": {
+            "ko": "바닥까지 내려가기 힘들 때",
+            "en": "Getting to the floor is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "손목이 불편할 때",
+            "en": "Wrist discomfort"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "burpee",
+      "demoQuery": {
+        "ko": "스텝 버피 자세",
+        "en": "step back burpee beginner"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "squat-thrust",
+      "name": {
+        "ko": "스쿼트 버티기 뻗기",
+        "en": "Squat Thrust"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "쪼그려 앉아 손을 짚고 다리를 뒤로 뻗었다가 다시 당긴다.",
+          "다리를 뻗을 때 허리가 처지지 않게 배에 힘을 준다."
+        ],
+        "en": [
+          "Crouch, place hands down, extend the legs back and bring them in.",
+          "Brace the abs so the lower back does not sag when the legs extend."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "step-back-burpee",
+          "reason": {
+            "ko": "팔 힘쓰기를 더하고 싶을 때",
+            "en": "Want to add arm work"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "손목이 불편할 때",
+            "en": "Wrist discomfort"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "burpee",
+      "demoQuery": {
+        "ko": "스쿼트 쓰러스트 자세",
+        "en": "squat thrust proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "skater-hop",
+      "name": {
+        "ko": "스케이트 옆 뛰기",
+        "en": "Skater Hop"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "한 발로 옆으로 뛰고 반대 다리는 뒤로 교차한다.",
+          "착지한 무릎이 안쪽으로 흔들리면 뛰기 없이 옆 걸음으로 바꾼다."
+        ],
+        "en": [
+          "Hop sideways onto one leg and cross the other leg behind.",
+          "If the landing knee wobbles inward, switch to side steps without hopping."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "side-step",
+          "reason": {
+            "ko": "점프가 부담되거나 층간소음이 걱정될 때",
+            "en": "Jumping is hard or noisy"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "step-jack",
+          "reason": {
+            "ko": "옆으로 뛸 공간이 없을 때",
+            "en": "No space to move sideways"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "jump-squat",
+      "demoQuery": {
+        "ko": "스케이터 홉 자세",
+        "en": "skater hop proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "side-step",
+      "name": {
+        "ko": "옆 걸음",
+        "en": "Side Step"
+      },
+      "category": "cardio",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "무릎을 살짝 굽히고 옆으로 크게 한 걸음씩 옮긴다.",
+          "발을 끌지 말고 무릎이 안쪽으로 모이지 않게 한다."
+        ],
+        "en": [
+          "Bend the knees slightly and take big steps to the side.",
+          "Do not drag the feet and keep knees from caving inward."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "step-jack",
+          "reason": {
+            "ko": "옆으로 움직일 공간이 없을 때",
+            "en": "No space to move sideways"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "무릎이 불편할 때",
+            "en": "Knee discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "jumping-jack",
+      "demoQuery": {
+        "ko": "사이드 스텝 운동",
+        "en": "lateral side step exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "single-under",
+      "name": {
+        "ko": "줄넘기 한 번 뛰기",
+        "en": "Single-Under"
+      },
+      "category": "cardio",
+      "equipment": [
+        "jump-rope"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "팔꿈치를 옆구리에 붙이고 손목으로 줄을 돌린다.",
+          "높이 뛰지 말고 발끝으로 가볍게 뛴다."
+        ],
+        "en": [
+          "Keep elbows close to the ribs and turn the rope with the wrists.",
+          "Do not jump high; hop lightly on the balls of the feet."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "step-jack",
+          "reason": {
+            "ko": "줄넘기가 없을 때",
+            "en": "No jump rope"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "줄넘기가 서툴 때",
+            "en": "Jump rope feels awkward"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "jump-rope",
+      "demoQuery": {
+        "ko": "싱글언더 자세",
+        "en": "single under jump rope form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "double-under",
+      "name": {
+        "ko": "줄넘기 두 번 뛰기",
+        "en": "Double-Under"
+      },
+      "category": "cardio",
+      "equipment": [
+        "jump-rope"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "한 번 뛸 때 줄을 두 바퀴 돌린다.",
+          "무릎을 높이 들지 말고 손목을 빠르게 돌려 실패하면 한 번 뛰기로 바꾼다."
+        ],
+        "en": [
+          "Pass the rope twice under the feet in one jump.",
+          "Do not lift the knees high; spin fast with the wrists and switch to single jumps if you miss."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "single-under",
+          "reason": {
+            "ko": "두 번 뛰기가 안 될 때",
+            "en": "Cannot do double unders yet"
+          },
+          "repMultiplier": 2,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "step-jack",
+          "reason": {
+            "ko": "줄넘기가 없을 때",
+            "en": "No jump rope"
+          },
+          "repMultiplier": 2,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "줄넘기가 없고 공간도 좁을 때",
+            "en": "No jump rope and limited space"
+          },
+          "repMultiplier": 2,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "jump-rope",
+      "demoQuery": {
+        "ko": "더블언더 자세",
+        "en": "double under proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "push-up",
+      "name": {
+        "ko": "팔굽혀펴기",
+        "en": "Push-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "손을 어깨보다 약간 넓게 짚고 몸을 일직선으로 만든다.",
+          "엉덩이가 처지거나 팔꿈치가 옆으로 벌어지지 않게 한다."
+        ],
+        "en": [
+          "Place hands slightly wider than shoulders and keep the body straight.",
+          "Do not let hips sag or elbows flare straight out."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "knee-push-up",
+          "reason": {
+            "ko": "팔 힘이 부족할 때",
+            "en": "Not enough arm strength"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-push-up",
+          "reason": {
+            "ko": "무릎 대기가 불편할 때",
+            "en": "Kneeling is uncomfortable"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "push-up",
+      "demoQuery": {
+        "ko": "푸시업 자세",
+        "en": "push up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "knee-push-up",
+      "name": {
+        "ko": "무릎 대고 팔굽혀펴기",
+        "en": "Knee Push-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "무릎을 대고 머리부터 무릎까지 일직선을 유지한다.",
+          "엉덩이가 뒤로 빠지거나 허리가 꺾이지 않게 한다."
+        ],
+        "en": [
+          "Put knees down and keep a straight line from head to knees.",
+          "Do not let hips sink back or the lower back arch."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "wall-push-up",
+          "reason": {
+            "ko": "무릎이 불편할 때",
+            "en": "Knee discomfort"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "incline-push-up",
+          "reason": {
+            "ko": "고정된 의자가 있을 때",
+            "en": "Fixed chair available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "push-up",
+      "demoQuery": {
+        "ko": "무릎 푸시업 자세",
+        "en": "knee push up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "incline-push-up",
+      "name": {
+        "ko": "높은 곳 짚고 팔굽혀펴기",
+        "en": "Incline Push-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "chair-or-step"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "고정된 의자나 계단 끝에 손을 짚고 몸을 일직선으로 만든다.",
+          "흔들리거나 바퀴 달린 가구는 쓰지 않는다."
+        ],
+        "en": [
+          "Place hands on a fixed chair or step edge and keep the body straight.",
+          "Do not use furniture that wobbles or has wheels."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "knee-push-up",
+          "reason": {
+            "ko": "기댈 곳이 없을 때",
+            "en": "No elevated surface"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-push-up",
+          "reason": {
+            "ko": "의자 높이도 힘들 때",
+            "en": "Chair height is still hard"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "push-up",
+      "demoQuery": {
+        "ko": "인클라인 푸시업 자세",
+        "en": "incline push up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "wall-push-up",
+      "name": {
+        "ko": "벽 팔굽혀펴기",
+        "en": "Wall Push-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "벽에서 한 걸음 떨어져 손을 어깨너비로 짚는다.",
+          "허리가 꺾이지 않게 몸을 일직선으로 유지한다."
+        ],
+        "en": [
+          "Stand one step from the wall with hands shoulder width.",
+          "Keep the body straight so the lower back does not arch."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "knee-push-up",
+          "reason": {
+            "ko": "벽 공간이 없을 때",
+            "en": "No wall space"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "incline-push-up",
+          "reason": {
+            "ko": "고정된 의자가 있을 때",
+            "en": "Fixed chair available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "push-up",
+      "demoQuery": {
+        "ko": "벽 푸시업 자세",
+        "en": "wall push up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "pike-push-up",
+      "name": {
+        "ko": "엉덩이 들고 팔굽혀펴기",
+        "en": "Pike Push-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "엉덩이를 높이 들어 몸을 거꾸로 된 브이 자로 만든다.",
+          "목에 부담이 가지 않게 머리 정수리가 아닌 앞쪽 바닥으로 내린다."
+        ],
+        "en": [
+          "Lift the hips high to form an inverted V.",
+          "Lower toward the floor in front of the head, not onto the crown, to protect the neck."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "knee-push-up",
+          "reason": {
+            "ko": "어깨 부담이 클 때",
+            "en": "Shoulders feel strained"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-push-up",
+          "reason": {
+            "ko": "손목이 불편할 때",
+            "en": "Wrist discomfort"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "push-up",
+      "demoQuery": {
+        "ko": "파이크 푸시업 자세",
+        "en": "pike push up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "shoulder-tap",
+      "name": {
+        "ko": "어깨 터치",
+        "en": "Shoulder Tap"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "팔굽혀펴기 버티기 자세에서 발을 넓게 벌린다.",
+          "골반이 좌우로 흔들리지 않게 천천히 어깨를 터치한다."
+        ],
+        "en": [
+          "From a push-up plank, set the feet wide.",
+          "Tap the shoulder slowly without letting the hips rock side to side."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "plank",
+          "reason": {
+            "ko": "손목이 불편할 때",
+            "en": "Wrist discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "seconds",
+          "fixedSeconds": 30,
+          "conversion": "시간 동작으로 바꿀 때는 횟수와 관계없이 30초 버티기로 표시한다"
+        },
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "바닥 지지가 힘들 때",
+            "en": "Supporting on hands is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "shoulder-tap",
+      "demoQuery": {
+        "ko": "숄더 탭 자세",
+        "en": "plank shoulder tap form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dip",
+      "name": {
+        "ko": "의자 팔 펴기",
+        "en": "Dip"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "chair-or-step"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "고정된 의자 끝에 손을 짚고 팔꿈치를 뒤로 굽혀 내린다.",
+          "어깨가 앞으로 말리지 않게 하고 너무 깊이 내려가지 않는다."
+        ],
+        "en": [
+          "Place hands on the edge of a fixed chair and bend elbows back to lower.",
+          "Keep shoulders from rolling forward and do not go too deep."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "knee-push-up",
+          "reason": {
+            "ko": "받칠 의자가 없을 때",
+            "en": "No sturdy chair"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-push-up",
+          "reason": {
+            "ko": "어깨가 불편할 때",
+            "en": "Shoulder discomfort"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "push-up",
+      "demoQuery": {
+        "ko": "의자 딥스 자세",
+        "en": "bench dip proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "pull-up",
+      "name": {
+        "ko": "턱걸이",
+        "en": "Pull-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "pullup-bar"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "철봉을 어깨보다 약간 넓게 잡고 가슴을 철봉 쪽으로 당긴다.",
+          "반동으로 흔들지 말고 내려올 때 팔꿈치를 갑자기 펴지 않는다."
+        ],
+        "en": [
+          "Grip the bar slightly wider than shoulders and pull the chest toward it.",
+          "Do not swing for momentum and do not snap the elbows straight on the way down."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-bent-over-row",
+          "reason": {
+            "ko": "철봉이 없고 덤벨이 있을 때",
+            "en": "No pull-up bar, dumbbells available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "backpack-row",
+          "reason": {
+            "ko": "철봉이 없고 생수병이나 백팩이 있을 때",
+            "en": "No pull-up bar, water bottles or backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "장비 없이 누워서 할 때",
+            "en": "No equipment, floor option"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "pull-up",
+      "demoQuery": {
+        "ko": "풀업 자세",
+        "en": "pull up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "chin-up",
+      "name": {
+        "ko": "손바닥 쪽 턱걸이",
+        "en": "Chin-Up"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "pullup-bar"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "손바닥이 몸을 향하게 잡고 팔꿈치를 옆구리로 당긴다.",
+          "턱을 억지로 빼지 말고 가슴을 철봉 쪽으로 올린다."
+        ],
+        "en": [
+          "Grip with palms facing you and drive elbows toward the ribs.",
+          "Do not crane the chin; lift the chest toward the bar."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-bent-over-row",
+          "reason": {
+            "ko": "철봉이 없고 덤벨이 있을 때",
+            "en": "No pull-up bar, dumbbells available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "backpack-row",
+          "reason": {
+            "ko": "철봉이 없고 생수병이나 백팩이 있을 때",
+            "en": "No pull-up bar, water bottles or backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "장비 없이 누워서 할 때",
+            "en": "No equipment, floor option"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "pull-up",
+      "demoQuery": {
+        "ko": "친업 자세",
+        "en": "chin up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "rope-climb",
+      "name": {
+        "ko": "로프 오르기",
+        "en": "Rope Climb"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "pullup-bar"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "로프를 잡고 다리로 감아 고정한 뒤 다리로 밀며 오른다.",
+          "손바닥이 쓸리지 않게 하고 내려올 때는 천천히 내려온다."
+        ],
+        "en": [
+          "Grip the rope, lock it with the legs and climb by pushing with the legs.",
+          "Protect the palms from rope burn and come down slowly."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-bent-over-row",
+          "reason": {
+            "ko": "로프가 없고 덤벨이 있을 때",
+            "en": "No rope, dumbbells available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "backpack-row",
+          "reason": {
+            "ko": "로프가 없고 생수병이나 백팩이 있을 때",
+            "en": "No rope, water bottles or backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "장비 없이 누워서 할 때",
+            "en": "No equipment, floor option"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "pull-up",
+      "demoQuery": {
+        "ko": "로프 클라임 자세",
+        "en": "rope climb technique"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "towel-door-row",
+      "name": {
+        "ko": "수건 문 당기기",
+        "en": "Towel Door Row"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "towel-or-door"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "단단히 닫힌 문에서만 수건을 걸고 몸을 뒤로 기울여 당긴다.",
+          "레버형 손잡이는 눌려 문이 열릴 수 있으니 쓰지 않는다."
+        ],
+        "en": [
+          "Only use a securely closed door, loop the towel and lean back to pull.",
+          "Do not use lever handles, which can be pressed down and open the door."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-row",
+          "reason": {
+            "ko": "생수병이나 백팩이 있을 때",
+            "en": "Water bottles or backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "장비 없이 누워서 할 때",
+            "en": "No equipment, floor option"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "bent-over-row",
+      "demoQuery": {
+        "ko": "수건 로우 운동",
+        "en": "towel door row exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "backpack-row",
+      "name": {
+        "ko": "생수병 백팩 로우",
+        "en": "Water Bottle Backpack Row"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "backpack"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "물을 채운 생수병이나 백팩을 들고 엉덩이를 뒤로 빼며 숙인다.",
+          "등이 둥글게 말리지 않게 펴고 반동 없이 당긴다."
+        ],
+        "en": [
+          "Hold filled water bottles or a backpack and hinge forward at the hips.",
+          "Keep the back flat, not rounded, and row without swinging."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "생수병이나 백팩이 없을 때",
+            "en": "No water bottles or backpack"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "reverse-snow-angel",
+          "reason": {
+            "ko": "누워서 다른 당기기를 하고 싶을 때",
+            "en": "Want another floor pull"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "bent-over-row",
+      "demoQuery": {
+        "ko": "백팩 로우 운동",
+        "en": "backpack row exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "superman-row",
+      "name": {
+        "ko": "엎드려 당기기",
+        "en": "Superman Row"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "엎드려 팔을 앞으로 뻗고 가슴을 살짝 든다.",
+          "목을 뒤로 꺾지 말고 시선은 바닥에 둔다."
+        ],
+        "en": [
+          "Lie face down, reach arms forward and lift the chest slightly.",
+          "Do not crank the neck back; keep eyes on the floor."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "reverse-snow-angel",
+          "reason": {
+            "ko": "팔꿈치 당기기가 어색할 때",
+            "en": "Elbow pull feels awkward"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "backpack-row",
+          "reason": {
+            "ko": "생수병이나 백팩으로 무게를 더하고 싶을 때",
+            "en": "Want added load with bottles or backpack"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "superman",
+      "demoQuery": {
+        "ko": "슈퍼맨 로우 자세",
+        "en": "superman pull exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "superman",
+      "name": {
+        "ko": "엎드려 들기",
+        "en": "Superman"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "엎드려 팔과 다리를 길게 뻗고 동시에 들어 올린다.",
+          "허리를 과하게 꺾지 말고 목을 길게 유지한다."
+        ],
+        "en": [
+          "Lie face down, extend arms and legs and lift them together.",
+          "Do not overarch the lower back and keep the neck long."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "등에 당기는 자극을 더하고 싶을 때",
+            "en": "Want more pulling focus"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "bird-dog",
+          "reason": {
+            "ko": "허리가 불편할 때",
+            "en": "Lower back discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "superman",
+      "demoQuery": {
+        "ko": "슈퍼맨 운동 자세",
+        "en": "superman exercise proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "reverse-snow-angel",
+      "name": {
+        "ko": "엎드려 팔 쓸기",
+        "en": "Reverse Snow Angel"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "엎드려 팔을 머리 위로 뻗고 살짝 든 채 엉덩이 옆으로 쓸어 내린다.",
+          "어깨가 으쓱 올라가지 않게 날개뼈를 아래로 내린다."
+        ],
+        "en": [
+          "Lie face down, reach arms overhead and sweep them to the hips while lifted.",
+          "Keep shoulder blades down so the shoulders do not shrug."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "팔 움직임이 힘들 때",
+            "en": "Arm sweep is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman",
+          "reason": {
+            "ko": "등 뒤쪽 전체를 쓰고 싶을 때",
+            "en": "Want full posterior focus"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "superman",
+      "demoQuery": {
+        "ko": "리버스 스노우 엔젤 자세",
+        "en": "reverse snow angel exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "plank",
+      "name": {
+        "ko": "팔꿈치 버티기",
+        "en": "Plank"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "팔꿈치를 어깨 아래 두고 머리부터 발끝까지 일직선으로 버틴다.",
+          "엉덩이가 처지면 허리가 아프니 무릎을 대고 버틴다."
+        ],
+        "en": [
+          "Set elbows under shoulders and hold a straight line from head to heels.",
+          "If hips sag the lower back can hurt, so drop to the knees."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "knee-plank",
+          "reason": {
+            "ko": "버티기가 힘들 때",
+            "en": "Holding is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "seconds",
+          "fixedSeconds": 30,
+          "conversion": "시간 동작으로 바꿀 때는 횟수와 관계없이 30초 버티기로 표시한다"
+        },
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "팔꿈치가 불편할 때",
+            "en": "Elbow discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "plank",
+      "demoQuery": {
+        "ko": "플랭크 자세",
+        "en": "plank proper form"
+      },
+      "measureUnit": "seconds"
+    },
+    {
+      "id": "knee-plank",
+      "name": {
+        "ko": "무릎 대고 버티기",
+        "en": "Knee Plank"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "무릎을 대고 팔꿈치를 어깨 아래 둔 채 버틴다.",
+          "엉덩이가 솟거나 허리가 처지지 않게 한다."
+        ],
+        "en": [
+          "Put knees down, set elbows under shoulders and hold.",
+          "Do not let hips pike up or the lower back sag."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "plank",
+          "reason": {
+            "ko": "더 어렵게 하고 싶을 때",
+            "en": "Want a harder option"
+          },
+          "repMultiplier": 1,
+          "unit": "seconds",
+          "fixedSeconds": 30,
+          "conversion": "시간 동작으로 바꿀 때는 횟수와 관계없이 30초 버티기로 표시한다"
+        },
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "팔꿈치가 불편할 때",
+            "en": "Elbow discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "plank",
+      "demoQuery": {
+        "ko": "무릎 플랭크 자세",
+        "en": "knee plank proper form"
+      },
+      "measureUnit": "seconds"
+    },
+    {
+      "id": "sit-up",
+      "name": {
+        "ko": "윗몸일으키기",
+        "en": "Sit-Up"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "누워 무릎을 세우고 배로 몸을 말아 일어나 앉는다.",
+          "손으로 목을 잡아당기지 말고 허리를 반동으로 젖히지 않는다."
+        ],
+        "en": [
+          "Lie down, bend knees and curl up to sitting using the abs.",
+          "Do not pull on the neck with the hands or swing the back for momentum."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "crunch",
+          "reason": {
+            "ko": "허리가 불편할 때",
+            "en": "Lower back discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "목이나 허리가 불편할 때",
+            "en": "Neck or back discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "sit-up",
+      "demoQuery": {
+        "ko": "싯업 자세",
+        "en": "sit up proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "crunch",
+      "name": {
+        "ko": "상체 말아 올리기",
+        "en": "Crunch"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "누워 무릎을 세우고 어깨만 바닥에서 살짝 말아 올린다.",
+          "목을 앞으로 당기지 말고 턱과 가슴 사이를 주먹 하나만큼 띄운다."
+        ],
+        "en": [
+          "Lie down, bend knees and curl only the shoulders off the floor.",
+          "Do not pull the neck forward; keep a fist of space between chin and chest."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "목이 불편할 때",
+            "en": "Neck discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "sit-up",
+          "reason": {
+            "ko": "더 크게 움직이고 싶을 때",
+            "en": "Want a bigger range"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "sit-up",
+      "demoQuery": {
+        "ko": "크런치 자세",
+        "en": "crunch proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dead-bug",
+      "name": {
+        "ko": "누워서 팔다리 뻗기",
+        "en": "Dead Bug"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "누워 팔을 위로 들고 무릎을 직각으로 든 뒤 반대 팔다리를 뻗는다.",
+          "허리가 바닥에서 뜨면 다리를 덜 뻗는다."
+        ],
+        "en": [
+          "Lie down, arms up and knees bent, then extend opposite arm and leg.",
+          "If the lower back lifts off the floor, extend the legs less."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "bird-dog",
+          "reason": {
+            "ko": "누운 자세가 불편할 때",
+            "en": "Lying on back is uncomfortable"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "crunch",
+          "reason": {
+            "ko": "팔다리 뻗기가 어려울 때",
+            "en": "Extending limbs is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "hollow-hold",
+      "demoQuery": {
+        "ko": "데드 버그 자세",
+        "en": "dead bug proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "bird-dog",
+      "name": {
+        "ko": "네발 팔다리 뻗기",
+        "en": "Bird Dog"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "네 발로 엎드려 반대 팔과 다리를 길게 뻗는다.",
+          "골반이 한쪽으로 돌아가거나 허리가 꺾이지 않게 한다."
+        ],
+        "en": [
+          "On all fours, extend opposite arm and leg long.",
+          "Keep hips from rotating and the lower back from arching."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "손목이 불편할 때",
+            "en": "Wrist discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman",
+          "reason": {
+            "ko": "버티기보다 들어 올리고 싶을 때",
+            "en": "Prefer lifting to holding"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "plank",
+      "demoQuery": {
+        "ko": "버드 독 자세",
+        "en": "bird dog proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "hollow-hold",
+      "name": {
+        "ko": "누워서 배 버티기",
+        "en": "Hollow Hold"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "누워 허리를 바닥에 붙이고 어깨와 다리를 들어 버틴다.",
+          "허리가 뜨면 무릎을 굽히거나 다리를 덜 내린다."
+        ],
+        "en": [
+          "Lie down, press the lower back into the floor and hold shoulders and legs lifted.",
+          "If the lower back lifts, bend the knees or raise the legs higher."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "버티기가 힘들 때",
+            "en": "Holding is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "crunch",
+          "reason": {
+            "ko": "허리가 뜨는 느낌이 들 때",
+            "en": "Lower back lifts off"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "hollow-hold",
+      "demoQuery": {
+        "ko": "할로우 홀드 자세",
+        "en": "hollow hold proper form"
+      },
+      "measureUnit": "seconds"
+    },
+    {
+      "id": "russian-twist",
+      "name": {
+        "ko": "앉아서 몸통 돌리기",
+        "en": "Russian Twist"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "앉아 무릎을 굽히고 상체를 살짝 뒤로 기울여 좌우로 돌린다.",
+          "허리를 둥글게 말지 말고 가슴을 편 채 돌린다."
+        ],
+        "en": [
+          "Sit, bend knees, lean back slightly and rotate side to side.",
+          "Do not round the lower back; rotate with the chest lifted."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "허리가 불편할 때",
+            "en": "Lower back discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "bicycle-crunch",
+          "reason": {
+            "ko": "앉은 자세가 불편할 때",
+            "en": "Seated position is uncomfortable"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "sit-up",
+      "demoQuery": {
+        "ko": "러시안 트위스트 자세",
+        "en": "russian twist proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "bicycle-crunch",
+      "name": {
+        "ko": "자전거 크런치",
+        "en": "Bicycle Crunch"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "누워 다리를 들고 반대쪽 팔꿈치와 무릎을 번갈아 가까이 한다.",
+          "목을 당기지 말고 몸통을 돌려 팔꿈치를 보낸다."
+        ],
+        "en": [
+          "Lie down, lift legs and bring opposite elbow and knee together, alternating.",
+          "Do not pull the neck; rotate the torso to bring the elbow across."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "목이 불편할 때",
+            "en": "Neck discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "crunch",
+          "reason": {
+            "ko": "속도가 부담될 때",
+            "en": "Pace feels too fast"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "sit-up",
+      "demoQuery": {
+        "ko": "바이시클 크런치 자세",
+        "en": "bicycle crunch proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "flutter-kick",
+      "name": {
+        "ko": "누워서 다리 차기",
+        "en": "Flutter Kick"
+      },
+      "category": "core",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "누워 다리를 곧게 펴고 바닥에서 살짝 들어 번갈아 찬다.",
+          "허리가 바닥에서 뜨면 다리를 더 높이 든다."
+        ],
+        "en": [
+          "Lie down, legs straight and slightly lifted, and kick alternately.",
+          "If the lower back lifts off the floor, raise the legs higher."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "허리가 불편할 때",
+            "en": "Lower back discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "hollow-hold",
+          "reason": {
+            "ko": "다리를 흔들기 힘들 때",
+            "en": "Kicking is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "seconds",
+          "fixedSeconds": 30,
+          "conversion": "시간 동작으로 바꿀 때는 횟수와 관계없이 30초 버티기로 표시한다"
+        }
+      ],
+      "svgId": "hollow-hold",
+      "demoQuery": {
+        "ko": "플러터 킥 자세",
+        "en": "flutter kicks proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "bear-crawl",
+      "name": {
+        "ko": "곰처럼 기기",
+        "en": "Bear Crawl"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "네 발로 엎드려 무릎을 바닥에서 살짝 띄우고 기어간다.",
+          "엉덩이가 높이 솟지 않게 하고 손목이 아프면 멈춘다."
+        ],
+        "en": [
+          "On all fours, lift knees slightly and crawl.",
+          "Keep hips low and stop if wrists hurt."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "slow-mountain-climber",
+          "reason": {
+            "ko": "공간이 좁을 때",
+            "en": "Limited space"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "bird-dog",
+          "reason": {
+            "ko": "손목이 불편할 때",
+            "en": "Wrist discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "mountain-climber",
+      "demoQuery": {
+        "ko": "베어 크롤 자세",
+        "en": "bear crawl proper form"
+      },
+      "measureUnit": "meters"
+    },
+    {
+      "id": "goblet-squat",
+      "name": {
+        "ko": "덤벨 안고 스쿼트",
+        "en": "Goblet Squat"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 가슴 앞에 안고 가슴을 세운 채 앉았다 일어난다.",
+          "덤벨이 몸을 앞으로 끌어당기지 않게 팔꿈치를 몸 가까이 둔다."
+        ],
+        "en": [
+          "Hold a dumbbell at the chest and squat with the chest tall.",
+          "Keep elbows close so the dumbbell does not pull you forward."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-squat",
+          "reason": {
+            "ko": "덤벨이 없고 백팩이 있을 때",
+            "en": "No dumbbell, backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "squat",
+      "demoQuery": {
+        "ko": "고블릿 스쿼트 자세",
+        "en": "goblet squat proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-thruster",
+      "name": {
+        "ko": "덤벨 쓰러스터",
+        "en": "Dumbbell Thruster"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 어깨 앞에 두고 앉았다가 일어서며 머리 위로 민다.",
+          "머리 위에서 허리가 뒤로 꺾이지 않게 배에 힘을 준다."
+        ],
+        "en": [
+          "Hold dumbbells at the shoulders, squat, then stand and press overhead.",
+          "Brace the abs so the lower back does not arch overhead."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-thruster",
+          "reason": {
+            "ko": "덤벨이 없고 백팩이 있을 때",
+            "en": "No dumbbell, backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "squat-to-overhead-reach",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "thruster",
+      "demoQuery": {
+        "ko": "덤벨 쓰러스터 자세",
+        "en": "dumbbell thruster proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "backpack-squat",
+      "name": {
+        "ko": "백팩 스쿼트",
+        "en": "Backpack Squat"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "backpack"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "책을 넣은 백팩을 가슴 앞에 안고 앉았다 일어난다.",
+          "가방이 흔들리지 않게 몸에 붙이고 무릎이 모이지 않게 한다."
+        ],
+        "en": [
+          "Hold a backpack loaded with books at the chest and squat.",
+          "Keep the bag close so it does not swing and keep knees from caving in."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "goblet-squat",
+          "reason": {
+            "ko": "덤벨이 있을 때",
+            "en": "Dumbbells available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "백팩이 없을 때",
+            "en": "No backpack"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "squat",
+      "demoQuery": {
+        "ko": "백팩 스쿼트 자세",
+        "en": "backpack squat exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "backpack-thruster",
+      "name": {
+        "ko": "백팩 쓰러스터",
+        "en": "Backpack Thruster"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "backpack"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "백팩을 가슴 앞에 안고 앉았다가 일어서며 머리 위로 민다.",
+          "가방 무게를 무리하게 올리지 말고 허리가 꺾이지 않게 한다."
+        ],
+        "en": [
+          "Hold a backpack at the chest, squat, then stand and press it overhead.",
+          "Do not overload the bag and keep the lower back from arching."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-thruster",
+          "reason": {
+            "ko": "덤벨이 있을 때",
+            "en": "Dumbbells available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "squat-to-overhead-reach",
+          "reason": {
+            "ko": "백팩이 없을 때",
+            "en": "No backpack"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "thruster",
+      "demoQuery": {
+        "ko": "백팩 쓰러스터 운동",
+        "en": "backpack thruster exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "squat-to-overhead-reach",
+      "name": {
+        "ko": "스쿼트하고 팔 뻗기",
+        "en": "Squat to Overhead Reach"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "팔을 앞으로 뻗고 앉았다가 일어서며 두 팔을 머리 위로 뻗는다.",
+          "팔을 들 때 어깨가 아프면 팔 높이를 낮춘다."
+        ],
+        "en": [
+          "Reach arms forward, squat, then stand and reach both arms overhead.",
+          "If shoulders hurt when raising arms, lower the arm height."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "팔 들기가 힘들 때",
+            "en": "Raising arms is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "backpack-thruster",
+          "reason": {
+            "ko": "무게를 더하고 싶을 때",
+            "en": "Want added load"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "thruster",
+      "demoQuery": {
+        "ko": "스쿼트 오버헤드 리치",
+        "en": "squat to overhead reach"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "barbell-thruster",
+      "name": {
+        "ko": "바벨 쓰러스터",
+        "en": "Barbell Thruster"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "barbell"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "바벨을 어깨 앞에 받치고 앉았다가 일어서며 머리 위로 민다.",
+          "허리가 꺾이지 않게 배를 단단히 잡고 무리한 무게는 쓰지 않는다."
+        ],
+        "en": [
+          "Rest the bar on the front shoulders, squat, then stand and press overhead.",
+          "Brace the abs so the lower back does not arch and do not use excessive weight."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-thruster",
+          "reason": {
+            "ko": "바벨이 없고 덤벨이 있을 때",
+            "en": "No barbell, dumbbells available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "backpack-thruster",
+          "reason": {
+            "ko": "덤벨도 없고 백팩이 있을 때",
+            "en": "No dumbbells, backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "squat-to-overhead-reach",
+          "reason": {
+            "ko": "장비 없이 집에서 할 때",
+            "en": "No equipment at home"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "thruster",
+      "demoQuery": {
+        "ko": "바벨 쓰러스터 자세",
+        "en": "barbell thruster proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-bent-over-row",
+      "name": {
+        "ko": "덤벨 숙여 당기기",
+        "en": "Dumbbell Bent-Over Row"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "엉덩이를 뒤로 빼고 등을 평평하게 숙인 뒤 덤벨을 옆구리로 당긴다.",
+          "등이 둥글게 말리거나 반동으로 당기지 않게 한다."
+        ],
+        "en": [
+          "Hinge at the hips with a flat back and row the dumbbells to the ribs.",
+          "Do not round the back or swing the weight up."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-row",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "덤벨이 없고 누워서 할 때",
+            "en": "No dumbbell, floor option"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "bent-over-row",
+      "demoQuery": {
+        "ko": "덤벨 벤트오버 로우 자세",
+        "en": "dumbbell bent over row form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "single-arm-dumbbell-row",
+      "name": {
+        "ko": "한 팔 덤벨 당기기",
+        "en": "Single-Arm Dumbbell Row"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "한 손과 무릎을 받치고 등을 평평하게 둔 채 덤벨을 당긴다.",
+          "몸을 비틀어 올리지 말고 팔꿈치로 당긴다."
+        ],
+        "en": [
+          "Support one hand and knee, keep the back flat and row the dumbbell.",
+          "Do not twist the body to lift; pull with the elbow."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-row",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "superman-row",
+          "reason": {
+            "ko": "덤벨이 없고 누워서 할 때",
+            "en": "No dumbbell, floor option"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "bent-over-row",
+      "demoQuery": {
+        "ko": "원암 덤벨 로우 자세",
+        "en": "single arm dumbbell row form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-deadlift",
+      "name": {
+        "ko": "덤벨 데드리프트",
+        "en": "Dumbbell Deadlift"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 허벅지 앞에 들고 엉덩이를 뒤로 빼며 숙였다 일어난다.",
+          "등이 둥글게 말리지 않게 펴고 무릎이 안쪽으로 모이지 않게 한다."
+        ],
+        "en": [
+          "Hold dumbbells at the thighs, hinge back at the hips and stand.",
+          "Keep the back flat and knees from caving inward."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-deadlift",
+          "reason": {
+            "ko": "덤벨이 없고 백팩이 있을 때",
+            "en": "No dumbbell, backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "deadlift",
+      "demoQuery": {
+        "ko": "덤벨 데드리프트 자세",
+        "en": "dumbbell deadlift proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "backpack-deadlift",
+      "name": {
+        "ko": "백팩 데드리프트",
+        "en": "Backpack Deadlift"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "backpack"
+      ],
+      "difficulty": "starter",
+      "cues": {
+        "ko": [
+          "백팩을 발 앞에 두고 엉덩이를 뒤로 빼며 들어 올린다.",
+          "허리를 굽혀 들지 말고 다리와 엉덩이로 일어난다."
+        ],
+        "en": [
+          "Set a backpack in front of the feet, hinge at the hips and lift.",
+          "Do not lift by bending the lower back; stand with legs and hips."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-deadlift",
+          "reason": {
+            "ko": "덤벨이 있을 때",
+            "en": "Dumbbells available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "백팩이 없을 때",
+            "en": "No backpack"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "deadlift",
+      "demoQuery": {
+        "ko": "백팩 데드리프트 운동",
+        "en": "backpack deadlift exercise"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-romanian-deadlift",
+      "name": {
+        "ko": "덤벨 다리 뒤로 숙이기",
+        "en": "Dumbbell Romanian Deadlift"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "무릎을 살짝 굽힌 채 엉덩이를 뒤로 밀며 덤벨을 내린다.",
+          "등이 말리기 전에 멈추고 허벅지 뒤가 당기는 만큼만 내린다."
+        ],
+        "en": [
+          "Keep knees slightly bent, push hips back and lower the dumbbells.",
+          "Stop before the back rounds and lower only until the hamstrings stretch."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "single-leg-deadlift",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "균형이 불안할 때",
+            "en": "Balance feels shaky"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "deadlift",
+      "demoQuery": {
+        "ko": "루마니안 데드리프트 자세",
+        "en": "dumbbell romanian deadlift form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "single-leg-deadlift",
+      "name": {
+        "ko": "한 발 서기 숙이기",
+        "en": "Single-Leg Deadlift"
+      },
+      "category": "gymnastics",
+      "equipment": [
+        "none"
+      ],
+      "difficulty": "bodyweight",
+      "cues": {
+        "ko": [
+          "한 발로 서서 엉덩이를 뒤로 빼며 상체를 숙인다.",
+          "균형이 흔들리면 벽이나 의자를 가볍게 짚는다."
+        ],
+        "en": [
+          "Stand on one leg, push hips back and lower the torso.",
+          "If balance wobbles, lightly touch a wall or chair."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "균형이 불안할 때",
+            "en": "Balance feels shaky"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "bird-dog",
+          "reason": {
+            "ko": "서서 하기 어려울 때",
+            "en": "Standing is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "deadlift",
+      "demoQuery": {
+        "ko": "싱글 레그 데드리프트 자세",
+        "en": "single leg deadlift proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-push-press",
+      "name": {
+        "ko": "덤벨 반동 밀기",
+        "en": "Dumbbell Push Press"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 어깨 앞에 두고 무릎을 살짝 굽혔다 펴며 머리 위로 민다.",
+          "허리를 뒤로 젖혀 밀지 않는다."
+        ],
+        "en": [
+          "Hold dumbbells at shoulders, dip the knees slightly and press overhead.",
+          "Do not lean back to press."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "pike-push-up",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "squat-to-overhead-reach",
+          "reason": {
+            "ko": "어깨 위로 미는 힘이 부족할 때",
+            "en": "Not enough pressing strength"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "overhead-press",
+      "demoQuery": {
+        "ko": "덤벨 푸시 프레스 자세",
+        "en": "dumbbell push press form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-strict-press",
+      "name": {
+        "ko": "덤벨 어깨 밀기",
+        "en": "Dumbbell Shoulder Press"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 어깨 높이에 두고 다리 반동 없이 머리 위로 민다.",
+          "허리가 꺾이면 무게를 줄이고 배에 힘을 준다."
+        ],
+        "en": [
+          "Hold dumbbells at shoulder height and press overhead without leg drive.",
+          "If the lower back arches, reduce the weight and brace the abs."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "pike-push-up",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "wall-push-up",
+          "reason": {
+            "ko": "머리 위로 들기가 힘들 때",
+            "en": "Overhead pressing is hard"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "overhead-press",
+      "demoQuery": {
+        "ko": "덤벨 숄더 프레스 자세",
+        "en": "dumbbell shoulder press form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-floor-press",
+      "name": {
+        "ko": "누워서 덤벨 밀기",
+        "en": "Dumbbell Floor Press"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "누워 무릎을 세우고 덤벨을 가슴 옆에서 위로 민다.",
+          "팔꿈치가 바닥에 닿을 때 쿵 떨어뜨리지 않는다."
+        ],
+        "en": [
+          "Lie down, bend knees and press dumbbells up from beside the chest.",
+          "Do not drop the elbows onto the floor."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "push-up",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "knee-push-up",
+          "reason": {
+            "ko": "덤벨이 없고 팔굽혀펴기가 힘들 때",
+            "en": "No dumbbell and push-ups are hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "push-up",
+      "demoQuery": {
+        "ko": "덤벨 플로어 프레스 자세",
+        "en": "dumbbell floor press form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-swing",
+      "name": {
+        "ko": "덤벨 흔들기",
+        "en": "Dumbbell Swing"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 두 손으로 잡고 엉덩이를 뒤로 뺐다가 앞으로 펴며 띄운다.",
+          "팔로 들어 올리지 말고 허리가 둥글게 말리지 않게 한다."
+        ],
+        "en": [
+          "Hold a dumbbell with both hands, hinge back and snap hips forward to float it.",
+          "Do not lift with the arms and keep the back from rounding."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-deadlift",
+          "reason": {
+            "ko": "덤벨이 없고 백팩이 있을 때",
+            "en": "No dumbbell, backpack available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "air-squat",
+          "reason": {
+            "ko": "덤벨이 없고 층간소음이 걱정될 때",
+            "en": "No dumbbell and worried about noise"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "swing",
+      "demoQuery": {
+        "ko": "덤벨 스윙 자세",
+        "en": "dumbbell swing proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-reverse-lunge",
+      "name": {
+        "ko": "덤벨 뒤로 런지",
+        "en": "Dumbbell Reverse Lunge"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 양손에 들고 한 발을 뒤로 빼며 내려간다.",
+          "덤벨을 흔들지 말고 앞무릎이 안쪽으로 꺾이지 않게 한다."
+        ],
+        "en": [
+          "Hold dumbbells at the sides and step back into a lunge.",
+          "Do not swing the dumbbells and keep the front knee from caving in."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "reverse-lunge",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "goblet-squat",
+          "reason": {
+            "ko": "런지 균형이 어려울 때",
+            "en": "Lunge balance is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "lunge",
+      "demoQuery": {
+        "ko": "덤벨 런지 자세",
+        "en": "dumbbell reverse lunge form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-step-up",
+      "name": {
+        "ko": "덤벨 계단 오르기",
+        "en": "Dumbbell Step-Up"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell",
+        "chair-or-step"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 들고 고정된 계단이나 의자 위에 올라선다.",
+          "바퀴 달린 의자는 쓰지 않고 뛰어내리지 않는다."
+        ],
+        "en": [
+          "Hold dumbbells and step onto a fixed step or chair.",
+          "Never use a chair with wheels and do not jump down."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "step-up",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "dumbbell-reverse-lunge",
+          "reason": {
+            "ko": "올라설 곳이 없을 때",
+            "en": "No step available"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "step-up",
+      "demoQuery": {
+        "ko": "덤벨 스텝업 자세",
+        "en": "dumbbell step up form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-snatch",
+      "name": {
+        "ko": "덤벨 머리 위로 들기",
+        "en": "Dumbbell Snatch"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "덤벨 하나를 발 사이에 두고 다리와 엉덩이로 당겨 머리 위로 올린다.",
+          "등이 말린 채 당기지 말고 머리 위에서 허리가 꺾이지 않게 한다."
+        ],
+        "en": [
+          "Place one dumbbell between the feet and drive with legs and hips to lift it overhead.",
+          "Do not pull with a rounded back and keep the lower back from arching overhead."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-swing",
+          "reason": {
+            "ko": "머리 위로 올리기가 어려울 때",
+            "en": "Overhead catch is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "dumbbell-thruster",
+          "reason": {
+            "ko": "한 번에 올리기가 어려울 때",
+            "en": "One-motion lift is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "swing",
+      "demoQuery": {
+        "ko": "덤벨 스내치 자세",
+        "en": "dumbbell snatch proper form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-hang-clean",
+      "name": {
+        "ko": "덤벨 어깨로 끌기",
+        "en": "Dumbbell Hang Clean"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "advanced",
+      "cues": {
+        "ko": [
+          "덤벨을 허벅지 앞에서 엉덩이를 펴며 끌어올려 어깨 앞에서 받는다.",
+          "손목을 꺾어 받지 말고 팔꿈치가 덤벨 아래로 들어가게 한다."
+        ],
+        "en": [
+          "Pull dumbbells from the thighs by extending the hips and catch at the shoulders.",
+          "Do not catch with bent wrists; get the elbows under the dumbbells."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "dumbbell-deadlift",
+          "reason": {
+            "ko": "받아내기가 어려울 때",
+            "en": "Catching is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "dumbbell-thruster",
+          "reason": {
+            "ko": "어깨 앞에서 받기가 어려울 때",
+            "en": "Catch at shoulders is hard"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "deadlift",
+      "demoQuery": {
+        "ko": "덤벨 행 클린 자세",
+        "en": "dumbbell hang clean form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "farmer-carry",
+      "name": {
+        "ko": "덤벨 들고 걷기",
+        "en": "Farmer Carry"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 양손에 들고 가슴을 편 채 짧고 안정된 걸음으로 걷는다.",
+          "어깨가 앞으로 말리거나 몸이 한쪽으로 기울지 않게 한다."
+        ],
+        "en": [
+          "Hold dumbbells at the sides and walk with short, steady steps, chest tall.",
+          "Keep shoulders from rolling forward and the body from leaning to one side."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "backpack-squat",
+          "reason": {
+            "ko": "걸을 공간이 없을 때",
+            "en": "No space to walk"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "march-in-place",
+          "reason": {
+            "ko": "덤벨이 없고 제자리에서 할 때",
+            "en": "No dumbbell, march in place"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "deadlift",
+      "demoQuery": {
+        "ko": "파머 캐리 자세",
+        "en": "farmer carry proper form"
+      },
+      "measureUnit": "meters"
+    },
+    {
+      "id": "dumbbell-russian-twist",
+      "name": {
+        "ko": "덤벨 몸통 돌리기",
+        "en": "Dumbbell Russian Twist"
+      },
+      "category": "core",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "덤벨을 가슴 앞에 들고 상체를 뒤로 기울여 좌우로 돌린다.",
+          "허리를 둥글게 말지 말고 팔이 아닌 몸통으로 돌린다."
+        ],
+        "en": [
+          "Hold a dumbbell at the chest, lean back and rotate side to side.",
+          "Do not round the lower back; rotate with the torso, not the arms."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "russian-twist",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "dead-bug",
+          "reason": {
+            "ko": "허리가 불편할 때",
+            "en": "Lower back discomfort"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "sit-up",
+      "demoQuery": {
+        "ko": "덤벨 러시안 트위스트",
+        "en": "dumbbell russian twist form"
+      },
+      "measureUnit": "reps"
+    },
+    {
+      "id": "dumbbell-glute-bridge",
+      "name": {
+        "ko": "덤벨 엉덩이 들기",
+        "en": "Dumbbell Glute Bridge"
+      },
+      "category": "weightlifting",
+      "equipment": [
+        "dumbbell"
+      ],
+      "difficulty": "dumbbell",
+      "cues": {
+        "ko": [
+          "누워 무릎을 세우고 덤벨을 골반 위에 올린 채 엉덩이를 든다.",
+          "덤벨이 굴러떨어지지 않게 손으로 잡고 허리를 꺾지 않는다."
+        ],
+        "en": [
+          "Lie down, bend knees, rest a dumbbell on the hips and lift.",
+          "Hold the dumbbell so it does not roll off and do not arch the lower back."
+        ]
+      },
+      "swaps": [
+        {
+          "targetId": "glute-bridge",
+          "reason": {
+            "ko": "덤벨이 없을 때",
+            "en": "No dumbbell"
+          },
+          "repMultiplier": 1.5,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        },
+        {
+          "targetId": "single-leg-deadlift",
+          "reason": {
+            "ko": "누운 자세가 불편할 때",
+            "en": "Lying down is uncomfortable"
+          },
+          "repMultiplier": 1,
+          "unit": "reps",
+          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
+        }
+      ],
+      "svgId": "glute-bridge",
+      "demoQuery": {
+        "ko": "덤벨 글루트 브리지",
+        "en": "dumbbell glute bridge form"
+      },
+      "measureUnit": "reps"
+    }
+  ],
+  "notes": {
+    "ko": "자세 큐 1줄은 핵심 자세, 2줄은 흔한 실수와 부상 방지. 수건 문 당기기는 문손잡이 낙상 위험으로 대안 목록에서 제외하고 생수병 백팩 로우와 엎드려 당기기를 우선한다."
+  }
+}

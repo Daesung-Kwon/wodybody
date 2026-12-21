@@ -9,7 +9,11 @@ export type WbEventName =
     | 'start_today_wod'
     | 'fakedoor_click'
     | 'workout_complete'
-    | 'crew_room_open';
+    | 'crew_room_open'
+    | 'track_switch'
+    | 'movement_row_tap'
+    | 'movement_swap'
+    | 'lang_switch';
 
 export type FakeDoorPlan = 'standard' | 'ai_pt';
 
@@ -23,6 +27,10 @@ const ALLOWED: ReadonlySet<string> = new Set([
     'fakedoor_click',
     'workout_complete',
     'crew_room_open',
+    'track_switch',
+    'movement_row_tap',
+    'movement_swap',
+    'lang_switch',
 ]);
 
 const PII_KEYS = ['email', 'ip', 'user_id', 'userId', 'name', 'phone'];

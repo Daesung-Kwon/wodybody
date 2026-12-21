@@ -1,0 +1,4025 @@
+{
+  "version": "1.1",
+  "days": 30,
+  "tracks": [
+    "starter",
+    "bodyweight",
+    "dumbbell"
+  ],
+  "assignment": "매일 06:00 KST 기준 dayIndex = ((날짜 - 시작일) mod 30) + 1",
+  "wods": [
+    {
+      "dayIndex": 1,
+      "track": "starter",
+      "title": {
+        "ko": "첫날 스쿼트와 당기기",
+        "en": "Day One Squat and Pull"
+      },
+      "format": "for_time",
+      "durationMinutes": 10,
+      "metaLine": {
+        "ko": "4라운드를 10분 안에 차분하게 끝내기",
+        "en": "Finish 4 rounds at a steady pace, 10 min cap"
+      },
+      "stimulus": {
+        "ko": "처음이라면 대화할 수 있는 속도로 완주하기",
+        "en": "If new, finish at a pace where you can still talk"
+      },
+      "movements": [
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ],
+      "rounds": 4
+    },
+    {
+      "dayIndex": 1,
+      "track": "bodyweight",
+      "title": {
+        "ko": "첫날 점프와 당기기",
+        "en": "Day One Jump and Pull"
+      },
+      "format": "for_time",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "10라운드를 16분 안에 최대한 빨리 끝내기",
+        "en": "Finish 10 rounds as fast as possible, 16 min cap"
+      },
+      "stimulus": {
+        "ko": "10라운드 동안 동작 전환을 빠르게",
+        "en": "Move fast between movements across 10 rounds"
+      },
+      "movements": [
+        {
+          "movementId": "jumping-jack",
+          "reps": {
+            "ko": "50회",
+            "en": "50 reps"
+          }
+        },
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 1,
+      "track": "dumbbell",
+      "title": {
+        "ko": "첫날 점프와 당기기",
+        "en": "Day One Jump and Pull"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "10라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 10 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "10라운드 동안 동작 전환을 빠르게",
+        "en": "Move fast between movements across 10 rounds"
+      },
+      "movements": [
+        {
+          "movementId": "high-knees",
+          "reps": {
+            "ko": "50회",
+            "en": "50 reps"
+          }
+        },
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 2,
+      "track": "starter",
+      "title": {
+        "ko": "스쿼트와 밀기",
+        "en": "Squat and Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "dead-bug",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 2,
+      "track": "bodyweight",
+      "title": {
+        "ko": "스쿼트와 밀기",
+        "en": "Squat and Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "15분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 15 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 2,
+      "track": "dumbbell",
+      "title": {
+        "ko": "스쿼트와 밀기",
+        "en": "Squat and Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 16 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "goblet-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-floor-press",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 3,
+      "track": "starter",
+      "title": {
+        "ko": "매분 엔진",
+        "en": "Every Minute Engine"
+      },
+      "format": "emom",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 12 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        },
+        {
+          "movementId": "knee-plank",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 3,
+      "track": "bodyweight",
+      "title": {
+        "ko": "매분 엔진",
+        "en": "Every Minute Engine"
+      },
+      "format": "emom",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 16 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "jump-lunge",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "plank",
+          "reps": {
+            "ko": "30초",
+            "en": "30 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 3,
+      "track": "dumbbell",
+      "title": {
+        "ko": "매분 엔진",
+        "en": "Every Minute Engine"
+      },
+      "format": "emom",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 16 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-swing",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-reverse-lunge",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "plank",
+          "reps": {
+            "ko": "30초",
+            "en": "30 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 4,
+      "track": "starter",
+      "title": {
+        "ko": "당기기와 코어",
+        "en": "Pull and Core"
+      },
+      "format": "for_time",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "5라운드를 12분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 12 min cap"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "march-in-place",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 4,
+      "track": "bodyweight",
+      "title": {
+        "ko": "당기기와 코어",
+        "en": "Pull and Core"
+      },
+      "format": "for_time",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "5라운드를 16분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 16 min cap"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "hollow-hold",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 4,
+      "track": "dumbbell",
+      "title": {
+        "ko": "당기기와 코어",
+        "en": "Pull and Core"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "5라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "single-arm-dumbbell-row",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "dumbbell-deadlift",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "hollow-hold",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 5,
+      "track": "starter",
+      "title": {
+        "ko": "전신 버피 믹스",
+        "en": "Full Body Burpee Mix"
+      },
+      "format": "amrap",
+      "durationMinutes": 10,
+      "metaLine": {
+        "ko": "10분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 10 min"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "step-back-burpee",
+          "reps": {
+            "ko": "6회",
+            "en": "6 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 5,
+      "track": "bodyweight",
+      "title": {
+        "ko": "전신 버피 믹스",
+        "en": "Full Body Burpee Mix"
+      },
+      "format": "amrap",
+      "durationMinutes": 14,
+      "metaLine": {
+        "ko": "14분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 14 min"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 5,
+      "track": "dumbbell",
+      "title": {
+        "ko": "전신 버피 믹스",
+        "en": "Full Body Burpee Mix"
+      },
+      "format": "amrap",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "15분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 15 min"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-thruster",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 6,
+      "track": "starter",
+      "title": {
+        "ko": "타바타 하체",
+        "en": "Leg Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "forward-lunge",
+          "reps": {
+            "ko": "20초 동안 좌우 번갈아",
+            "en": "Alternate sides for 20 sec"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "calf-raise",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 6,
+      "track": "bodyweight",
+      "title": {
+        "ko": "타바타 하체",
+        "en": "Leg Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "jump-lunge",
+          "reps": {
+            "ko": "20초 동안 좌우 번갈아",
+            "en": "Alternate sides for 20 sec"
+          }
+        },
+        {
+          "movementId": "wall-sit",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "skater-hop",
+          "reps": {
+            "ko": "20초 동안 좌우 번갈아",
+            "en": "Alternate sides for 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 6,
+      "track": "dumbbell",
+      "title": {
+        "ko": "타바타 하체",
+        "en": "Leg Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "goblet-squat",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "dumbbell-reverse-lunge",
+          "reps": {
+            "ko": "20초 동안 좌우 번갈아",
+            "en": "Alternate sides for 20 sec"
+          }
+        },
+        {
+          "movementId": "dumbbell-glute-bridge",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "dumbbell-romanian-deadlift",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 7,
+      "track": "starter",
+      "title": {
+        "ko": "가벼운 회복 흐름",
+        "en": "Easy Recovery"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "march-in-place",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "bird-dog",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "wall-push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 7,
+      "track": "bodyweight",
+      "title": {
+        "ko": "가벼운 회복 흐름",
+        "en": "Easy Recovery"
+      },
+      "format": "amrap",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "15분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 15 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "bird-dog",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "single-leg-deadlift",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 7,
+      "track": "dumbbell",
+      "title": {
+        "ko": "가벼운 회복 흐름",
+        "en": "Easy Recovery"
+      },
+      "format": "amrap",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "15분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 15 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "farmer-carry",
+          "reps": {
+            "ko": "20미터",
+            "en": "20 m"
+          }
+        },
+        {
+          "movementId": "bird-dog",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "dumbbell-floor-press",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-romanian-deadlift",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 8,
+      "track": "starter",
+      "title": {
+        "ko": "하체 사다리",
+        "en": "Leg Ladder"
+      },
+      "format": "for_time",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "4라운드를 12분 안에 최대한 빨리 끝내기",
+        "en": "Finish 4 rounds as fast as possible, 12 min cap"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "march-in-place",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 8,
+      "track": "bodyweight",
+      "title": {
+        "ko": "하체 사다리",
+        "en": "Leg Ladder"
+      },
+      "format": "for_time",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "4라운드를 16분 안에 최대한 빨리 끝내기",
+        "en": "Finish 4 rounds as fast as possible, 16 min cap"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "jump-lunge",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "high-knees",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 8,
+      "track": "dumbbell",
+      "title": {
+        "ko": "하체 사다리",
+        "en": "Leg Ladder"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "4라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 4 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-thruster",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-reverse-lunge",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "dumbbell-step-up",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "high-knees",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 9,
+      "track": "starter",
+      "title": {
+        "ko": "밀기와 버티기",
+        "en": "Push and Hold"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "knee-plank",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 9,
+      "track": "bodyweight",
+      "title": {
+        "ko": "밀기와 버티기",
+        "en": "Push and Hold"
+      },
+      "format": "amrap",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 16 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "pike-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "plank",
+          "reps": {
+            "ko": "30초",
+            "en": "30 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 9,
+      "track": "dumbbell",
+      "title": {
+        "ko": "밀기와 버티기",
+        "en": "Push and Hold"
+      },
+      "format": "amrap",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 16 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-floor-press",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-strict-press",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "shoulder-tap",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 10,
+      "track": "starter",
+      "title": {
+        "ko": "당기기 매분",
+        "en": "Pull Every Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 12 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 10,
+      "track": "bodyweight",
+      "title": {
+        "ko": "당기기 매분",
+        "en": "Pull Every Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "15분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 15 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 10,
+      "track": "dumbbell",
+      "title": {
+        "ko": "당기기 매분",
+        "en": "Pull Every Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 16 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-swing",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 11,
+      "track": "starter",
+      "title": {
+        "ko": "코어 체인",
+        "en": "Core Chain"
+      },
+      "format": "for_time",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "5라운드를 12분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 12 min cap"
+      },
+      "stimulus": {
+        "ko": "허리가 꺾이지 않게 배에 힘 주기",
+        "en": "Brace your abs and keep the lower back neutral"
+      },
+      "movements": [
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 11,
+      "track": "bodyweight",
+      "title": {
+        "ko": "코어 체인",
+        "en": "Core Chain"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "6라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 6 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "허리가 꺾이지 않게 배에 힘 주기",
+        "en": "Brace your abs and keep the lower back neutral"
+      },
+      "movements": [
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "bicycle-crunch",
+          "reps": {
+            "ko": "총 24회 좌우 각 12회",
+            "en": "24 total 12 each side"
+          }
+        },
+        {
+          "movementId": "hollow-hold",
+          "reps": {
+            "ko": "25초",
+            "en": "25 sec"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "6회",
+            "en": "6 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 11,
+      "track": "dumbbell",
+      "title": {
+        "ko": "코어 체인",
+        "en": "Core Chain"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "6라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 6 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "허리가 꺾이지 않게 배에 힘 주기",
+        "en": "Brace your abs and keep the lower back neutral"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-russian-twist",
+          "reps": {
+            "ko": "총 24회 좌우 각 12회",
+            "en": "24 total 12 each side"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "hollow-hold",
+          "reps": {
+            "ko": "25초",
+            "en": "25 sec"
+          }
+        },
+        {
+          "movementId": "dumbbell-deadlift",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 12,
+      "track": "starter",
+      "title": {
+        "ko": "걷기와 밀기",
+        "en": "Step and Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "매 반복 폭발적으로, 착지는 조용하게",
+        "en": "Explode on every rep and land quietly"
+      },
+      "movements": [
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 12,
+      "track": "bodyweight",
+      "title": {
+        "ko": "점프와 밀기",
+        "en": "Jump and Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 16 min"
+      },
+      "stimulus": {
+        "ko": "매 반복 폭발적으로, 착지는 조용하게",
+        "en": "Explode on every rep and land quietly"
+      },
+      "movements": [
+        {
+          "movementId": "skater-hop",
+          "reps": {
+            "ko": "총 24회 좌우 각 12회",
+            "en": "24 total 12 each side"
+          }
+        },
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 12,
+      "track": "dumbbell",
+      "title": {
+        "ko": "점프와 밀기",
+        "en": "Jump and Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "매 반복 폭발적으로, 착지는 조용하게",
+        "en": "Explode on every rep and land quietly"
+      },
+      "movements": [
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-push-press",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 13,
+      "track": "starter",
+      "title": {
+        "ko": "긴 호흡 칩퍼",
+        "en": "Long Chipper"
+      },
+      "format": "for_time",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "3라운드를 15분 안에 최대한 빨리 끝내기",
+        "en": "Finish 3 rounds as fast as possible, 15 min cap"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 13,
+      "track": "bodyweight",
+      "title": {
+        "ko": "긴 호흡 칩퍼",
+        "en": "Long Chipper"
+      },
+      "format": "for_time",
+      "durationMinutes": 20,
+      "metaLine": {
+        "ko": "3라운드를 20분 안에 최대한 빨리 끝내기",
+        "en": "Finish 3 rounds as fast as possible, 20 min cap"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "jumping-jack",
+          "reps": {
+            "ko": "60회",
+            "en": "60 reps"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 13,
+      "track": "dumbbell",
+      "title": {
+        "ko": "긴 호흡 칩퍼",
+        "en": "Long Chipper"
+      },
+      "format": "for_time",
+      "durationMinutes": 20,
+      "metaLine": {
+        "ko": "3라운드를 20분 안에 최대한 빨리 끝내기",
+        "en": "Finish 3 rounds as fast as possible, 20 min cap"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "high-knees",
+          "reps": {
+            "ko": "60회",
+            "en": "60 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-thruster",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-deadlift",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 14,
+      "track": "starter",
+      "title": {
+        "ko": "회복 코어",
+        "en": "Core Recovery"
+      },
+      "format": "amrap",
+      "durationMinutes": 10,
+      "metaLine": {
+        "ko": "10분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 10 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "dead-bug",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "wall-push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 14,
+      "track": "bodyweight",
+      "title": {
+        "ko": "회복 코어",
+        "en": "Core Recovery"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "dead-bug",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "side-step",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 14,
+      "track": "dumbbell",
+      "title": {
+        "ko": "회복 코어",
+        "en": "Core Recovery"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-glute-bridge",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dead-bug",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "farmer-carry",
+          "reps": {
+            "ko": "20미터",
+            "en": "20 m"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 15,
+      "track": "starter",
+      "title": {
+        "ko": "매분 쓰러스터",
+        "en": "Thruster Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 12 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "squat-to-overhead-reach",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "step-back-burpee",
+          "reps": {
+            "ko": "5회",
+            "en": "5 reps"
+          }
+        },
+        {
+          "movementId": "knee-plank",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 15,
+      "track": "bodyweight",
+      "title": {
+        "ko": "매분 쓰러스터",
+        "en": "Thruster Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 16 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "squat-to-overhead-reach",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "24회",
+            "en": "24 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 15,
+      "track": "dumbbell",
+      "title": {
+        "ko": "매분 쓰러스터",
+        "en": "Thruster Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 18 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-thruster",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 16,
+      "track": "starter",
+      "title": {
+        "ko": "상체 밀기 세트",
+        "en": "Upper Body Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dead-bug",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 16,
+      "track": "bodyweight",
+      "title": {
+        "ko": "상체 밀기 세트",
+        "en": "Upper Body Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 16 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "shoulder-tap",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 16,
+      "track": "dumbbell",
+      "title": {
+        "ko": "상체 밀기 세트",
+        "en": "Upper Body Push"
+      },
+      "format": "amrap",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 16 min"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-floor-press",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-strict-press",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 17,
+      "track": "starter",
+      "title": {
+        "ko": "옆구리와 유산소",
+        "en": "Lateral Cardio"
+      },
+      "format": "for_time",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "5라운드를 12분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 12 min cap"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        },
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "crunch",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 17,
+      "track": "bodyweight",
+      "title": {
+        "ko": "옆구리와 유산소",
+        "en": "Lateral Cardio"
+      },
+      "format": "for_time",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "5라운드를 16분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 16 min cap"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "skater-hop",
+          "reps": {
+            "ko": "총 30회 좌우 각 15회",
+            "en": "30 total 15 each side"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "russian-twist",
+          "reps": {
+            "ko": "총 30회 좌우 각 15회",
+            "en": "30 total 15 each side"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 17,
+      "track": "dumbbell",
+      "title": {
+        "ko": "옆구리와 유산소",
+        "en": "Lateral Cardio"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "5라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "skater-hop",
+          "reps": {
+            "ko": "총 30회 좌우 각 15회",
+            "en": "30 total 15 each side"
+          }
+        },
+        {
+          "movementId": "dumbbell-swing",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-russian-twist",
+          "reps": {
+            "ko": "총 30회 좌우 각 15회",
+            "en": "30 total 15 each side"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 18,
+      "track": "starter",
+      "title": {
+        "ko": "힌지와 당기기",
+        "en": "Hinge and Pull"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "march-in-place",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 18,
+      "track": "bodyweight",
+      "title": {
+        "ko": "힌지와 당기기",
+        "en": "Hinge and Pull"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "single-leg-deadlift",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "jumping-jack",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 18,
+      "track": "dumbbell",
+      "title": {
+        "ko": "힌지와 당기기",
+        "en": "Hinge and Pull"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "등으로 당기고 어깨는 귀에서 멀리",
+        "en": "Pull with your back, shoulders away from ears"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-romanian-deadlift",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-swing",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "jumping-jack",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 19,
+      "track": "starter",
+      "title": {
+        "ko": "타바타 전신",
+        "en": "Full Body Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 19,
+      "track": "bodyweight",
+      "title": {
+        "ko": "타바타 전신",
+        "en": "Full Body Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 19,
+      "track": "dumbbell",
+      "title": {
+        "ko": "타바타 전신",
+        "en": "Full Body Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-thruster",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "dumbbell-swing",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 20,
+      "track": "starter",
+      "title": {
+        "ko": "가벼운 하체 흐름",
+        "en": "Easy Legs"
+      },
+      "format": "amrap",
+      "durationMinutes": 10,
+      "metaLine": {
+        "ko": "10분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 10 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "calf-raise",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "wall-push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 20,
+      "track": "bodyweight",
+      "title": {
+        "ko": "가벼운 하체 흐름",
+        "en": "Easy Legs"
+      },
+      "format": "amrap",
+      "durationMinutes": 14,
+      "metaLine": {
+        "ko": "14분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 14 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "calf-raise",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 20,
+      "track": "dumbbell",
+      "title": {
+        "ko": "가벼운 하체 흐름",
+        "en": "Easy Legs"
+      },
+      "format": "amrap",
+      "durationMinutes": 14,
+      "metaLine": {
+        "ko": "14분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 14 min"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "goblet-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-reverse-lunge",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "calf-raise",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 21,
+      "track": "starter",
+      "title": {
+        "ko": "런지와 코어",
+        "en": "Lunge and Core"
+      },
+      "format": "for_time",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "5라운드를 12분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 12 min cap"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "forward-lunge",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 21,
+      "track": "bodyweight",
+      "title": {
+        "ko": "런지와 코어",
+        "en": "Lunge and Core"
+      },
+      "format": "for_time",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "5라운드를 16분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 16 min cap"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "jump-lunge",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "flutter-kick",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "jumping-jack",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 21,
+      "track": "dumbbell",
+      "title": {
+        "ko": "런지와 코어",
+        "en": "Lunge and Core"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "5라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "하체에 불이 붙어도 깊이는 그대로",
+        "en": "Keep full depth even when legs burn"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-reverse-lunge",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "dumbbell-russian-twist",
+          "reps": {
+            "ko": "총 24회 좌우 각 12회",
+            "en": "24 total 12 each side"
+          }
+        },
+        {
+          "movementId": "flutter-kick",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "jumping-jack",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 22,
+      "track": "starter",
+      "title": {
+        "ko": "매분 상체",
+        "en": "Upper Body Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 12 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "plank",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 22,
+      "track": "bodyweight",
+      "title": {
+        "ko": "매분 상체",
+        "en": "Upper Body Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 16 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "pike-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "shoulder-tap",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 22,
+      "track": "dumbbell",
+      "title": {
+        "ko": "매분 상체",
+        "en": "Upper Body Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 16 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-push-press",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "single-arm-dumbbell-row",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "shoulder-tap",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 23,
+      "track": "starter",
+      "title": {
+        "ko": "버피와 당기기",
+        "en": "Burpee and Pull"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "step-back-burpee",
+          "reps": {
+            "ko": "5회",
+            "en": "5 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 23,
+      "track": "bodyweight",
+      "title": {
+        "ko": "버피와 당기기",
+        "en": "Burpee and Pull"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 23,
+      "track": "dumbbell",
+      "title": {
+        "ko": "버피와 당기기",
+        "en": "Burpee and Pull"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-deadlift",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 24,
+      "track": "starter",
+      "title": {
+        "ko": "긴 코어 지구력",
+        "en": "Core Endurance"
+      },
+      "format": "for_time",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "4라운드를 15분 안에 최대한 빨리 끝내기",
+        "en": "Finish 4 rounds as fast as possible, 15 min cap"
+      },
+      "stimulus": {
+        "ko": "허리가 꺾이지 않게 배에 힘 주기",
+        "en": "Brace your abs and keep the lower back neutral"
+      },
+      "movements": [
+        {
+          "movementId": "plank",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        },
+        {
+          "movementId": "wall-push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "march-in-place",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 24,
+      "track": "bodyweight",
+      "title": {
+        "ko": "긴 코어 지구력",
+        "en": "Core Endurance"
+      },
+      "format": "for_time",
+      "durationMinutes": 20,
+      "metaLine": {
+        "ko": "4라운드를 20분 안에 최대한 빨리 끝내기",
+        "en": "Finish 4 rounds as fast as possible, 20 min cap"
+      },
+      "stimulus": {
+        "ko": "허리가 꺾이지 않게 배에 힘 주기",
+        "en": "Brace your abs and keep the lower back neutral"
+      },
+      "movements": [
+        {
+          "movementId": "hollow-hold",
+          "reps": {
+            "ko": "30초",
+            "en": "30 sec"
+          }
+        },
+        {
+          "movementId": "bear-crawl",
+          "reps": {
+            "ko": "10미터",
+            "en": "10 m"
+          }
+        },
+        {
+          "movementId": "bicycle-crunch",
+          "reps": {
+            "ko": "총 30회 좌우 각 15회",
+            "en": "30 total 15 each side"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 24,
+      "track": "dumbbell",
+      "title": {
+        "ko": "긴 코어 지구력",
+        "en": "Core Endurance"
+      },
+      "format": "for_time",
+      "durationMinutes": 20,
+      "metaLine": {
+        "ko": "4라운드를 20분 안에 최대한 빨리 끝내기",
+        "en": "Finish 4 rounds as fast as possible, 20 min cap"
+      },
+      "stimulus": {
+        "ko": "허리가 꺾이지 않게 배에 힘 주기",
+        "en": "Brace your abs and keep the lower back neutral"
+      },
+      "movements": [
+        {
+          "movementId": "farmer-carry",
+          "reps": {
+            "ko": "30미터",
+            "en": "30 m"
+          }
+        },
+        {
+          "movementId": "dumbbell-russian-twist",
+          "reps": {
+            "ko": "총 30회 좌우 각 15회",
+            "en": "30 total 15 each side"
+          }
+        },
+        {
+          "movementId": "hollow-hold",
+          "reps": {
+            "ko": "30초",
+            "en": "30 sec"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 25,
+      "track": "starter",
+      "title": {
+        "ko": "스쿼트와 밀기 믹스",
+        "en": "Squat and Push Mix"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "매 반복 폭발적으로, 착지는 조용하게",
+        "en": "Explode on every rep and land quietly"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "march-in-place",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 25,
+      "track": "bodyweight",
+      "title": {
+        "ko": "점프 스쿼트 믹스",
+        "en": "Jump Squat Mix"
+      },
+      "format": "amrap",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "16분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 16 min"
+      },
+      "stimulus": {
+        "ko": "매 반복 폭발적으로, 착지는 조용하게",
+        "en": "Explode on every rep and land quietly"
+      },
+      "movements": [
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "high-knees",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 25,
+      "track": "dumbbell",
+      "title": {
+        "ko": "점프 스쿼트 믹스",
+        "en": "Jump Squat Mix"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "매 반복 폭발적으로, 착지는 조용하게",
+        "en": "Explode on every rep and land quietly"
+      },
+      "movements": [
+        {
+          "movementId": "goblet-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-step-up",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        },
+        {
+          "movementId": "dumbbell-push-press",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "high-knees",
+          "reps": {
+            "ko": "40회",
+            "en": "40 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 26,
+      "track": "starter",
+      "title": {
+        "ko": "매분 회복",
+        "en": "Recovery Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 12 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "march-in-place",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "wall-sit",
+          "reps": {
+            "ko": "20초",
+            "en": "20 sec"
+          }
+        },
+        {
+          "movementId": "bird-dog",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 26,
+      "track": "bodyweight",
+      "title": {
+        "ko": "매분 회복",
+        "en": "Recovery Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "15분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 15 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "wall-sit",
+          "reps": {
+            "ko": "30초",
+            "en": "30 sec"
+          }
+        },
+        {
+          "movementId": "bird-dog",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 26,
+      "track": "dumbbell",
+      "title": {
+        "ko": "매분 회복",
+        "en": "Recovery Minute"
+      },
+      "format": "emom",
+      "durationMinutes": 15,
+      "metaLine": {
+        "ko": "15분 동안 매분 시작할 때 아래 동작을 하고 남은 시간에 쉬기",
+        "en": "Every minute for 15 min, do the movements and rest the remainder"
+      },
+      "stimulus": {
+        "ko": "무리하지 말고 동작 품질에 집중",
+        "en": "Do not rush, focus on movement quality"
+      },
+      "movements": [
+        {
+          "movementId": "farmer-carry",
+          "reps": {
+            "ko": "20미터",
+            "en": "20 m"
+          }
+        },
+        {
+          "movementId": "goblet-squat",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "reverse-lunge",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        },
+        {
+          "movementId": "bird-dog",
+          "reps": {
+            "ko": "총 16회 좌우 각 8회",
+            "en": "16 total 8 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 27,
+      "track": "starter",
+      "title": {
+        "ko": "스쿼트와 당기기",
+        "en": "Squat and Pull"
+      },
+      "format": "for_time",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "5라운드를 12분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 12 min cap"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "glute-bridge",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 27,
+      "track": "bodyweight",
+      "title": {
+        "ko": "스쿼트와 당기기",
+        "en": "Squat and Pull"
+      },
+      "format": "for_time",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "6라운드를 16분 안에 최대한 빨리 끝내기",
+        "en": "Finish 6 rounds as fast as possible, 16 min cap"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 27,
+      "track": "dumbbell",
+      "title": {
+        "ko": "스쿼트와 당기기",
+        "en": "Squat and Pull"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "6라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 6 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "꾸준한 호흡으로 끊지 않고 이어가기",
+        "en": "Keep a steady pace without long breaks"
+      },
+      "movements": [
+        {
+          "movementId": "goblet-squat",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-romanian-deadlift",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 28,
+      "track": "starter",
+      "title": {
+        "ko": "유산소 엔진",
+        "en": "Cardio Engine"
+      },
+      "format": "amrap",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "12분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 12 min"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "step-jack",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 28,
+      "track": "bodyweight",
+      "title": {
+        "ko": "유산소 엔진",
+        "en": "Cardio Engine"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "jumping-jack",
+          "reps": {
+            "ko": "50회",
+            "en": "50 reps"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "skater-hop",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 28,
+      "track": "dumbbell",
+      "title": {
+        "ko": "유산소 엔진",
+        "en": "Cardio Engine"
+      },
+      "format": "amrap",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "18분 동안 아래 동작을 최대한 많이 반복",
+        "en": "As many rounds as possible in 18 min"
+      },
+      "stimulus": {
+        "ko": "숨이 차도 일정한 리듬 유지하기",
+        "en": "Stay rhythmic even as breathing gets heavy"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-swing",
+          "reps": {
+            "ko": "20회",
+            "en": "20 reps"
+          }
+        },
+        {
+          "movementId": "mountain-climber",
+          "reps": {
+            "ko": "30회",
+            "en": "30 reps"
+          }
+        },
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "8회",
+            "en": "8 reps"
+          }
+        },
+        {
+          "movementId": "skater-hop",
+          "reps": {
+            "ko": "총 20회 좌우 각 10회",
+            "en": "20 total 10 each side"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 29,
+      "track": "starter",
+      "title": {
+        "ko": "타바타 상체와 코어",
+        "en": "Upper Body and Core Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "knee-push-up",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "superman",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "crunch",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 29,
+      "track": "bodyweight",
+      "title": {
+        "ko": "타바타 상체와 코어",
+        "en": "Upper Body and Core Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "pike-push-up",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "russian-twist",
+          "reps": {
+            "ko": "20초 동안 좌우 번갈아",
+            "en": "Alternate sides for 20 sec"
+          }
+        },
+        {
+          "movementId": "shoulder-tap",
+          "reps": {
+            "ko": "20초 동안 좌우 번갈아",
+            "en": "Alternate sides for 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 29,
+      "track": "dumbbell",
+      "title": {
+        "ko": "타바타 상체와 코어",
+        "en": "Upper Body and Core Intervals"
+      },
+      "format": "tabata",
+      "durationMinutes": 16,
+      "metaLine": {
+        "ko": "20초 운동하고 10초 쉬기를 반복",
+        "en": "Repeat 20 seconds of work and 10 seconds of rest"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-floor-press",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "dumbbell-strict-press",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        },
+        {
+          "movementId": "dumbbell-russian-twist",
+          "reps": {
+            "ko": "20초 동안 좌우 번갈아",
+            "en": "Alternate sides for 20 sec"
+          }
+        },
+        {
+          "movementId": "push-up",
+          "reps": {
+            "ko": "20초 동안 할 수 있는 만큼",
+            "en": "Max reps in 20 sec"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 30,
+      "track": "starter",
+      "title": {
+        "ko": "마무리 전신",
+        "en": "Full Body Finisher"
+      },
+      "format": "for_time",
+      "durationMinutes": 12,
+      "metaLine": {
+        "ko": "5라운드를 12분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 12 min cap"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "step-back-burpee",
+          "reps": {
+            "ko": "6회",
+            "en": "6 reps"
+          }
+        },
+        {
+          "movementId": "air-squat",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 30,
+      "track": "bodyweight",
+      "title": {
+        "ko": "마무리 전신",
+        "en": "Full Body Finisher"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "5라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "burpee",
+          "reps": {
+            "ko": "10회",
+            "en": "10 reps"
+          }
+        },
+        {
+          "movementId": "squat-jump",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "superman-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        }
+      ]
+    },
+    {
+      "dayIndex": 30,
+      "track": "dumbbell",
+      "title": {
+        "ko": "마무리 전신",
+        "en": "Full Body Finisher"
+      },
+      "format": "for_time",
+      "durationMinutes": 18,
+      "metaLine": {
+        "ko": "5라운드를 18분 안에 최대한 빨리 끝내기",
+        "en": "Finish 5 rounds as fast as possible, 18 min cap"
+      },
+      "stimulus": {
+        "ko": "빠르게 몰아붙이되 자세는 끝까지 유지",
+        "en": "Push the pace but hold good form to the end"
+      },
+      "movements": [
+        {
+          "movementId": "dumbbell-thruster",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "dumbbell-snatch",
+          "reps": {
+            "ko": "총 12회 좌우 각 6회",
+            "en": "12 total 6 each side"
+          }
+        },
+        {
+          "movementId": "dumbbell-bent-over-row",
+          "reps": {
+            "ko": "12회",
+            "en": "12 reps"
+          }
+        },
+        {
+          "movementId": "sit-up",
+          "reps": {
+            "ko": "15회",
+            "en": "15 reps"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1768,56 +1768,6 @@
       "measureUnit": "reps"
     },
     {
-      "id": "towel-door-row",
-      "name": {
-        "ko": "수건 문 당기기",
-        "en": "Towel Door Row"
-      },
-      "category": "gymnastics",
-      "equipment": [
-        "towel-or-door"
-      ],
-      "difficulty": "starter",
-      "cues": {
-        "ko": [
-          "단단히 닫힌 문에서만 수건을 걸고 몸을 뒤로 기울여 당긴다.",
-          "레버형 손잡이는 눌려 문이 열릴 수 있으니 쓰지 않는다."
-        ],
-        "en": [
-          "Only use a securely closed door, loop the towel and lean back to pull.",
-          "Do not use lever handles, which can be pressed down and open the door."
-        ]
-      },
-      "swaps": [
-        {
-          "targetId": "backpack-row",
-          "reason": {
-            "ko": "생수병이나 백팩이 있을 때",
-            "en": "Water bottles or backpack available"
-          },
-          "repMultiplier": 1,
-          "unit": "reps",
-          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
-        },
-        {
-          "targetId": "superman-row",
-          "reason": {
-            "ko": "장비 없이 누워서 할 때",
-            "en": "No equipment, floor option"
-          },
-          "repMultiplier": 1.5,
-          "unit": "reps",
-          "conversion": "원래 횟수에 repMultiplier를 곱해 반올림한다"
-        }
-      ],
-      "svgId": "bent-over-row",
-      "demoQuery": {
-        "ko": "수건 로우 운동",
-        "en": "towel door row exercise"
-      },
-      "measureUnit": "reps"
-    },
-    {
       "id": "backpack-row",
       "name": {
         "ko": "생수병 백팩 로우",

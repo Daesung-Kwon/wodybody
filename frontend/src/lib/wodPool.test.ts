@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { dayIndexForDate, dayIndexForNow, wrapDayIndex } from './wodPool';
-import { catalogHasTowelDoorDefaults, getPoolWod } from './catalog';
+import { catalogHasTowelDoorDefaults, getMovement, getPoolWod } from './catalog';
 
 describe('KST 30-day pool rotation', () => {
     it('maps the pool start date to day 1 and wraps every 30 days', () => {
@@ -28,5 +28,6 @@ describe('KST 30-day pool rotation', () => {
 
     it('keeps towel-door-row out of defaults and swaps', () => {
         expect(catalogHasTowelDoorDefaults()).toBe(false);
+        expect(getMovement('towel-door-row')).toBeUndefined();
     });
 });

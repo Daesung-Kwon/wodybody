@@ -21,11 +21,12 @@ import { horizontalPadding } from '../../lib/windowClass';
 import { WbOutlineButton, WbPrimaryButton, WbTonalButton } from '../../components/wb/WbButtons';
 import WbSkeleton from '../../components/wb/WbSkeleton';
 import { useAuth } from '../../contexts/AuthContext';
+import { useLocale } from '../../contexts/LocaleContext';
 import { LANDING_SAMPLE_WOD } from '../../content/landingSample';
-import { resolveInitialLang } from '../../lib/locale';
 import { baseMovesFromWod, compactMeasure } from '../../lib/movementSwap';
 import { assignmentDate, dayIndexForDate, poolWodFor, readStoredTrack } from '../../lib/wodPool';
 import { readTimerSession, setTimerRunning } from '../../lib/todaySession';
+import { TIMER_COPY } from '../../lib/timerCopy';
 
 type TimerPhase = 'loading' | 'ready' | 'running' | 'paused' | 'saving' | 'done' | 'error' | 'empty';
 
@@ -60,12 +61,13 @@ function guestAssignment(): DailyAssignment {
 export default function TimerPage() {
     const navigate = useNavigate();
     const { user, ready } = useAuth();
+    const { lang } = useLocale();
+    const copy = TIMER_COPY[lang];
     const windowClass = useWindowClass();
     const pad = horizontalPadding(windowClass);
     const expanded = windowClass === 'expanded';
     const [assignment, setAssignment] = useState<DailyAssignment | null>(null);
     const [moves, setMoves] = useState<WodMove[]>([]);
-    const lang = resolveInitialLang();
     const [phase, setPhase] = useState<TimerPhase>('loading');
     const [error, setError] = useState<string | null>(null);
     const [elapsed, setElapsed] = useState(0);
@@ -75,8 +77,6 @@ export default function TimerPage() {
 
     const durationSec = (assignment?.duration_estimate_minutes ?? 0) * 60;
     const remaining = durationSec > 0 ? Math.max(0, durationSec - elapsed) : elapsed;
-    const program = assignment?.program;
-    const visible = program && programIsForDay(program, seoulToday()) ? program : null;
 
     const clearTick = () => {
         if (intervalRef.current != null) {
@@ -160,7 +160,7 @@ export default function TimerPage() {
                 setElapsed(0);
                 return;
             }
-            setError(e instanceof Error ? e.message : '타이머를 불러오지 못했습니다');
+            setError(e instanceof Error ? e.message : copy.loadError);
             setPhase('error');
         }
     }, [ready, user]);
@@ -189,13 +189,12 @@ export default function TimerPage() {
     }, [phase]);
 
     const title = useMemo(() => {
-        if (!visible) return '타이머';
         const session = readTimerSession();
-        if (session?.title) return session.title[session.lang];
+        if (session?.title?.[lang]) return session.title[lang];
         const pool = poolWodFor(dayIndexForDate(assignmentDate()), readStoredTrack());
-        if (pool) return pool.title[lang];
-        return visible.title;
-    }, [lang, visible]);
+        if (pool?.title?.[lang]) return pool.title[lang];
+        return copy.fallbackTitle;
+    }, [copy.fallbackTitle, lang]);
 
     const complete = async () => {
         const seconds = Math.max(1, elapsed);
@@ -212,7 +211,7 @@ export default function TimerPage() {
             setSavedSeconds(seconds);
             setPhase('done');
         } catch (e: unknown) {
-            setError(e instanceof Error ? e.message : '완료 기록에 실패했습니다');
+            setError(e instanceof Error ? e.message : copy.saveError);
             setPhase('paused');
         }
     };
@@ -245,9 +244,9 @@ export default function TimerPage() {
     if (phase === 'empty') {
         return (
             <Box sx={{ minHeight: '100vh', bgcolor: 'var(--wb-canvas)', px: `${pad}px`, py: 3 }}>
-                <Typography sx={{ color: 'var(--wb-text)' }}>오늘 등록된 WOD가 없습니다</Typography>
+                <Typography sx={{ color: 'var(--wb-text)' }}>{copy.empty}</Typography>
                 <WbPrimaryButton sx={{ mt: 2 }} onClick={() => navigate(user ? '/today' : '/')}>
-                    {user ? '오늘로 돌아가기' : '홈으로'}
+                    {user ? copy.backToday : copy.home}
                 </WbPrimaryButton>
             </Box>
         );
@@ -259,26 +258,26 @@ export default function TimerPage() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
                     <CheckCircleOutlineIcon sx={{ color: 'var(--wb-success)' }} />
                     <Typography variant="h5" sx={{ fontWeight: 700 }}>
-                        {user ? '기록이 저장되었습니다' : '기록이 완료되었습니다'}
+                        {user ? copy.saved : copy.guestDone}
                     </Typography>
                 </Box>
                 <Typography sx={{ fontVariantNumeric: 'tabular-nums', fontWeight: 700, fontSize: '2rem' }}>
                     {formatClockPadded(savedSeconds ?? elapsed)}
                 </Typography>
                 <Typography sx={{ color: 'var(--wb-text-secondary)', mt: 1 }}>
-                    {round}라운드
+                    {copy.roundsDone(round)}
                 </Typography>
                 {user ? (
                     <WbPrimaryButton sx={{ mt: 3 }} onClick={() => navigate('/history')}>
-                        기록 보기
+                        {copy.history}
                     </WbPrimaryButton>
                 ) : (
                     <>
                         <WbPrimaryButton sx={{ mt: 3 }} onClick={() => navigate('/login')}>
-                            로그인해서 저장
+                            {copy.loginToSave}
                         </WbPrimaryButton>
                         <WbTonalButton fullWidth sx={{ mt: 1.5 }} onClick={() => navigate('/')}>
-                            홈으로
+                            {copy.home}
                         </WbTonalButton>
                     </>
                 )}
@@ -300,11 +299,11 @@ export default function TimerPage() {
                     borderBottom: '1px solid var(--wb-border-subtle)',
                 }}
             >
-                <IconButton aria-label="닫기" onClick={() => navigate(user ? '/today' : '/')} sx={{ color: 'var(--wb-text)' }}>
+                <IconButton aria-label={copy.close} onClick={() => navigate(user ? '/today' : '/')} sx={{ color: 'var(--wb-text)' }}>
                     <CloseIcon />
                 </IconButton>
                 <Typography sx={{ flex: 1, textAlign: 'center', fontWeight: 700 }}>{title}</Typography>
-                <IconButton aria-label="소리" sx={{ color: 'var(--wb-text)' }}>
+                <IconButton aria-label={copy.sound} sx={{ color: 'var(--wb-text)' }}>
                     <VolumeUpOutlinedIcon />
                 </IconButton>
             </Box>
@@ -320,11 +319,11 @@ export default function TimerPage() {
                     {error ? (
                         <Box sx={{ mb: 2, textAlign: 'left' }}>
                             <Typography sx={{ color: 'var(--wb-error)' }}>{error}</Typography>
-                            <WbOutlineButton onClick={() => void load()} sx={{ mt: 1 }}>다시 시도</WbOutlineButton>
+                            <WbOutlineButton onClick={() => void load()} sx={{ mt: 1 }}>{copy.retry}</WbOutlineButton>
                         </Box>
                     ) : null}
                     <Typography sx={{ color: 'var(--wb-text-secondary)' }}>
-                        {durationSec > 0 ? '남은 시간' : '경과 시간'}
+                        {durationSec > 0 ? copy.remaining : copy.elapsed}
                     </Typography>
                     <Typography
                         sx={{
@@ -339,7 +338,7 @@ export default function TimerPage() {
                         {formatClockPadded(remaining)}
                     </Typography>
                     <Typography sx={{ mt: 1.5, color: 'var(--wb-text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
-                        라운드 {round}
+                        {copy.round(round)}
                     </Typography>
 
                     {moves.length > 0 ? (
@@ -380,39 +379,39 @@ export default function TimerPage() {
                     <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1.5, mt: 3 }}>
                         {running ? (
                             <WbTonalButton startIcon={<PauseIcon />} onClick={() => setPhase('paused')}>
-                                일시정지
+                                {copy.pause}
                             </WbTonalButton>
                         ) : (
                             <WbTonalButton startIcon={<RefreshIcon />} onClick={reset}>
-                                리셋
+                                {copy.reset}
                             </WbTonalButton>
                         )}
                         {paused ? (
                             <WbTonalButton startIcon={<PlayArrowIcon />} onClick={() => setPhase('running')}>
-                                계속하기
+                                {copy.resume}
                             </WbTonalButton>
                         ) : (
                             <WbTonalButton startIcon={<AddIcon />} onClick={() => setRound((n) => n + 1)}>
-                                라운드 +1
+                                {copy.addRound}
                             </WbTonalButton>
                         )}
                     </Box>
                     <WbPrimaryButton sx={{ mt: 1.5 }} onClick={() => void complete()} disabled={phase === 'saving'}>
-                        운동 완료
+                        {copy.finish}
                     </WbPrimaryButton>
                 </Box>
                 {expanded ? (
                     <Box sx={{ px: `${pad}px`, py: 4, borderLeft: '1px solid var(--wb-border-subtle)', textAlign: 'left' }}>
-                        <Typography sx={{ fontWeight: 700, mb: 1.5 }}>동작</Typography>
+                        <Typography sx={{ fontWeight: 700, mb: 1.5 }}>{copy.movements}</Typography>
                         {moves.map((move) => (
                             <Box key={move.name} sx={{ display: 'flex', gap: 2, py: 1, borderBottom: '1px solid var(--wb-border-subtle)' }}>
                                 <Typography sx={{ width: 72, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{move.reps}</Typography>
                                 <Typography sx={{ wordBreak: 'keep-all' }}>{move.name}</Typography>
                             </Box>
                         ))}
-                        <Typography sx={{ fontWeight: 700, mt: 3, mb: 1 }}>구간 기록</Typography>
+                        <Typography sx={{ fontWeight: 700, mt: 3, mb: 1 }}>{copy.splits}</Typography>
                         <Typography sx={{ color: 'var(--wb-text-secondary)', fontVariantNumeric: 'tabular-nums' }}>
-                            라운드 {round}
+                            {copy.round(round)}
                         </Typography>
                     </Box>
                 ) : null}

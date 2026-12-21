@@ -295,7 +295,7 @@ const MuiPersonalRecordsPage: React.FC = () => {
             sx={{
                 display: expanded ? 'grid' : 'block',
                 gridTemplateColumns: expanded ? '2fr 1fr' : undefined,
-                pb: expanded ? 3 : '112px',
+                pb: expanded ? 3 : 0,
             }}
         >
             <Box sx={{ px: `${pad}px`, py: 2 }}>

@@ -23,6 +23,7 @@ export default function TrackSegment({ track, copy, onChange, disabled }: TrackS
                 borderRadius: '12px',
                 overflow: 'hidden',
                 mb: 1,
+                '@media (max-height: 620px)': { mb: 0.5 },
             }}
         >
             {TRACKS.map((id, index) => {

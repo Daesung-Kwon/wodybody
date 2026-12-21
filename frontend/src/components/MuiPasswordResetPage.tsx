@@ -191,7 +191,18 @@ const MuiPasswordResetPage: React.FC<PasswordResetPageProps> = ({ goLogin }) => 
 
                         {/* 진행 단계 표시 */}
                         <Box sx={{ mb: 4, mt: 3 }}>
-                            <Stepper activeStep={activeStepIndex} alternativeLabel>
+                            <Stepper
+                                activeStep={activeStepIndex}
+                                alternativeLabel
+                                sx={{
+                                    '& .MuiStepLabel-label': {
+                                        wordBreak: 'keep-all',
+                                        whiteSpace: 'nowrap',
+                                        fontSize: { xs: '0.68rem', sm: '0.875rem' },
+                                    },
+                                    '& .MuiStep-root': { px: { xs: 0.25, sm: 1 } },
+                                }}
+                            >
                                 {steps.map((label) => (
                                     <Step key={label}>
                                         <StepLabel>{label}</StepLabel>

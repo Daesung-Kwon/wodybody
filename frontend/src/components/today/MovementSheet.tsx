@@ -115,8 +115,8 @@ export default function MovementSheet({
                 >
                     {copy.demo}
                 </Box>
-                <Typography sx={{ minHeight: 28, color: 'var(--wb-text)', lineHeight: 1.4 }}>{cues[0]}</Typography>
-                <Typography sx={{ minHeight: 28, color: 'var(--wb-text)', lineHeight: 1.4 }}>{cues[1]}</Typography>
+                <Typography sx={{ minHeight: 28, color: 'var(--wb-text)', lineHeight: 1.4, wordBreak: 'keep-all', overflowWrap: 'break-word' }}>{cues[0]}</Typography>
+                <Typography sx={{ minHeight: 28, color: 'var(--wb-text)', lineHeight: 1.4, wordBreak: 'keep-all', overflowWrap: 'break-word' }}>{cues[1]}</Typography>
                 <Typography sx={{ mt: 2, mb: 0.5, color: 'var(--wb-text-secondary)', fontWeight: 600 }}>
                     {copy.noGear}
                 </Typography>

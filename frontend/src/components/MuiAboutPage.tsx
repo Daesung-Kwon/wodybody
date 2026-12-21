@@ -329,7 +329,11 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                         {/* 푸터 메시지 */}
                         <Fade in={true} style={{ transitionDelay: '1000ms' }}>
                             <Box sx={{ textAlign: 'center', py: 4 }}>
-                                <Typography variant="body2" color="text.secondary" sx={{ fontSize: '1.1rem' }}>
+                                <Typography
+                                    variant="body2"
+                                    color="text.secondary"
+                                    sx={{ fontSize: '1.1rem', wordBreak: 'keep-all', overflowWrap: 'break-word' }}
+                                >
                                     함께 운동하며 건강한 하루하루를 만들어가요 💪
                                 </Typography>
                             </Box>

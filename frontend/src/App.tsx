@@ -126,7 +126,11 @@ const AppShellLayout: React.FC = () => {
     const onPageChange = (p: string) => navigate(`/${p}`);
 
     const outlet = (
-        <Box key={location.pathname} className="wb-route" sx={{ flex: 1, minWidth: 0 }}>
+        <Box
+            key={location.pathname}
+            className={expanded ? 'wb-route' : 'wb-route wb-route-with-tabbar'}
+            sx={{ flex: 1, minWidth: 0, overflowX: 'hidden' }}
+        >
             <Outlet />
         </Box>
     );

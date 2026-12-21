@@ -257,11 +257,32 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
     const skipped = !!assignment?.skipped_at;
 
     const header = (
-        <Box sx={{ mb: expanded ? 2 : 1 }}>
-            <Typography sx={{ color: 'var(--wb-text-secondary)', fontWeight: 600 }}>
+        <Box
+            sx={{
+                mb: expanded ? 2 : 1,
+                '@media (max-height: 620px)': { mb: 0 },
+            }}
+        >
+            <Typography
+                sx={{
+                    color: 'var(--wb-text-secondary)',
+                    fontWeight: 600,
+                    '@media (max-height: 620px)': { fontSize: '0.8rem', lineHeight: 1.2 },
+                }}
+            >
                 {copy.dateLine(today)}
             </Typography>
-            <Typography variant="h3" component="h1" sx={{ fontWeight: 800, mt: 0.25, color: 'var(--wb-text)', fontSize: expanded ? undefined : '1.75rem' }}>
+            <Typography
+                variant="h3"
+                component="h1"
+                sx={{
+                    fontWeight: 800,
+                    mt: 0.25,
+                    color: 'var(--wb-text)',
+                    fontSize: expanded ? undefined : '1.75rem',
+                    '@media (max-height: 620px)': { fontSize: '1.4rem', mt: 0, lineHeight: 1.2 },
+                }}
+            >
                 {copy.todayWorkout}
             </Typography>
         </Box>
@@ -355,7 +376,14 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
     }
 
     const wodCard = (
-        <Box sx={{ bgcolor: 'var(--wb-surface)', borderRadius: '16px', p: expanded ? 2 : 1.5 }}>
+        <Box
+            sx={{
+                bgcolor: 'var(--wb-surface)',
+                borderRadius: '16px',
+                p: expanded ? 2 : 1.5,
+                '@media (max-height: 620px)': { px: 1, pt: 0.75, pb: 1 },
+            }}
+        >
             {error ? (
                 <Box sx={{ mb: 2 }}>
                     <Typography sx={{ color: 'var(--wb-error)' }}>{copy.errorCached}</Typography>
@@ -382,10 +410,10 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                         sx={{
                             color: 'var(--wb-text-secondary)',
                             fontWeight: 600,
-                            height: 24,
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            whiteSpace: 'nowrap',
+                            lineHeight: 1.35,
+                            whiteSpace: 'normal',
+                            wordBreak: 'keep-all',
+                            overflowWrap: 'break-word',
                         }}
                     >
                         {wod.metaLine[lang]}
@@ -400,6 +428,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             whiteSpace: 'nowrap',
+                            '@media (max-height: 620px)': { mt: 0.25, mb: 0.25, height: 26, fontSize: '1.15rem' },
                         }}
                     >
                         {wod.title[lang]}
@@ -437,7 +466,10 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                             <WbPrimaryButton
                                 startIcon={<PlayArrowIcon />}
                                 onClick={handleStart}
-                                sx={{ mt: 2 }}
+                                sx={{
+                                    mt: 2,
+                                    '@media (max-height: 620px)': { mt: 0.25, minHeight: 48 },
+                                }}
                             >
                                 {copy.start}
                             </WbPrimaryButton>
@@ -472,11 +504,17 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                 display: expanded ? 'grid' : 'block',
                 gridTemplateColumns: expanded ? '2fr 1fr' : undefined,
                 minHeight: expanded ? 'calc(100vh - 0px)' : undefined,
-                pb: expanded ? 3 : '80px',
+                pb: expanded ? 3 : 0,
                 overflowX: 'hidden',
             }}
         >
-            <Box sx={{ px: `${pad}px`, py: expanded ? 2 : 1 }}>
+            <Box
+                sx={{
+                    px: `${pad}px`,
+                    py: expanded ? 2 : 1,
+                    '@media (max-height: 620px)': { py: 0 },
+                }}
+            >
                 {header}
                 <TrackSegment track={trackId} copy={copy} onChange={handleTrack} />
                 {wodCard}

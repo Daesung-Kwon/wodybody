@@ -91,6 +91,10 @@ describe('today workout labels', () => {
         expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('오늘의 운동');
         expect(screen.getByRole('tab', { name: '맨몸' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: '다른 운동' })).toBeInTheDocument();
+        const wod = poolWodFor(dayIndexForDate(assignmentDate()), 'bodyweight');
+        const meta = screen.getByText(wod!.metaLine.ko);
+        expect(meta).toBeInTheDocument();
+        expect(meta).not.toHaveStyle({ whiteSpace: 'nowrap' });
         expect(screen.queryByText(/AMRAP/)).not.toBeInTheDocument();
         expect(screen.queryByText(/intermediate/)).not.toBeInTheDocument();
         expect(vi.mocked(todayApi.getToday).mock.calls).toHaveLength(1);

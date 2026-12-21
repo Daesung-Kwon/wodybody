@@ -110,6 +110,11 @@ const MuiPersonalRecordsPage: React.FC = () => {
             .map((d) => d.getDate()),
     );
 
+    const totalWorkouts = stats && Number.isFinite(stats.total_workouts) ? stats.total_workouts : 0;
+    const averageTime = stats && Number.isFinite(stats.average_time) ? stats.average_time : 0;
+    const bestTime = stats && Number.isFinite(stats.best_time) ? stats.best_time : 0;
+    const recentImprovement = stats && Number.isFinite(stats.recent_improvement) ? stats.recent_improvement : 0;
+
     const statsGrid = stats ? (
         <Box
             sx={{
@@ -121,13 +126,13 @@ const MuiPersonalRecordsPage: React.FC = () => {
             }}
         >
             {[
-                { label: '총 운동', value: `${stats.total_workouts}회` },
-                { label: '평균 기록', value: formatMinutesSeconds(stats.average_time) },
-                { label: '최고 기록', value: formatMinutesSeconds(stats.best_time) },
+                { label: '총 운동', value: `${totalWorkouts}회` },
+                { label: '평균 기록', value: formatMinutesSeconds(averageTime) },
+                { label: '최고 기록', value: formatMinutesSeconds(bestTime) },
                 {
                     label: '최근 변화',
-                    value: `${stats.recent_improvement > 0 ? '+' : ''}${stats.recent_improvement}%`,
-                    success: stats.recent_improvement > 0,
+                    value: `${recentImprovement > 0 ? '+' : ''}${recentImprovement}%`,
+                    success: recentImprovement > 0,
                 },
             ].map((cell, index) => (
                 <Box

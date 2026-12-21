@@ -9,6 +9,7 @@ import { UserPreferences } from '../types';
 import { preferencesApi, pushApi } from '../utils/api';
 import { ensureNativePushRegistered } from '../utils/native';
 import { useAuth } from '../contexts/AuthContext';
+import { useLocale } from '../contexts/LocaleContext';
 
 interface MuiPreferencesPageProps {
     goBack?: () => void;
@@ -35,6 +36,8 @@ const DURATION_OPTIONS = [10, 20, 30, 45, 60];
 
 const MuiPreferencesPage: React.FC<MuiPreferencesPageProps> = () => {
     const { logout } = useAuth();
+    const { lang } = useLocale();
+    const timezoneLabel = lang === 'ko' ? '시간대' : 'Timezone';
     const [busy, setBusy] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -133,7 +136,11 @@ const MuiPreferencesPage: React.FC<MuiPreferencesPageProps> = () => {
             <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
                 선호도 설정
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            <Typography
+                variant="body2"
+                color="text.secondary"
+                sx={{ mb: 3, wordBreak: 'keep-all', overflowWrap: 'break-word' }}
+            >
                 AI 코치가 매일 추천에 활용합니다. 언제든 변경 가능해요.
             </Typography>
 
@@ -234,7 +241,7 @@ const MuiPreferencesPage: React.FC<MuiPreferencesPageProps> = () => {
                     </FormControl>
                     <TextField
                         size="small"
-                        label="Timezone"
+                        label={timezoneLabel}
                         value={pref.timezone}
                         onChange={(e) => setPref({ ...pref, timezone: e.target.value })}
                         helperText="예: Asia/Seoul"

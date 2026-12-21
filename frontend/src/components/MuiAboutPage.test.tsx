@@ -12,6 +12,7 @@ test('renders About page (frontend-branch port) and calls onBack', () => {
     );
     expect(screen.getByText('서비스 소개')).toBeInTheDocument();
     expect(screen.getByText('서비스 탄생 배경')).toBeInTheDocument();
+    expect(screen.getByText(/시작되었습니다/)).toHaveStyle({ wordBreak: 'keep-all' });
     expect(screen.getByText('유성')).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button')[0]);
     expect(onBack).toHaveBeenCalledTimes(1);

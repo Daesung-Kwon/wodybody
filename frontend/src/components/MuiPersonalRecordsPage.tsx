@@ -178,7 +178,16 @@ const MuiPersonalRecordsPage: React.FC = () => {
 
             {statsGrid}
 
-            <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mt: 3, mb: 1.5 }}>
+            <Box
+                sx={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    mt: 3,
+                    mb: 1.5,
+                    '@media (max-height: 620px)': { mt: 1.5, mb: 1 },
+                }}
+            >
                 <Typography sx={{ fontWeight: 700, fontSize: '1.15rem' }}>최근 기록</Typography>
                 <Box sx={{ display: 'flex', bgcolor: 'var(--wb-elevated)', borderRadius: 999, p: 0.5 }}>
                     {([
@@ -203,9 +212,19 @@ const MuiPersonalRecordsPage: React.FC = () => {
             </Box>
 
             {sorted.length === 0 ? (
-                <Box sx={{ bgcolor: 'var(--wb-surface)', borderRadius: '16px', p: 2 }}>
+                <Box
+                    sx={{
+                        bgcolor: 'var(--wb-surface)',
+                        borderRadius: '16px',
+                        p: 2,
+                        '@media (max-height: 620px)': { p: 1.5 },
+                    }}
+                >
                     <Typography>아직 기록이 없습니다</Typography>
-                    <WbPrimaryButton sx={{ mt: 2 }} onClick={() => navigate('/today')}>
+                    <WbPrimaryButton
+                        sx={{ mt: 2, '@media (max-height: 620px)': { mt: 1 } }}
+                        onClick={() => navigate('/today')}
+                    >
                         오늘 WOD 시작하기
                     </WbPrimaryButton>
                 </Box>
@@ -295,11 +314,24 @@ const MuiPersonalRecordsPage: React.FC = () => {
             sx={{
                 display: expanded ? 'grid' : 'block',
                 gridTemplateColumns: expanded ? '2fr 1fr' : undefined,
-                pb: expanded ? 3 : '112px',
+                pb: expanded ? 3 : 0,
             }}
         >
-            <Box sx={{ px: `${pad}px`, py: 2 }}>
-                <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 1 }}>
+            <Box
+                sx={{
+                    px: `${pad}px`,
+                    py: 2,
+                    '@media (max-height: 620px)': { py: 1 },
+                }}
+            >
+                <Box
+                    sx={{
+                        display: 'flex',
+                        justifyContent: 'flex-end',
+                        mb: 1,
+                        '@media (max-height: 620px)': { mb: 0.5 },
+                    }}
+                >
                     <IconButton aria-label="달력" sx={{ color: 'var(--wb-text)' }}>
                         <CalendarMonthOutlinedIcon />
                     </IconButton>

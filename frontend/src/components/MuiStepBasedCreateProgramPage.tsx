@@ -732,8 +732,8 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                 p: 3,
                 borderRadius: 2,
                 position: { xs: 'sticky', sm: 'static' },
-                bottom: { xs: 0, sm: 'auto' },
-                zIndex: { xs: 1000, sm: 'auto' },
+                bottom: { xs: 'var(--wb-tab-bar-clearance)', sm: 'auto' },
+                zIndex: { xs: 10, sm: 'auto' },
                 boxShadow: { xs: '0 -4px 12px rgba(0, 0, 0, 0.15)', sm: 'none' }
             }}>
                 <Stack
@@ -750,7 +750,9 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 onClick={prevStep}
                                 sx={{
                                     borderRadius: 2,
-                                    minHeight: { xs: '48px', sm: '36px' }
+                                    minHeight: { xs: '48px', sm: '36px' },
+                                    whiteSpace: 'nowrap',
+                                    px: { xs: 1, sm: 2 },
                                 }}
                             >
                                 이전
@@ -769,7 +771,9 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                             onClick={goPrograms}
                             sx={{
                                 borderRadius: 2,
-                                minHeight: { xs: '48px', sm: '36px' }
+                                minHeight: { xs: '48px', sm: '36px' },
+                                whiteSpace: 'nowrap',
+                                px: { xs: 1, sm: 2 },
                             }}
                         >
                             취소
@@ -783,7 +787,9 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 disabled={!canProceedToNext()}
                                 sx={{
                                     borderRadius: 2,
-                                    minHeight: { xs: '48px', sm: '36px' }
+                                    minHeight: { xs: '48px', sm: '36px' },
+                                    whiteSpace: 'nowrap',
+                                    px: { xs: 1.25, sm: 2 },
                                 }}
                             >
                                 다음
@@ -797,7 +803,9 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 disabled={!canProceedToNext() || busy}
                                 sx={{
                                     borderRadius: 2,
-                                    minHeight: { xs: '48px', sm: '36px' }
+                                    minHeight: { xs: '48px', sm: '36px' },
+                                    whiteSpace: 'nowrap',
+                                    px: { xs: 1.25, sm: 2 },
                                 }}
                             >
                                 {busy ? '등록 중...' : 'WOD 등록'}

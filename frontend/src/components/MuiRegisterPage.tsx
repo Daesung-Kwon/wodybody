@@ -180,7 +180,18 @@ const MuiRegisterPage: React.FC<RegisterPageProps> = ({ goLogin }) => {
                         </Typography>
 
                         {/* Stepper */}
-                        <Stepper activeStep={activeStep} sx={{ mb: 4 }}>
+                        <Stepper
+                            activeStep={activeStep}
+                            sx={{
+                                mb: 4,
+                                '& .MuiStepLabel-label': {
+                                    wordBreak: 'keep-all',
+                                    whiteSpace: 'nowrap',
+                                    fontSize: { xs: '0.72rem', sm: '0.875rem' },
+                                },
+                                '& .MuiStep-root': { px: { xs: 0.25, sm: 1 } },
+                            }}
+                        >
                             {steps.map((label) => (
                                 <Step key={label}>
                                     <StepLabel>{label}</StepLabel>

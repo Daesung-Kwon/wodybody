@@ -50,6 +50,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                 display: 'flex',
                 flexDirection: 'column',
                 overflow: 'hidden',
+                wordBreak: 'keep-all',
+                overflowWrap: 'break-word',
             }}
         >
             {/* 헤더 */}
@@ -135,6 +137,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                         lineHeight: 1.8,
                                                         fontSize: '1.05rem',
                                                         color: 'text.primary',
+                                                        wordBreak: 'keep-all',
+                                                        overflowWrap: 'break-word',
                                                     }}
                                                 >
                                                     WodyBody는 회사 Gym의 GX/요가룸에서 시작된 작은 운동 모임에서
@@ -149,6 +153,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                         lineHeight: 1.8,
                                                         fontSize: '1.05rem',
                                                         color: 'text.primary',
+                                                        wordBreak: 'keep-all',
+                                                        overflowWrap: 'break-word',
                                                     }}
                                                 >
                                                     맨몸 운동과 작은 기구를 이용한 크로스핏 운동을 하려고 그곳을 찾았을 때,
@@ -165,6 +171,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                         lineHeight: 1.8,
                                                         fontSize: '1.05rem',
                                                         color: 'text.primary',
+                                                        wordBreak: 'keep-all',
+                                                        overflowWrap: 'break-word',
                                                     }}
                                                 >
                                                     운동 후 수행 결과(시간 또는 횟수)를 개별로 묻고 채팅방에 남기던 과정에서,
@@ -200,6 +208,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                                 fontSize: '1.05rem',
                                                                 fontWeight: 500,
                                                                 color: 'text.primary',
+                                                                wordBreak: 'keep-all',
+                                                                overflowWrap: 'break-word',
                                                             }}
                                                         >
                                                             큰 수익을 기대하거나 그런 목적이 아니라, 맨몸운동과 크로스핏을
@@ -258,6 +268,8 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                     fontSize: '1.05rem',
                                                     color: 'text.primary',
                                                     mb: 3,
+                                                    wordBreak: 'keep-all',
+                                                    overflowWrap: 'break-word',
                                                 }}
                                             >
                                                 WodyBody 서비스 개발과 운영에 도움을 주신 분들께 진심으로 감사드립니다.
@@ -329,7 +341,11 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                         {/* 푸터 메시지 */}
                         <Fade in={true} style={{ transitionDelay: '1000ms' }}>
                             <Box sx={{ textAlign: 'center', py: 4 }}>
-                                <Typography variant="body2" color="text.secondary" sx={{ fontSize: '1.1rem' }}>
+                                <Typography
+                                    variant="body2"
+                                    color="text.secondary"
+                                    sx={{ fontSize: '1.1rem', wordBreak: 'keep-all', overflowWrap: 'break-word' }}
+                                >
                                     함께 운동하며 건강한 하루하루를 만들어가요 💪
                                 </Typography>
                             </Box>

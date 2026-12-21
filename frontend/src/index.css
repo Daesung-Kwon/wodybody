@@ -29,6 +29,11 @@ body {
 }
 
 /* SafeArea: iOS 노치/홈인디케이터 + Android 시스템 바 보호. */
+:root {
+    --wb-tab-bar-height: 64px;
+    --wb-tab-bar-clearance: calc(var(--wb-tab-bar-height) + env(safe-area-inset-bottom, 0px) + 20px);
+}
+
 #root {
     padding-top: env(safe-area-inset-top, 0);
     padding-right: env(safe-area-inset-right, 0);
@@ -36,6 +41,12 @@ body {
     padding-bottom: env(safe-area-inset-bottom, 0);
     box-sizing: border-box;
     min-height: 100vh;
+}
+
+/* 하단 고정 탭 바가 본문 끝을 가리지 않도록 공유 스크롤 여백을 둔다. */
+.wb-route-with-tabbar {
+    padding-bottom: var(--wb-tab-bar-clearance);
+    box-sizing: border-box;
 }
 
 /* iOS 키보드 대응 */

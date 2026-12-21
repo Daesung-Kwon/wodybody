@@ -10,6 +10,7 @@ interface TrackSegmentProps {
     disabled?: boolean;
 }
 
+/** Option A: X-style underline tab. Active indicator stays #F5F5F7 so it does not compete with the #38BDF8 CTA. */
 export default function TrackSegment({ track, copy, onChange, disabled }: TrackSegmentProps) {
     return (
         <Box
@@ -18,15 +19,20 @@ export default function TrackSegment({ track, copy, onChange, disabled }: TrackS
             sx={{
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr 1fr',
-                height: 50,
-                border: '1px solid var(--wb-border-strong)',
-                borderRadius: '12px',
-                overflow: 'hidden',
+                width: '100%',
+                height: 48,
+                minHeight: 48,
+                boxSizing: 'border-box',
+                border: 'none',
+                borderBottom: '1px solid #2C2C2E',
+                borderRadius: 0,
+                bgcolor: 'transparent',
+                overflow: 'visible',
                 mb: 1,
                 '@media (max-height: 620px)': { mb: 0.5 },
             }}
         >
-            {TRACKS.map((id, index) => {
+            {TRACKS.map((id) => {
                 const active = id === track;
                 return (
                     <ButtonBase
@@ -36,15 +42,38 @@ export default function TrackSegment({ track, copy, onChange, disabled }: TrackS
                         disabled={disabled}
                         onClick={() => onChange(id)}
                         sx={{
+                            position: 'relative',
+                            width: '100%',
                             height: 48,
                             minHeight: 48,
-                            fontWeight: active ? 700 : 600,
-                            color: active ? 'var(--wb-text)' : 'var(--wb-text-secondary)',
-                            bgcolor: active ? 'var(--wb-elevated)' : 'transparent',
-                            borderLeft: index === 0 ? 'none' : '1px solid var(--wb-border-strong)',
+                            px: 0,
+                            fontWeight: active ? 700 : 500,
+                            color: active ? '#F5F5F7' : '#8B98A5',
+                            bgcolor: 'transparent',
+                            border: 'none',
+                            borderRadius: 0,
+                            '&:hover': { bgcolor: 'transparent' },
                         }}
                     >
                         {copy.tracks[id]}
+                        {active ? (
+                            <Box
+                                component="span"
+                                aria-hidden
+                                data-track-indicator=""
+                                sx={{
+                                    position: 'absolute',
+                                    left: '50%',
+                                    bottom: 0,
+                                    transform: 'translateX(-50%)',
+                                    width: 44,
+                                    height: 3,
+                                    bgcolor: '#F5F5F7',
+                                    borderRadius: '2px 2px 0 0',
+                                    pointerEvents: 'none',
+                                }}
+                            />
+                        ) : null}
                     </ButtonBase>
                 );
             })}

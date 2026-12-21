@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import { getMovement, resolveSvgMotion } from '../../lib/catalog';
 import type { CatalogMovement, MovementSwap } from '../../lib/catalogTypes';
+import { resolveMovementVideoId } from '../../lib/movementVideos';
 import { visibleSwaps } from '../../lib/movementSwap';
 import type { Lang } from '../../lib/locale';
 import { demoSearchUrl, equipmentLabel, type TodayCopy } from '../../lib/todayCopy';
@@ -34,6 +35,7 @@ export default function MovementSheet({
     const expanded = windowClass === 'expanded';
     const medium = windowClass === 'medium';
     const motion = resolveSvgMotion(movement);
+    const videoId = resolveMovementVideoId(movement);
     const cues = movement.cues[lang];
     const demoUrl = demoSearchUrl(movement.demoQuery[lang]);
 
@@ -89,7 +91,13 @@ export default function MovementSheet({
                         <CloseIcon />
                     </IconButton>
                 </Box>
-                <MotionGuide motion={motion} startLabel={copy.startFrame} endLabel={copy.endFrame} />
+                <MotionGuide
+                    motion={motion}
+                    startLabel={copy.startFrame}
+                    endLabel={copy.endFrame}
+                    videoId={videoId}
+                    videoLabel={movement.name[lang]}
+                />
                 <Box
                     component="a"
                     href={demoUrl}

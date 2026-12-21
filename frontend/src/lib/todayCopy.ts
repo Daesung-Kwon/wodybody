@@ -27,6 +27,9 @@ export interface TodayCopy {
     done: string;
     history: string;
     loading: string;
+    aiConsent: string;
+    aiWithdraw: string;
+    nav: Record<string, string>;
     noEquipment: string;
     equipment: Record<string, string>;
     weekdays: readonly string[];
@@ -80,6 +83,15 @@ export const TODAY_COPY: Record<Lang, TodayCopy> = {
         done: '오늘 완료',
         history: '기록 보기',
         loading: '오늘 화면 불러오는 중',
+        aiConsent: 'AI 추천 동의',
+        aiWithdraw: '동의 철회',
+        nav: {
+            today: '오늘',
+            history: '기록',
+            library: '라이브러리',
+            burnfat: 'BurnFat',
+            preferences: '설정',
+        },
         noEquipment: '장비 없음',
         equipment: {
             none: '장비 없음',
@@ -103,7 +115,7 @@ export const TODAY_COPY: Record<Lang, TodayCopy> = {
         start: 'Start workout',
         tracks: { starter: 'Starter', bodyweight: 'Bodyweight', dumbbell: 'Dumbbell' },
         swapBadge: 'Swap',
-        swappedStatus: (from, to) => `Swapped ${from} for ${to}.`,
+        swappedStatus: (from, to) => `Swapped ${from} to ${to}.`,
         empty: 'No workout is assigned today.',
         emptyCta: 'View history',
         errorCached: 'Could not load the workout. Showing the last received workout.',
@@ -121,6 +133,15 @@ export const TODAY_COPY: Record<Lang, TodayCopy> = {
         done: 'Done today',
         history: 'View history',
         loading: 'Loading today',
+        aiConsent: 'AI recommendation consent',
+        aiWithdraw: 'Withdraw consent',
+        nav: {
+            today: 'Today',
+            history: 'History',
+            library: 'Library',
+            burnfat: 'BurnFat',
+            preferences: 'Settings',
+        },
         noEquipment: 'No gear',
         equipment: {
             none: 'No gear',

@@ -6,14 +6,16 @@ import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 interface AltRowProps {
     name: string;
     gear: string;
+    reason: string;
     action: string;
     onSwap: () => void;
 }
 
-export default function AltRow({ name, gear, action, onSwap }: AltRowProps) {
+export default function AltRow({ name, gear, reason, action, onSwap }: AltRowProps) {
     return (
         <ButtonBase
             onClick={onSwap}
+            aria-label={`${name} ${action}`}
             sx={{
                 width: '100%',
                 minHeight: 56,
@@ -42,7 +44,17 @@ export default function AltRow({ name, gear, action, onSwap }: AltRowProps) {
                         {gear}
                     </Box>
                 </Typography>
-                <Typography sx={{ color: 'var(--wb-text-secondary)', fontSize: '0.75rem' }}>{action}</Typography>
+                <Typography
+                    sx={{
+                        color: 'var(--wb-text-secondary)',
+                        fontSize: '0.75rem',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                    }}
+                >
+                    {reason}
+                </Typography>
             </Box>
             <ChevronRightIcon sx={{ color: 'var(--wb-text-tertiary)' }} />
         </ButtonBase>

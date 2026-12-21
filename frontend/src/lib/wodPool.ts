@@ -60,6 +60,10 @@ export function poolWodFor(dayIndex: number, track: TrackId): PoolWod | undefine
     return getPoolWod(wrapDayIndex(dayIndex), track);
 }
 
+export function wodIdFor(wod: PoolWod): string {
+    return `${wod.dayIndex}:${wod.track}`;
+}
+
 export function readStoredTrack(): TrackId {
     try {
         const raw = localStorage.getItem(TRACK_STORAGE_KEY);

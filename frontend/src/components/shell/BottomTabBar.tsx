@@ -3,6 +3,7 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import { NAV_ITEMS } from './navItems';
 import { wbSize } from '../../theme/constitution';
+import { useLocale } from '../../contexts/LocaleContext';
 
 interface BottomTabBarProps {
     currentPage: string;
@@ -10,6 +11,7 @@ interface BottomTabBarProps {
 }
 
 export default function BottomTabBar({ currentPage, onPageChange }: BottomTabBarProps) {
+    const { copy } = useLocale();
     return (
         <Box
             component="nav"
@@ -33,11 +35,13 @@ export default function BottomTabBar({ currentPage, onPageChange }: BottomTabBar
                         <ButtonBase
                             key={item.id}
                             onClick={() => onPageChange(item.id)}
-                            aria-label={item.label}
+                            aria-label={copy.nav[item.id] ?? item.label}
                             aria-current={active ? 'page' : undefined}
                             sx={{
                                 flex: 1,
+                                minWidth: 0,
                                 minHeight: 48,
+                                px: 0.25,
                                 display: 'flex',
                                 flexDirection: 'column',
                                 gap: 0.25,
@@ -45,8 +49,8 @@ export default function BottomTabBar({ currentPage, onPageChange }: BottomTabBar
                             }}
                         >
                             <Icon fontSize="small" />
-                            <Typography sx={{ fontSize: '0.7rem', fontWeight: active ? 700 : 500 }}>
-                                {item.label}
+                            <Typography sx={{ fontSize: '0.58rem', fontWeight: active ? 700 : 500, whiteSpace: 'nowrap', px: 0.25 }}>
+                                {copy.nav[item.id] ?? item.label}
                             </Typography>
                         </ButtonBase>
                     );

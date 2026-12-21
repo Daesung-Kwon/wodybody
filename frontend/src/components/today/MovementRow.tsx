@@ -51,14 +51,14 @@ export default function MovementRow({ move, lang, swapBadge, onOpen, locked }: M
         >
             <Typography
                 sx={{
-                    width: 56,
+                    width: 72,
                     flexShrink: 0,
                     fontWeight: 700,
                     fontVariantNumeric: 'tabular-nums',
                     color: 'var(--wb-text)',
                 }}
             >
-                {compactMeasure(move.displayValue)}
+                {compactMeasure(move.displayValue, lang)}
             </Typography>
             <Typography
                 sx={{

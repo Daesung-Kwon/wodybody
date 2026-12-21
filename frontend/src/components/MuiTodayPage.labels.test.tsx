@@ -99,6 +99,7 @@ describe('today workout labels', () => {
         expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent("Today's WOD");
         expect(screen.getByRole('tab', { name: 'Bodyweight' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Another WOD' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'AI recommendation consent' })).toBeInTheDocument();
         expect(localStorage.getItem('wb-lang')).toBe('en');
     });
 });

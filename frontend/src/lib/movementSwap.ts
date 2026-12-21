@@ -16,14 +16,14 @@ export function formatMeasure(value: number, unit: MeasureUnit, lang: Lang): str
     return lang === 'ko' ? `${rounded}회` : `${rounded} reps`;
 }
 
-export function compactMeasure(displayValue: string): string {
+export function compactMeasure(displayValue: string, lang: Lang = 'ko'): string {
     const value = parseLeadingNumber(displayValue);
     if (value == null) return displayValue;
-    if (/초|sec/i.test(displayValue)) return displayValue.includes('sec') ? `${value}s` : `${value}초`;
-    if (/미터|\bm\b/i.test(displayValue)) return displayValue.includes(' m') || displayValue.endsWith('m')
-        ? `${value}m`
-        : `${value}미터`;
-    return String(value);
+    const english = lang === 'en' || /reps|sec|total|\bm\b/i.test(displayValue);
+    if (/초|sec/i.test(displayValue)) return english ? `${value}s` : `${value}초`;
+    if (/미터|\bm\b/i.test(displayValue)) return english ? `${value}m` : `${value}미터`;
+    if (/총|total/i.test(displayValue)) return english ? `${value} total` : `총 ${value}회`;
+    return english ? `${value} reps` : `${value}회`;
 }
 
 export function applySwapConversion(
@@ -113,39 +113,40 @@ export function relocalizeMoves(moves: ActiveMove[], wod: PoolWod, lang: Lang): 
     });
 }
 
-export function swapStorageKey(dayKey: string, track: string): string {
-    return `wb-swaps:${dayKey}:${track}`;
+export function swapStorageKey(dayKey: string, track: string, wodId: string): string {
+    return `wb-swaps:${dayKey}:${track}:${wodId}`;
 }
 
 export interface StoredSwap {
-    slot: number;
+    originalId: string;
     movementId: string;
     value: number;
     unit: MeasureUnit;
 }
 
-export function readStoredSwaps(dayKey: string, track: string): StoredSwap[] {
+export function readStoredSwaps(dayKey: string, track: string, wodId: string): StoredSwap[] {
     try {
-        const raw = localStorage.getItem(swapStorageKey(dayKey, track));
+        const raw = localStorage.getItem(swapStorageKey(dayKey, track, wodId));
         if (!raw) return [];
         const parsed = JSON.parse(raw) as StoredSwap[];
-        return Array.isArray(parsed) ? parsed : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter((item) => typeof item?.originalId === 'string' && typeof item?.movementId === 'string');
     } catch {
         return [];
     }
 }
 
-export function persistSwaps(dayKey: string, track: string, moves: ActiveMove[]): void {
+export function persistSwaps(dayKey: string, track: string, wodId: string, moves: ActiveMove[]): void {
     const stored: StoredSwap[] = moves
         .filter((move) => move.swapped)
         .map((move) => ({
-            slot: move.slot,
+            originalId: move.originalId,
             movementId: move.movementId,
             value: move.value,
             unit: move.unit,
         }));
     try {
-        localStorage.setItem(swapStorageKey(dayKey, track), JSON.stringify(stored));
+        localStorage.setItem(swapStorageKey(dayKey, track, wodId), JSON.stringify(stored));
     } catch {
         /* ignore */
     }
@@ -154,7 +155,7 @@ export function persistSwaps(dayKey: string, track: string, moves: ActiveMove[])
 export function applyStoredSwaps(moves: ActiveMove[], stored: StoredSwap[], lang: Lang): ActiveMove[] {
     if (stored.length === 0) return moves;
     return moves.map((move) => {
-        const found = stored.find((item) => item.slot === move.slot);
+        const found = stored.find((item) => item.originalId === move.originalId);
         if (!found) return move;
         const target = getMovement(found.movementId);
         if (!target) return move;
@@ -168,5 +169,13 @@ export function applyStoredSwaps(moves: ActiveMove[], stored: StoredSwap[], lang
             name: target.name,
         };
     });
+}
+
+export function visibleSwaps(
+    swaps: MovementSwap[],
+    currentMovementIds: readonly string[],
+): MovementSwap[] {
+    const taken = new Set(currentMovementIds);
+    return swaps.filter((swap) => !taken.has(swap.targetId));
 }
 

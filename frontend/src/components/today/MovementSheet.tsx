@@ -5,6 +5,7 @@ import Typography from '@mui/material/Typography';
 import CloseIcon from '@mui/icons-material/Close';
 import { getMovement, resolveSvgMotion } from '../../lib/catalog';
 import type { CatalogMovement, MovementSwap } from '../../lib/catalogTypes';
+import { visibleSwaps } from '../../lib/movementSwap';
 import type { Lang } from '../../lib/locale';
 import { demoSearchUrl, equipmentLabel, type TodayCopy } from '../../lib/todayCopy';
 import type { WindowClass } from '../../lib/windowClass';
@@ -18,6 +19,7 @@ interface MovementSheetProps {
     windowClass: WindowClass;
     onClose: () => void;
     onSwap: (swap: MovementSwap) => void;
+    currentMovementIds: readonly string[];
 }
 
 export default function MovementSheet({
@@ -27,6 +29,7 @@ export default function MovementSheet({
     windowClass,
     onClose,
     onSwap,
+    currentMovementIds,
 }: MovementSheetProps) {
     const expanded = windowClass === 'expanded';
     const medium = windowClass === 'medium';
@@ -109,7 +112,7 @@ export default function MovementSheet({
                 <Typography sx={{ mt: 2, mb: 0.5, color: 'var(--wb-text-secondary)', fontWeight: 600 }}>
                     {copy.noGear}
                 </Typography>
-                {movement.swaps.map((swap) => {
+                {visibleSwaps(movement.swaps, currentMovementIds).map((swap) => {
                     const target = getMovement(swap.targetId);
                     if (!target) return null;
                     return (
@@ -117,6 +120,7 @@ export default function MovementSheet({
                             key={swap.targetId}
                             name={target.name[lang]}
                             gear={equipmentLabel(target.equipment, lang)}
+                            reason={swap.reason[lang]}
                             action={copy.swapAction}
                             onSwap={() => onSwap(swap)}
                         />

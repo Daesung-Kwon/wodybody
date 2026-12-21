@@ -3,6 +3,7 @@ import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import { NAV_ITEMS } from './navItems';
 import { wbSize } from '../../theme/constitution';
+import { useLocale } from '../../contexts/LocaleContext';
 
 interface NavRailProps {
     currentPage: string;
@@ -10,6 +11,7 @@ interface NavRailProps {
 }
 
 export default function NavRail({ currentPage, onPageChange }: NavRailProps) {
+    const { copy } = useLocale();
     return (
         <Box
             component="nav"
@@ -32,7 +34,7 @@ export default function NavRail({ currentPage, onPageChange }: NavRailProps) {
                     <ButtonBase
                         key={item.id}
                         onClick={() => onPageChange(item.id)}
-                        aria-label={item.label}
+                        aria-label={copy.nav[item.id] ?? item.label}
                         aria-current={active ? 'page' : undefined}
                         sx={{
                             minHeight: 64,
@@ -45,7 +47,7 @@ export default function NavRail({ currentPage, onPageChange }: NavRailProps) {
                     >
                         <Icon fontSize="small" />
                         <Typography sx={{ fontSize: '0.7rem', fontWeight: active ? 700 : 500 }}>
-                            {item.label}
+                            {copy.nav[item.id] ?? item.label}
                         </Typography>
                     </ButtonBase>
                 );

@@ -108,7 +108,7 @@ export default function TimerPage() {
                 };
             }
             setAssignment(data);
-            setMoves(poolMoves.map((move) => ({ reps: compactMeasure(move.displayValue), name: move.name[session?.lang ?? lang] })));
+            setMoves(poolMoves.map((move) => ({ reps: compactMeasure(move.displayValue, session?.lang ?? lang), name: move.name[session?.lang ?? lang] })));
             setElapsed(0);
             setPhase(poolMoves.length > 0 || pool ? 'running' : 'empty');
             return;
@@ -119,7 +119,7 @@ export default function TimerPage() {
             const prog = data.program;
             if (session?.moves?.length) {
                 setMoves(session.moves.map((move) => ({
-                    reps: compactMeasure(move.displayValue),
+                    reps: compactMeasure(move.displayValue, session.lang),
                     name: move.name[session.lang],
                 })));
                 if (session.durationMinutes) {
@@ -131,7 +131,7 @@ export default function TimerPage() {
             }
             if (poolMoves.length > 0) {
                 setMoves(poolMoves.map((move) => ({
-                    reps: compactMeasure(move.displayValue),
+                    reps: compactMeasure(move.displayValue, lang),
                     name: move.name[lang],
                 })));
                 setPhase('running');
@@ -153,7 +153,7 @@ export default function TimerPage() {
         } catch (e: unknown) {
             if (poolMoves.length > 0) {
                 setMoves(poolMoves.map((move) => ({
-                    reps: compactMeasure(move.displayValue),
+                    reps: compactMeasure(move.displayValue, lang),
                     name: move.name[lang],
                 })));
                 setPhase('running');
@@ -358,7 +358,18 @@ export default function TimerPage() {
                                     <Typography sx={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                                         {move.reps}
                                     </Typography>
-                                    <Typography sx={{ color: 'var(--wb-text-secondary)', fontSize: '0.8rem' }}>
+                                    <Typography
+                                        sx={{
+                                            color: 'var(--wb-text-secondary)',
+                                            fontSize: '0.72rem',
+                                            wordBreak: 'keep-all',
+                                            overflowWrap: 'normal',
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis',
+                                            lineHeight: 1.25,
+                                        }}
+                                    >
                                         {move.name}
                                     </Typography>
                                 </Box>
@@ -395,8 +406,8 @@ export default function TimerPage() {
                         <Typography sx={{ fontWeight: 700, mb: 1.5 }}>동작</Typography>
                         {moves.map((move) => (
                             <Box key={move.name} sx={{ display: 'flex', gap: 2, py: 1, borderBottom: '1px solid var(--wb-border-subtle)' }}>
-                                <Typography sx={{ width: 48, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{move.reps}</Typography>
-                                <Typography>{move.name}</Typography>
+                                <Typography sx={{ width: 72, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{move.reps}</Typography>
+                                <Typography sx={{ wordBreak: 'keep-all' }}>{move.name}</Typography>
                             </Box>
                         ))}
                         <Typography sx={{ fontWeight: 700, mt: 3, mb: 1 }}>구간 기록</Typography>

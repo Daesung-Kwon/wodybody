@@ -122,7 +122,7 @@ const AppShellLayout: React.FC = () => {
 
     const rawPage = location.pathname.replace(/^\//, '').split('/')[0] || 'today';
     const page = rawPage === 'create' ? 'library' : rawPage;
-    const title = page === 'today' ? copy.pageTitle : (PAGE_TITLE[page] || '오늘');
+    const title = copy.nav[page] ?? PAGE_TITLE[page] ?? copy.pageTitle;
     const onPageChange = (p: string) => navigate(`/${p}`);
 
     const outlet = (

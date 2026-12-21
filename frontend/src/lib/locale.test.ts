@@ -20,4 +20,13 @@ describe('KO/EN toggle persistence', () => {
         persistLang('ko');
         expect(readStoredLang()).toBe('ko');
     });
+
+    it('uses English nav and swap status copy', async () => {
+        const { TODAY_COPY } = await import('./todayCopy');
+        expect(TODAY_COPY.en.nav.today).toBe('Today');
+        expect(TODAY_COPY.en.nav.history).toBe('History');
+        expect(TODAY_COPY.en.nav.library).toBe('Library');
+        expect(TODAY_COPY.en.nav.preferences).toBe('Settings');
+        expect(TODAY_COPY.en.swappedStatus('Squat Jump', 'Air Squat')).toBe('Swapped Squat Jump to Air Squat.');
+    });
 });

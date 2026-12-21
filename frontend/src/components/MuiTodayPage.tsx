@@ -46,6 +46,7 @@ import {
     persistDayOffset,
     persistTrack,
     poolWodFor,
+    wodIdFor,
     readDayOffset,
     readStoredTrack,
     wrapDayIndex,
@@ -145,7 +146,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
             return;
         }
         const base = baseMovesFromWod(wod, lang);
-        const stored = readStoredSwaps(dayKey, trackId);
+        const stored = readStoredSwaps(dayKey, trackId, wodIdFor(wod));
         setMoves(applyStoredSwaps(base, stored, lang));
         writePoolCache({ dayKey, trackId, dayIndex, wod });
     }, [wod, lang, dayKey, trackId, dayIndex]);
@@ -236,7 +237,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
         if (!current || !target) return;
         const next = swapMove(moves, openSlot, swap, lang);
         setMoves(next);
-        persistSwaps(dayKey, trackId, next);
+        if (wod) persistSwaps(dayKey, trackId, wodIdFor(wod), next);
         setStatus(copy.swappedStatus(current.name[lang], target.name[lang]));
         setOpenSlot(null);
         track('movement_swap');
@@ -490,7 +491,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                             }}
                             sx={{ mt: 0.5, px: 0, minHeight: 44, color: 'var(--wb-text-tertiary)' }}
                         >
-                            {xaiOn ? '동의 철회' : 'AI 추천 동의'}
+                            {xaiOn ? copy.aiWithdraw : copy.aiConsent}
                         </Button>
                     </Box>
                 ) : (
@@ -506,7 +507,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                         }}
                         sx={{ mt: 1, px: 0, minHeight: 44, color: 'var(--wb-text-tertiary)' }}
                     >
-                        {xaiOn ? '동의 철회' : 'AI 추천 동의'}
+                        {xaiOn ? copy.aiWithdraw : copy.aiConsent}
                     </Button>
                 )}
             </Box>
@@ -553,6 +554,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                     windowClass={windowClass}
                     onClose={() => setOpenSlot(null)}
                     onSwap={handleSwap}
+                    currentMovementIds={localizedMoves.map((move) => move.movementId)}
                 />
             ) : null}
             <XaiTransferConsentDialog

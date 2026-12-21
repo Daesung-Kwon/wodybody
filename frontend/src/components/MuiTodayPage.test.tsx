@@ -132,7 +132,27 @@ describe('MuiTodayPage dated WOD', () => {
         fireEvent.click(await screen.findByRole('button', { name: first!.name.ko }));
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
         expect(screen.getByText('10초 동작 영상 보기 ↗')).toBeInTheDocument();
-        fireEvent.click(screen.getAllByText('이 동작으로 바꾸기')[0]);
+        fireEvent.click(screen.getAllByRole('button', { name: /이 동작으로 바꾸기/ })[0]);
         expect(await screen.findByText('대안')).toBeInTheDocument();
+    });
+
+    it('does not carry a swap into Another WOD', async () => {
+        vi.mocked(todayApi.getToday).mockResolvedValue(
+            assignment('10/17(금) M-Fit', '2026-10-17T09:00:00'),
+        );
+        vi.mocked(todayApi.refresh).mockRejectedValue(new Error('offline'));
+        renderToday();
+        const firstWod = poolWodFor(dayIndexForDate(assignmentDate()), 'bodyweight');
+        const first = getMovement(firstWod!.movements[0].movementId);
+        fireEvent.click(await screen.findByRole('button', { name: first!.name.ko }));
+        fireEvent.click(screen.getAllByRole('button', { name: /이 동작으로 바꾸기/ })[0]);
+        expect(await screen.findByText('대안')).toBeInTheDocument();
+
+        fireEvent.click(screen.getByRole('button', { name: '다른 운동' }));
+        const nextWod = poolWodFor(dayIndexForDate(assignmentDate()) + 1, 'bodyweight');
+        expect(await screen.findByText(nextWod!.title.ko)).toBeInTheDocument();
+        expect(screen.queryByText('대안')).not.toBeInTheDocument();
+        const nextFirst = getMovement(nextWod!.movements[0].movementId);
+        expect(screen.getByRole('button', { name: nextFirst!.name.ko })).toBeInTheDocument();
     });
 });

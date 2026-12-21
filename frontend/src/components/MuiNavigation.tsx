@@ -27,6 +27,7 @@ import {
     ExitToApp as LogoutIcon,
     Home as HomeIcon,
     Timer as TimerIcon,
+    Sensors as SensorsIcon,
     TrendingUp as TrendingUpIcon,
     Info as InfoIcon,
     DarkMode as DarkModeIcon,
@@ -69,6 +70,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
         { id: 'history', label: '기록', icon: <TrendingUpIcon /> },
         { id: 'library', label: '라이브러리', icon: <FitnessCenterIcon /> },
         { id: 'preferences', label: '설정', icon: <SettingsIcon /> },
+        { id: 'live', label: '라이브', icon: <SensorsIcon /> },
         { id: 'burnfat', label: 'BurnFat', icon: <TimerIcon /> },
     ];
 

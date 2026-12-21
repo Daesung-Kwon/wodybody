@@ -102,7 +102,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
     const [offset, setOffset] = useState(0);
     const [moves, setMoves] = useState<ActiveMove[]>([]);
     const [openSlot, setOpenSlot] = useState<number | null>(null);
-    const [status, setStatus] = useState<string | null>(null);
+    const [swapNotice, setSwapNotice] = useState<{ fromId: string; toId: string } | null>(null);
     const [timerLocked, setTimerLocked] = useState(() => isTimerRunning());
 
     const day = assignmentDate();
@@ -174,7 +174,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
     const handleTrack = (next: TrackId) => {
         persistTrack(next);
         setTrackId(next);
-        setStatus(null);
+        setSwapNotice(null);
         setOpenSlot(null);
         track('track_switch');
     };
@@ -191,7 +191,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
             const next = offset + 1;
             setOffset(next);
             persistDayOffset(day, next);
-            setStatus(null);
+            setSwapNotice(null);
             setOpenSlot(null);
             setRefreshing(false);
         }
@@ -238,7 +238,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
         const next = swapMove(moves, openSlot, swap, lang);
         setMoves(next);
         if (wod) persistSwaps(dayKey, trackId, wodIdFor(wod), next);
-        setStatus(copy.swappedStatus(current.name[lang], target.name[lang]));
+        setSwapNotice({ fromId: current.movementId, toId: target.id });
         setOpenSlot(null);
         track('movement_swap');
     };
@@ -323,6 +323,11 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
     const rows = [0, 1, 2, 3].map((slot) => localizedMoves.find((move) => move.slot === slot) ?? null);
     const openMove = openSlot == null ? undefined : localizedMoves.find((move) => move.slot === openSlot);
     const openMovement = openMove ? getMovement(openMove.movementId) : undefined;
+    const swappedFrom = swapNotice ? getMovement(swapNotice.fromId) : undefined;
+    const swappedTo = swapNotice ? getMovement(swapNotice.toId) : undefined;
+    const status = swappedFrom && swappedTo
+        ? copy.swappedStatus(swappedFrom.name[lang], swappedTo.name[lang])
+        : null;
 
     if (busy) {
         return (

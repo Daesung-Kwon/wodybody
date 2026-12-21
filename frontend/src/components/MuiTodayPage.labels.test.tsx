@@ -5,6 +5,10 @@ import { ThemeProvider } from '../theme/ThemeProvider';
 import { LocaleProvider } from '../contexts/LocaleContext';
 import { seoulToday } from '../lib/wodTitleDate';
 import { exerciseApi, personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
+import { assignmentDate, dayIndexForDate, poolWodFor } from '../lib/wodPool';
+import { getMovement } from '../lib/catalog';
+import { visibleSwaps } from '../lib/movementSwap';
+import { TODAY_COPY } from '../lib/todayCopy';
 import MuiTodayPage from './MuiTodayPage';
 import LangToggle from './today/LangToggle';
 import { useLocale } from '../contexts/LocaleContext';
@@ -101,5 +105,19 @@ describe('today workout labels', () => {
         expect(screen.getByRole('button', { name: 'Another WOD' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'AI recommendation consent' })).toBeInTheDocument();
         expect(localStorage.getItem('wb-lang')).toBe('en');
+    });
+
+    it('relocalizes the swap toast when the language changes', async () => {
+        renderToday();
+        const wod = poolWodFor(dayIndexForDate(assignmentDate()), 'bodyweight');
+        const first = getMovement(wod!.movements[0].movementId);
+        const swap = visibleSwaps(first!.swaps, wod!.movements.map((move) => move.movementId))[0];
+        const target = getMovement(swap.targetId);
+        fireEvent.click(await screen.findByRole('button', { name: first!.name.ko }));
+        fireEvent.click(screen.getAllByRole('button', { name: /이 동작으로 바꾸기/ })[0]);
+        expect(await screen.findByText(TODAY_COPY.ko.swappedStatus(first!.name.ko, target!.name.ko))).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: '언어 전환' }));
+        expect(await screen.findByText(TODAY_COPY.en.swappedStatus(first!.name.en, target!.name.en))).toBeInTheDocument();
+        expect(screen.queryByText(TODAY_COPY.ko.swappedStatus(first!.name.ko, target!.name.ko))).not.toBeInTheDocument();
     });
 });

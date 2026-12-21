@@ -4,6 +4,7 @@ import App from './App';
 import { ThemeProvider } from './theme/ThemeProvider';
 
 test('renders public landing with login link', async () => {
+    localStorage.setItem('wb-lang', 'ko');
     render(
         <ThemeProvider>
             <App />

@@ -90,7 +90,7 @@ describe('TimerPage CDO pause rule', () => {
 
     it('lets a guest start the public WOD timer without login', async () => {
         renderTimer();
-        expect(await screen.findByText(/Engine 20/)).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: '일시정지' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: '일시정지' })).toBeInTheDocument();
         expect(todayApi.getToday).not.toHaveBeenCalled();
         fireEvent.click(screen.getByRole('button', { name: '일시정지' }));

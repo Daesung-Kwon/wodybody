@@ -33,6 +33,8 @@ function applyCssVars(mode: 'light' | 'dark'): void {
     root.style.setProperty('--wb-modal-surface', t.modalSurface);
     root.style.setProperty('--wb-modal-border', t.modalBorder);
     root.style.setProperty('--wb-modal-scrim', t.modalScrim);
+    root.style.setProperty('--wb-motion-bg', t.motionBg);
+    root.style.setProperty('--wb-motion-stroke', t.motionStroke);
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {

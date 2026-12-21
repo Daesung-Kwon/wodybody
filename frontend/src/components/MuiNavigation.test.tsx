@@ -1,13 +1,16 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../theme/ThemeProvider';
+import { LocaleProvider } from '../contexts/LocaleContext';
 import MuiNavigation from './MuiNavigation';
 
 describe('MuiNavigation labels', () => {
     it('uses Korean names for history and library and keeps the route ids', () => {
+        localStorage.setItem('wb-lang', 'ko');
         const onPageChange = vi.fn();
         render(
             <ThemeProvider>
+                <LocaleProvider>
                 <MuiNavigation
                     user={{ id: 1, email: 'review@example.com', name: '리뷰' }}
                     currentPage="today"
@@ -16,6 +19,7 @@ describe('MuiNavigation labels', () => {
                     onNotifications={() => undefined}
                     unreadCount={0}
                 />
+                </LocaleProvider>
             </ThemeProvider>,
         );
 

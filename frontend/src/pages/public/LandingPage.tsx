@@ -3,28 +3,55 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import { LANDING_SAMPLE_WOD } from '../../content/landingSample';
-import { formatSeoulDateLine, formatKrwRange } from '../../lib/formatDisplay';
-import { seoulToday } from '../../lib/wodTitleDate';
+import { formatKrwRange } from '../../lib/formatDisplay';
 import { track, type FakeDoorPlan } from '../../lib/analytics';
 import { useWindowClass } from '../../hooks/useWindowClass';
 import { horizontalPadding } from '../../lib/windowClass';
 import { WbPrimaryButton, WbTonalButton } from '../../components/wb/WbButtons';
 import FakeDoorDone from './FakeDoorDone';
+import { useLocale } from '../../contexts/LocaleContext';
+import { assignmentDate, dateKey, dayIndexForDate, poolWodFor, readDayOffset, readStoredTrack, wodIdFor, wrapDayIndex } from '../../lib/wodPool';
+import { applyStoredSwaps, baseMovesFromWod, compactMeasure, readStoredSwaps } from '../../lib/movementSwap';
+import { writeTimerSession } from '../../lib/todaySession';
+import type { ActiveMove, PoolWod } from '../../lib/catalogTypes';
+
+function featuredGuestWod(lang: 'ko' | 'en'): { wod: PoolWod; moves: ActiveMove[]; dayKey: string } | null {
+    const day = assignmentDate();
+    const dayKey = dateKey(day);
+    const track = readStoredTrack();
+    const dayIndex = wrapDayIndex(dayIndexForDate(day) + readDayOffset(day));
+    const wod = poolWodFor(dayIndex, track);
+    if (!wod) return null;
+    const moves = applyStoredSwaps(
+        baseMovesFromWod(wod, lang),
+        readStoredSwaps(dayKey, track, wodIdFor(wod)),
+        lang,
+    );
+    return { wod, moves, dayKey };
+}
 
 function WodCard({ onStart }: { onStart: () => void }) {
-    const wod = LANDING_SAMPLE_WOD;
+    const { lang, copy } = useLocale();
+    const featured = featuredGuestWod(lang);
+    if (!featured) {
+        return (
+            <Box sx={{ bgcolor: 'var(--wb-surface)', borderRadius: '16px', p: 2 }}>
+                <Typography sx={{ color: 'var(--wb-text)' }}>{copy.empty}</Typography>
+            </Box>
+        );
+    }
+    const { wod, moves } = featured;
     return (
         <Box sx={{ bgcolor: 'var(--wb-surface)', borderRadius: '16px', p: 2 }}>
             <Typography sx={{ color: 'var(--wb-text-secondary)', fontWeight: 600 }}>
-                {wod.pattern}&nbsp;&nbsp;{wod.minutes}분&nbsp;&nbsp;{wod.difficulty}
+                {wod.metaLine[lang]}
             </Typography>
             <Typography variant="h4" sx={{ mt: 1, mb: 1.5, fontWeight: 700, color: 'var(--wb-text)' }}>
-                {wod.title}
+                {wod.title[lang]}
             </Typography>
-            {wod.moves.map((move) => (
+            {moves.map((move) => (
                 <Box
-                    key={move.name}
+                    key={`${move.originalId}-${move.movementId}`}
                     sx={{
                         display: 'flex',
                         gap: 2,
@@ -34,19 +61,21 @@ function WodCard({ onStart }: { onStart: () => void }) {
                 >
                     <Typography
                         sx={{
-                            width: 56,
+                            width: 72,
                             fontWeight: 700,
                             fontVariantNumeric: 'tabular-nums',
                             color: 'var(--wb-text)',
                         }}
                     >
-                        {move.reps}
+                        {compactMeasure(move.displayValue, lang)}
                     </Typography>
-                    <Typography sx={{ color: 'var(--wb-text)' }}>{move.name}</Typography>
+                    <Typography sx={{ color: 'var(--wb-text)', wordBreak: lang === 'ko' ? 'keep-all' : 'normal' }}>
+                        {move.name[lang]}
+                    </Typography>
                 </Box>
             ))}
             <WbPrimaryButton startIcon={<PlayArrowIcon />} onClick={onStart} sx={{ mt: 2 }}>
-                오늘 WOD 시작하기
+                {lang === 'en' ? "Start today's WOD" : '오늘 WOD 시작하기'}
             </WbPrimaryButton>
         </Box>
     );
@@ -101,14 +130,26 @@ export default function LandingPage() {
     const windowClass = useWindowClass();
     const pad = horizontalPadding(windowClass);
     const expanded = windowClass === 'expanded';
+    const { lang, copy } = useLocale();
     const [plan, setPlan] = useState<FakeDoorPlan | null>(null);
-    const today = seoulToday();
+    const today = assignmentDate();
 
     useEffect(() => {
         track('landing_view');
     }, []);
 
     const start = () => {
+        const featured = featuredGuestWod(lang);
+        if (featured) {
+            writeTimerSession({
+                dateKey: featured.dayKey,
+                track: featured.wod.track,
+                lang,
+                title: featured.wod.title,
+                durationMinutes: featured.wod.durationMinutes,
+                moves: featured.moves,
+            });
+        }
         track('start_today_wod');
         navigate('/timer');
     };
@@ -192,10 +233,10 @@ export default function LandingPage() {
             >
                 <Box sx={{ px: `${pad}px`, py: 2 }}>
                     <Typography sx={{ color: 'var(--wb-text-secondary)', fontWeight: 600 }}>
-                        {formatSeoulDateLine(today)}
+                        {copy.dateLine(today)}
                     </Typography>
                     <Typography variant="h3" component="h1" sx={{ fontWeight: 800, mt: 0.5, mb: 2 }}>
-                        오늘의 WOD
+                        {lang === 'en' ? "Today's WOD" : '오늘의 WOD'}
                     </Typography>
                     <WodCard onStart={start} />
                     {!expanded ? <Box sx={{ mt: 3 }}>{membership}</Box> : null}

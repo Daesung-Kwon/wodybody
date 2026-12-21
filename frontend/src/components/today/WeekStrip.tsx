@@ -3,7 +3,7 @@ import Typography from '@mui/material/Typography';
 import CheckIcon from '@mui/icons-material/Check';
 import type { WeekDay } from '../../lib/workoutProgress';
 
-export default function WeekStrip({ days }: { days: WeekDay[] }) {
+export default function WeekStrip({ days, labels }: { days: WeekDay[]; labels?: readonly string[] }) {
     return (
         <Box sx={{ display: 'flex', justifyContent: 'space-between', gap: 0.5 }}>
             {days.map((day) => (
@@ -35,7 +35,7 @@ export default function WeekStrip({ days }: { days: WeekDay[] }) {
                             fontWeight: day.isToday ? 700 : 500,
                         }}
                     >
-                        {day.label}
+                        {labels ? labels[new Date(`${day.key}T12:00:00`).getDay()] : day.label}
                     </Typography>
                 </Box>
             ))}

@@ -35,6 +35,9 @@ import TopBar from './components/shell/TopBar';
 import BottomTabBar from './components/shell/BottomTabBar';
 import NavRail from './components/shell/NavRail';
 import { useWindowClass } from './hooks/useWindowClass';
+import { LocaleProvider, useLocale } from './contexts/LocaleContext';
+import LangToggle from './components/today/LangToggle';
+import { track } from './lib/analytics';
 
 const BurnFatApp = React.lazy(() => import('./pages/BurnFatApp'));
 import {
@@ -83,6 +86,11 @@ const AppShellLayout: React.FC = () => {
     const location = useLocation();
     const windowClass = useWindowClass();
     const expanded = windowClass === 'expanded';
+    const { lang, copy, toggle } = useLocale();
+    const onToggleLang = () => {
+        toggle();
+        track('lang_switch');
+    };
 
     useEffect(() => {
         initNativeShell().catch(() => undefined);
@@ -114,7 +122,7 @@ const AppShellLayout: React.FC = () => {
 
     const rawPage = location.pathname.replace(/^\//, '').split('/')[0] || 'today';
     const page = rawPage === 'create' ? 'library' : rawPage;
-    const title = PAGE_TITLE[page] || '오늘';
+    const title = copy.nav[page] ?? PAGE_TITLE[page] ?? copy.pageTitle;
     const onPageChange = (p: string) => navigate(`/${p}`);
 
     const outlet = (
@@ -153,6 +161,7 @@ const AppShellLayout: React.FC = () => {
                             borderBottom: '1px solid var(--wb-border-subtle)',
                         }}
                     >
+                        {page === 'today' ? <LangToggle lang={lang} onToggle={onToggleLang} /> : null}
                         <IconButton
                             aria-label={unreadCount > 0 ? `알림 ${unreadCount}개` : '알림'}
                             onClick={() => navigate('/notifications')}
@@ -168,6 +177,8 @@ const AppShellLayout: React.FC = () => {
                         title={title}
                         unreadCount={unreadCount}
                         onNotifications={() => navigate('/notifications')}
+                        lang={page === 'today' ? lang : undefined}
+                        onToggleLang={page === 'today' ? onToggleLang : undefined}
                     />
                 )}
                 {outlet}
@@ -283,7 +294,9 @@ const App: React.FC = () => (
                 <BurnFatApp />
             </React.Suspense>
         ) : (
-            <AppInner />
+            <LocaleProvider>
+                <AppInner />
+            </LocaleProvider>
         )}
     </BrowserRouter>
 );

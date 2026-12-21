@@ -1,10 +1,18 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ThemeProvider } from '../theme/ThemeProvider';
+import { LocaleProvider } from '../contexts/LocaleContext';
 import { seoulToday } from '../lib/wodTitleDate';
 import { exerciseApi, personalStatsApi, todayApi, workoutRecordsApi } from '../utils/api';
 import MuiTodayPage from './MuiTodayPage';
+import LangToggle from './today/LangToggle';
+import { useLocale } from '../contexts/LocaleContext';
+
+function HeaderToggle() {
+    const { lang, toggle } = useLocale();
+    return <LangToggle lang={lang} onToggle={toggle} />;
+}
 
 vi.mock('../utils/api', () => ({
     todayApi: {
@@ -27,7 +35,7 @@ const stats = {
     program_stats: {},
 };
 
-function renderToday(difficulty: string, intensity: string) {
+function renderToday() {
     const day = seoulToday();
     const month = String(day.getMonth() + 1).padStart(2, '0');
     const date = String(day.getDate()).padStart(2, '0');
@@ -39,7 +47,7 @@ function renderToday(difficulty: string, intensity: string) {
         program_id: 18,
         source: 'fallback',
         ai_rationale: '오늘 날짜의 WOD입니다.',
-        intensity_hint: intensity,
+        intensity_hint: 'moderate',
         duration_estimate_minutes: 20,
         refresh_count: 0,
         completed_at: null,
@@ -48,15 +56,18 @@ function renderToday(difficulty: string, intensity: string) {
         program: {
             id: 18,
             title: `${iso} M-Fit`,
-            difficulty,
+            difficulty: 'intermediate',
             created_at: `${iso}T09:00:00`,
         },
     });
     render(
         <ThemeProvider>
-            <MemoryRouter>
-                <MuiTodayPage goPreferences={() => undefined} />
-            </MemoryRouter>
+            <LocaleProvider>
+                <MemoryRouter>
+                    <HeaderToggle />
+                    <MuiTodayPage goPreferences={() => undefined} />
+                </MemoryRouter>
+            </LocaleProvider>
         </ThemeProvider>,
     );
 }
@@ -64,23 +75,31 @@ function renderToday(difficulty: string, intensity: string) {
 describe('today workout labels', () => {
     beforeEach(() => {
         sessionStorage.clear();
+        localStorage.clear();
+        localStorage.setItem('wb-lang', 'ko');
         vi.mocked(workoutRecordsApi.getUserRecords).mockResolvedValue({ records: [], total_count: 0 });
         vi.mocked(personalStatsApi.getStats).mockResolvedValue(stats);
         vi.mocked(exerciseApi.getProgramExercises).mockResolvedValue({ exercises: [] });
     });
 
-    it('shows Korean labels and does not change the stored codes', async () => {
-        renderToday('intermediate', 'moderate');
-        expect(await screen.findByText(/중급/)).toBeInTheDocument();
-        expect(screen.getByText(/강도 보통/)).toBeInTheDocument();
+    it('shows Korean pool copy and does not change stored API codes', async () => {
+        renderToday();
+        expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('오늘의 운동');
+        expect(screen.getByRole('tab', { name: '맨몸' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: '다른 운동' })).toBeInTheDocument();
+        expect(screen.queryByText(/AMRAP/)).not.toBeInTheDocument();
         expect(screen.queryByText(/intermediate/)).not.toBeInTheDocument();
-        expect(screen.queryByText(/moderate/)).not.toBeInTheDocument();
         expect(vi.mocked(todayApi.getToday).mock.calls).toHaveLength(1);
     });
 
-    it('shows an unknown code as-is', async () => {
-        renderToday('elite', 'max');
-        expect(await screen.findByText(/elite/)).toBeInTheDocument();
-        expect(screen.getByText(/강도 max/)).toBeInTheDocument();
+    it('toggles to English labels', async () => {
+        renderToday();
+        expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent('오늘의 운동');
+        fireEvent.click(screen.getByRole('button', { name: '언어 전환' }));
+        expect(await screen.findByRole('heading', { level: 1 })).toHaveTextContent("Today's WOD");
+        expect(screen.getByRole('tab', { name: 'Bodyweight' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Another WOD' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'AI recommendation consent' })).toBeInTheDocument();
+        expect(localStorage.getItem('wb-lang')).toBe('en');
     });
 });

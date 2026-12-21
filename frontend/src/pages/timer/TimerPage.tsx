@@ -22,6 +22,10 @@ import { WbOutlineButton, WbPrimaryButton, WbTonalButton } from '../../component
 import WbSkeleton from '../../components/wb/WbSkeleton';
 import { useAuth } from '../../contexts/AuthContext';
 import { LANDING_SAMPLE_WOD } from '../../content/landingSample';
+import { resolveInitialLang } from '../../lib/locale';
+import { baseMovesFromWod, compactMeasure } from '../../lib/movementSwap';
+import { assignmentDate, dayIndexForDate, poolWodFor, readStoredTrack } from '../../lib/wodPool';
+import { readTimerSession, setTimerRunning } from '../../lib/todaySession';
 
 type TimerPhase = 'loading' | 'ready' | 'running' | 'paused' | 'saving' | 'done' | 'error' | 'empty';
 
@@ -61,6 +65,7 @@ export default function TimerPage() {
     const expanded = windowClass === 'expanded';
     const [assignment, setAssignment] = useState<DailyAssignment | null>(null);
     const [moves, setMoves] = useState<WodMove[]>([]);
+    const lang = resolveInitialLang();
     const [phase, setPhase] = useState<TimerPhase>('loading');
     const [error, setError] = useState<string | null>(null);
     const [elapsed, setElapsed] = useState(0);
@@ -84,18 +89,55 @@ export default function TimerPage() {
         if (!ready) return;
         setPhase('loading');
         setError(null);
+        const session = readTimerSession();
+        const day = assignmentDate();
+        const pool = poolWodFor(dayIndexForDate(day), session?.track ?? readStoredTrack());
+        const poolMoves = session?.moves?.length
+            ? session.moves
+            : pool
+                ? baseMovesFromWod(pool, session?.lang ?? lang)
+                : [];
+
         if (!user) {
             const data = guestAssignment();
+            if (pool) {
+                data.duration_estimate_minutes = session?.durationMinutes ?? pool.durationMinutes;
+                data.program = {
+                    ...data.program!,
+                    title: (session?.title ?? pool.title)[session?.lang ?? lang],
+                };
+            }
             setAssignment(data);
-            setMoves(LANDING_SAMPLE_WOD.moves.map((move) => ({ reps: move.reps, name: move.name })));
+            setMoves(poolMoves.map((move) => ({ reps: compactMeasure(move.displayValue, session?.lang ?? lang), name: move.name[session?.lang ?? lang] })));
             setElapsed(0);
-            setPhase('running');
+            setPhase(poolMoves.length > 0 || pool ? 'running' : 'empty');
             return;
         }
         try {
             const data = await todayApi.getToday();
             setAssignment(data);
             const prog = data.program;
+            if (session?.moves?.length) {
+                setMoves(session.moves.map((move) => ({
+                    reps: compactMeasure(move.displayValue, session.lang),
+                    name: move.name[session.lang],
+                })));
+                if (session.durationMinutes) {
+                    data.duration_estimate_minutes = session.durationMinutes;
+                }
+                setPhase('running');
+                setElapsed(0);
+                return;
+            }
+            if (poolMoves.length > 0) {
+                setMoves(poolMoves.map((move) => ({
+                    reps: compactMeasure(move.displayValue, lang),
+                    name: move.name[lang],
+                })));
+                setPhase('running');
+                setElapsed(0);
+                return;
+            }
             if (!prog || !programIsForDay(prog, seoulToday()) || !data.program_id) {
                 setPhase('empty');
                 return;
@@ -109,6 +151,15 @@ export default function TimerPage() {
             setPhase('running');
             setElapsed(0);
         } catch (e: unknown) {
+            if (poolMoves.length > 0) {
+                setMoves(poolMoves.map((move) => ({
+                    reps: compactMeasure(move.displayValue, lang),
+                    name: move.name[lang],
+                })));
+                setPhase('running');
+                setElapsed(0);
+                return;
+            }
             setError(e instanceof Error ? e.message : '타이머를 불러오지 못했습니다');
             setPhase('error');
         }
@@ -116,8 +167,15 @@ export default function TimerPage() {
 
     useEffect(() => {
         void load();
-        return () => clearTick();
+        return () => {
+            clearTick();
+            setTimerRunning(false);
+        };
     }, [load]);
+
+    useEffect(() => {
+        setTimerRunning(phase === 'running');
+    }, [phase]);
 
     useEffect(() => {
         if (phase !== 'running') {
@@ -132,9 +190,12 @@ export default function TimerPage() {
 
     const title = useMemo(() => {
         if (!visible) return '타이머';
-        const mins = assignment?.duration_estimate_minutes;
-        return mins ? `${visible.title} AMRAP ${mins}분` : visible.title;
-    }, [assignment?.duration_estimate_minutes, visible]);
+        const session = readTimerSession();
+        if (session?.title) return session.title[session.lang];
+        const pool = poolWodFor(dayIndexForDate(assignmentDate()), readStoredTrack());
+        if (pool) return pool.title[lang];
+        return visible.title;
+    }, [lang, visible]);
 
     const complete = async () => {
         const seconds = Math.max(1, elapsed);
@@ -297,7 +358,18 @@ export default function TimerPage() {
                                     <Typography sx={{ fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                                         {move.reps}
                                     </Typography>
-                                    <Typography sx={{ color: 'var(--wb-text-secondary)', fontSize: '0.8rem' }}>
+                                    <Typography
+                                        sx={{
+                                            color: 'var(--wb-text-secondary)',
+                                            fontSize: '0.72rem',
+                                            wordBreak: 'keep-all',
+                                            overflowWrap: 'normal',
+                                            whiteSpace: 'nowrap',
+                                            overflow: 'hidden',
+                                            textOverflow: 'ellipsis',
+                                            lineHeight: 1.25,
+                                        }}
+                                    >
                                         {move.name}
                                     </Typography>
                                 </Box>
@@ -334,8 +406,8 @@ export default function TimerPage() {
                         <Typography sx={{ fontWeight: 700, mb: 1.5 }}>동작</Typography>
                         {moves.map((move) => (
                             <Box key={move.name} sx={{ display: 'flex', gap: 2, py: 1, borderBottom: '1px solid var(--wb-border-subtle)' }}>
-                                <Typography sx={{ width: 48, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{move.reps}</Typography>
-                                <Typography>{move.name}</Typography>
+                                <Typography sx={{ width: 72, fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>{move.reps}</Typography>
+                                <Typography sx={{ wordBreak: 'keep-all' }}>{move.name}</Typography>
                             </Box>
                         ))}
                         <Typography sx={{ fontWeight: 700, mt: 3, mb: 1 }}>구간 기록</Typography>

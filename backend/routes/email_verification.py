@@ -44,9 +44,10 @@ def request_verification():
         
         # 이메일 전송
         success, message = send_verification_code(
-            email, 
+            email,
             email_verification.verification_code,
-            user_name=''  # 회원가입이므로 이름이 없음
+            user_name='',
+            purpose='signup',
         )
         
         if not success:

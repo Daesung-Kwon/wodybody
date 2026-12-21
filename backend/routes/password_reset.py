@@ -44,9 +44,10 @@ def request_password_reset():
         
         # 이메일 전송
         success, message = send_verification_code(
-            email, 
+            email,
             password_reset.verification_code,
-            user.name
+            user.name,
+            purpose='password_reset',
         )
         
         if not success:

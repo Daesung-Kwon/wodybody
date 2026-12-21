@@ -61,9 +61,29 @@ def send_email_resend(to_email, subject, html_body, text_body):
         current_app.logger.error(f'Resend API 이메일 전송 중 예외: {str(e)}')
         return False, f"이메일 전송 중 오류가 발생했습니다: {str(e)}"
 
-def send_verification_code(email, verification_code, user_name=''):
-    """비밀번호 재설정 인증번호 이메일 전송 (Resend HTTP API 사용)"""
-    subject = '[WodyBody] 비밀번호 재설정 인증번호'
+_VERIFICATION_COPY = {
+    'signup': {
+        'subject': '[WodyBody] 회원가입 이메일 인증번호',
+        'heading': '회원가입 이메일 인증',
+        'lead': '회원가입을 위한 인증번호를 발송해 드립니다.',
+        'text_title': 'WodyBody 회원가입 이메일 인증',
+    },
+    'password_reset': {
+        'subject': '[WodyBody] 비밀번호 재설정 인증번호',
+        'heading': '비밀번호 재설정',
+        'lead': '비밀번호 재설정을 위한 인증번호를 발송해 드립니다.',
+        'text_title': 'WodyBody 비밀번호 재설정',
+    },
+}
+
+
+def verification_email_content(purpose, verification_code, user_name=''):
+    """목적별 인증 메일 제목·본문. purpose는 signup 또는 password_reset."""
+    copy = _VERIFICATION_COPY.get(purpose)
+    if copy is None:
+        raise ValueError(f'unknown verification purpose: {purpose}')
+    subject = copy['subject']
+    greeting = f"안녕하세요{', ' + user_name + '님' if user_name else ''}!"
     
     # HTML 이메일 본문
     html_body = f"""
@@ -126,11 +146,11 @@ def send_verification_code(email, verification_code, user_name=''):
         <div class="container">
             <div class="header">
                 <div class="logo">🏋️ WodyBody</div>
-                <h2>비밀번호 재설정</h2>
+                <h2>{copy['heading']}</h2>
             </div>
             
-            <p>안녕하세요{', ' + user_name + '님' if user_name else ''}!</p>
-            <p>비밀번호 재설정을 위한 인증번호를 발송해 드립니다.</p>
+            <p>{greeting}</p>
+            <p>{copy['lead']}</p>
             
             <div class="code-box">
                 {verification_code}
@@ -156,11 +176,11 @@ def send_verification_code(email, verification_code, user_name=''):
     
     # 텍스트 버전 (HTML을 지원하지 않는 이메일 클라이언트용)
     text_body = f"""
-    WodyBody 비밀번호 재설정
+    {copy['text_title']}
     
-    안녕하세요{', ' + user_name + '님' if user_name else ''}!
+    {greeting}
     
-    비밀번호 재설정을 위한 인증번호를 발송해 드립니다.
+    {copy['lead']}
     
     인증번호: {verification_code}
     
@@ -173,7 +193,14 @@ def send_verification_code(email, verification_code, user_name=''):
     WodyBody 팀
     """
     
-    # Resend HTTP API 사용 (Railway 호환)
+    return subject, html_body, text_body
+
+
+def send_verification_code(email, verification_code, user_name='', purpose='password_reset'):
+    """인증번호 이메일 전송. purpose로 회원가입과 비밀번호 재설정을 구분한다."""
+    subject, html_body, text_body = verification_email_content(
+        purpose, verification_code, user_name
+    )
     return send_email_resend(email, subject, html_body, text_body)
 
 def send_password_changed_notification(email, user_name=''):

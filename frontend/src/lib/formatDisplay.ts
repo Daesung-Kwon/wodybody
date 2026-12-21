@@ -7,21 +7,24 @@ export function formatSeoulDateLine(day: Date): string {
 }
 
 export function formatClock(seconds: number): string {
-    const safe = Math.max(0, Math.floor(seconds));
+    const finite = Number.isFinite(seconds) ? seconds : 0;
+    const safe = Math.max(0, Math.floor(finite));
     const m = Math.floor(safe / 60);
     const s = safe % 60;
     return `${m}:${s.toString().padStart(2, '0')}`;
 }
 
 export function formatClockPadded(seconds: number): string {
-    const safe = Math.max(0, Math.floor(seconds));
+    const finite = Number.isFinite(seconds) ? seconds : 0;
+    const safe = Math.max(0, Math.floor(finite));
     const m = Math.floor(safe / 60);
     const s = safe % 60;
     return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
 }
 
 export function formatMinutesSeconds(seconds: number): string {
-    const safe = Math.max(0, Math.round(seconds));
+    const finite = Number.isFinite(seconds) ? seconds : 0;
+    const safe = Math.max(0, Math.round(finite));
     const m = Math.floor(safe / 60);
     const s = safe % 60;
     if (m <= 0) return `${s}초`;

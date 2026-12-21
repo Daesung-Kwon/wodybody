@@ -35,6 +35,7 @@ function applyCssVars(mode: 'light' | 'dark'): void {
     root.style.setProperty('--wb-modal-scrim', t.modalScrim);
     root.style.setProperty('--wb-motion-bg', t.motionBg);
     root.style.setProperty('--wb-motion-stroke', t.motionStroke);
+    root.style.setProperty('--wb-studio-bg', t.studioBg);
 }
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {

@@ -22,6 +22,7 @@ export const wbDark = {
     modalScrim: 'rgba(0, 0, 0, 0.72)',
     motionBg: '#0F0F11',
     motionStroke: '#E5E5EA',
+    studioBg: '#0D1014',
 } as const;
 
 export const wbLight = {
@@ -43,6 +44,7 @@ export const wbLight = {
     modalScrim: 'rgba(0, 0, 0, 0.72)',
     motionBg: '#F2F2F7',
     motionStroke: '#1D1D1F',
+    studioBg: '#0D1014',
 } as const;
 
 export type WbTokens = {
@@ -64,6 +66,7 @@ export type WbTokens = {
     modalScrim: string;
     motionBg: string;
     motionStroke: string;
+    studioBg: string;
 };
 
 export const wbRadius = {

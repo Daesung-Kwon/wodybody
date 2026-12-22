@@ -144,7 +144,7 @@ CORS(app,
              # 누락 시 CORS preflight 가 막혀 코치 요청이 "Load failed" 로 실패.
              "X-Device-Secret"
          ],
-         "methods": ["GET", "POST", "PUT", "DELETE", "OPTIONS"]
+         "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
      }})
 
 # Database 초기화 (config/database.py에서 import)
@@ -178,6 +178,7 @@ from models.notification import Notifications
 from models.workout_record import WorkoutRecords
 from models.password_reset import PasswordReset
 from models.email_verification import EmailVerification
+from live_wod.models import CrewRoom, RoomSession, RoomParticipant, RoomAttendance  # noqa: F401
 
 
 # ==================================================================
@@ -331,6 +332,11 @@ app.register_blueprint(pt_recommendations.bp)
 # WODYBODY PT — 푸시 토큰 등록
 from routes import push as pt_push
 app.register_blueprint(pt_push.bp)
+
+# A안 라이브 WOD 방. LIVE_WOD_ENABLED=false 이면 테이블은 두고 API만 끈다.
+if os.environ.get('LIVE_WOD_ENABLED', 'true').strip().lower() not in ('0', 'false', 'no', 'off'):
+    from routes import live_wod as live_wod_routes
+    app.register_blueprint(live_wod_routes.bp)
 
 if os.environ.get('FLASK_ENV') == 'development':
     from routes import debug as debug_routes

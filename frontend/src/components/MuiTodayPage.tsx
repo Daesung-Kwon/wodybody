@@ -260,14 +260,15 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
         <Box
             sx={{
                 mb: expanded ? 2 : 1,
-                '@media (max-height: 620px)': { mb: 0 },
+                '@media (max-height: 640px)': { mb: 0 },
             }}
         >
             <Typography
                 sx={{
                     color: 'var(--wb-text-secondary)',
                     fontWeight: 600,
-                    '@media (max-height: 620px)': { fontSize: '0.8rem', lineHeight: 1.2 },
+                    wordBreak: 'keep-all',
+                    '@media (max-height: 640px)': { fontSize: '0.8rem', lineHeight: 1.2 },
                 }}
             >
                 {copy.dateLine(today)}
@@ -276,11 +277,12 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                 variant="h3"
                 component="h1"
                 sx={{
-                    fontWeight: 800,
+                    fontWeight: 700,
                     mt: 0.25,
                     color: 'var(--wb-text)',
                     fontSize: expanded ? undefined : '1.75rem',
-                    '@media (max-height: 620px)': { fontSize: '1.4rem', mt: 0, lineHeight: 1.2 },
+                    wordBreak: 'keep-all',
+                    '@media (max-height: 640px)': { fontSize: '1.35rem', mt: 0, lineHeight: 1.15 },
                 }}
             >
                 {copy.todayWorkout}
@@ -296,6 +298,8 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                     color: 'var(--wb-text)',
                     textDecoration: 'none',
                     fontWeight: 600,
+                    wordBreak: 'keep-all',
+                    '@media (max-height: 640px)': { mt: 0 },
                 }}
             >
                 {lang === 'en' ? 'Crew room' : '크루 방'}
@@ -304,7 +308,14 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
     );
 
     const streakCard = (
-        <Box sx={{ bgcolor: 'var(--wb-surface)', borderRadius: '16px', p: expanded ? 2 : 1.5 }}>
+        <Box
+            sx={{
+                bgcolor: 'var(--wb-surface)',
+                borderRadius: '16px',
+                p: expanded ? 2 : 1.5,
+                '@media (max-height: 640px)': { p: 1 },
+            }}
+        >
             <Box
                 sx={{
                     display: 'flex',
@@ -315,7 +326,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                 }}
             >
                 <Box sx={{ flexShrink: 0 }}>
-                    <Typography sx={{ fontWeight: 800, fontSize: '1.25rem', fontVariantNumeric: 'tabular-nums' }}>
+                    <Typography sx={{ fontWeight: 700, fontSize: '1.25rem', fontVariantNumeric: 'tabular-nums' }}>
                         {copy.streak(streak)}
                     </Typography>
                     <Typography sx={{ color: 'var(--wb-text-secondary)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
@@ -343,12 +354,14 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                 py: 1.5,
                 minHeight: 64,
                 color: 'var(--wb-text)',
+                wordBreak: 'keep-all',
+                '@media (max-height: 640px)': { mt: 0.75, py: 1, minHeight: 56 },
             }}
         >
             <GroupsOutlinedIcon sx={{ mr: 1.5, color: 'var(--wb-text)' }} />
             <Box sx={{ flex: 1 }}>
-                <Typography sx={{ fontWeight: 700 }}>{copy.crew}</Typography>
-                <Typography sx={{ color: 'var(--wb-text-secondary)', fontSize: '0.875rem' }}>
+                <Typography sx={{ fontWeight: 700, wordBreak: 'keep-all' }}>{copy.crew}</Typography>
+                <Typography sx={{ color: 'var(--wb-text-secondary)', fontSize: '0.875rem', wordBreak: 'keep-all' }}>
                     {copy.crewSub}
                 </Typography>
             </Box>
@@ -367,7 +380,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
 
     if (busy) {
         return (
-            <Box sx={{ px: `${pad}px`, py: 2 }} aria-busy="true" aria-label={copy.loading}>
+            <Box className="wb-today-page" sx={{ px: `${pad}px`, py: 2 }} aria-busy="true" aria-label={copy.loading}>
                 {header}
                 <WbSkeleton height={50} radius={12} />
                 <Box sx={{ bgcolor: 'var(--wb-surface)', borderRadius: '16px', p: 2, mt: 1.5 }}>
@@ -392,11 +405,12 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
 
     const wodCard = (
         <Box
+            data-today-wod-card=""
             sx={{
                 bgcolor: 'var(--wb-surface)',
                 borderRadius: '16px',
                 p: expanded ? 2 : 1.5,
-                '@media (max-height: 620px)': { px: 1, pt: 0.75, pb: 1 },
+                '@media (max-height: 640px)': { px: 1, pt: 0.5, pb: 0.75 },
             }}
         >
             {error ? (
@@ -429,6 +443,7 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                             whiteSpace: 'normal',
                             wordBreak: 'keep-all',
                             overflowWrap: 'break-word',
+                            '@media (max-height: 640px)': { fontSize: '0.8rem', lineHeight: 1.2 },
                         }}
                     >
                         {wod.metaLine[lang]}
@@ -443,12 +458,12 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
                             whiteSpace: 'nowrap',
-                            '@media (max-height: 620px)': { mt: 0.25, mb: 0.25, height: 26, fontSize: '1.15rem' },
+                            '@media (max-height: 640px)': { mt: 0.25, mb: 0.25, height: 24, fontSize: '1.1rem' },
                         }}
                     >
                         {wod.title[lang]}
                     </Typography>
-                    <Box sx={{ height: 192 }}>
+                    <Box sx={{ height: 192, '@media (max-height: 640px)': { height: 176 } }}>
                         {rows.map((move, slot) => (
                             <MovementRow
                                 key={slot}
@@ -481,9 +496,10 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                             <WbPrimaryButton
                                 startIcon={<PlayArrowIcon />}
                                 onClick={handleStart}
+                                data-today-start=""
                                 sx={{
                                     mt: 2,
-                                    '@media (max-height: 620px)': { mt: 0.25, minHeight: 48 },
+                                    '@media (max-height: 640px)': { mt: 0.25, minHeight: 48 },
                                 }}
                             >
                                 {copy.start}
@@ -515,11 +531,12 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
 
     return (
         <Box
+            className="wb-today-page"
             sx={{
                 display: expanded ? 'grid' : 'block',
                 gridTemplateColumns: expanded ? '2fr 1fr' : undefined,
                 minHeight: expanded ? 'calc(100vh - 0px)' : undefined,
-                pb: expanded ? 3 : 0,
+                pb: expanded ? 3 : 'var(--wb-today-tab-clearance)',
                 overflowX: 'hidden',
             }}
         >
@@ -527,14 +544,14 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                 sx={{
                     px: `${pad}px`,
                     py: expanded ? 2 : 1,
-                    '@media (max-height: 620px)': { py: 0 },
+                    '@media (max-height: 640px)': { py: 0 },
                 }}
             >
                 {header}
                 <TrackSegment track={trackId} copy={copy} onChange={handleTrack} />
                 {wodCard}
                 {!expanded ? (
-                    <Box sx={{ mt: 1 }}>
+                    <Box sx={{ mt: 1, '@media (max-height: 640px)': { mt: 0.75 } }}>
                         {streakCard}
                         {crewRow}
                         <Button

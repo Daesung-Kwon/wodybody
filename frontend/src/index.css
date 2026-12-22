@@ -32,6 +32,7 @@ body {
 :root {
     --wb-tab-bar-height: 64px;
     --wb-tab-bar-clearance: calc(var(--wb-tab-bar-height) + env(safe-area-inset-bottom, 0px) + 20px);
+    --wb-today-tab-clearance: calc(var(--wb-tab-bar-height) + env(safe-area-inset-bottom, 0px) + 24px);
 }
 
 #root {
@@ -47,6 +48,13 @@ body {
 .wb-route-with-tabbar {
     padding-bottom: var(--wb-tab-bar-clearance);
     box-sizing: border-box;
+}
+
+/* /today 전용: 탭 바 + safe-area + 24px 이상 스크롤 여백. */
+.wb-today-page {
+    padding-bottom: var(--wb-today-tab-clearance);
+    box-sizing: border-box;
+    word-break: keep-all;
 }
 
 /* iOS 키보드 대응 */

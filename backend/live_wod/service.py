@@ -10,7 +10,13 @@ from sqlalchemy.exc import IntegrityError
 
 from config.database import db
 from live_wod.models import CrewRoom, RoomAttendance, RoomParticipant, RoomSession
-from live_wod.summary import build_csv, format_summary_text, mark_label
+from live_wod.summary import (
+    CSV_HEADER,
+    build_csv,
+    format_summary_text,
+    today_status_label,
+    track_label,
+)
 from live_wod.timeutil import as_utc, kst_today, now_ms, to_epoch_ms, utcnow
 from live_wod.validate import TRACKS, is_dev_participant_key, is_track, normalize_nickname
 from live_wod.wod_pool import resolve_day_index, snapshot_three_tracks
@@ -76,6 +82,16 @@ def today_session(room_id: int, day: Optional[date] = None) -> Optional[RoomSess
     return RoomSession.query.filter_by(
         room_id=room_id, session_date=day or kst_today()
     ).first()
+
+
+def ensure_today_waiting_session(room: CrewRoom) -> RoomSession:
+    """오늘(KST) 회차가 없으면 waiting 세션을 만들고 커밋한다."""
+    existing = today_session(room.id)
+    if existing:
+        return existing
+    session = create_or_get_today_session(room, None, None, 10)
+    db.session.commit()
+    return session
 
 
 def canonical_participant(participant: RoomParticipant) -> RoomParticipant:
@@ -202,7 +218,7 @@ def public_session_payload(session: RoomSession) -> dict[str, Any]:
 
 
 def active_snapshot(room: CrewRoom) -> dict[str, Any]:
-    session = today_session(room.id)
+    session = ensure_today_waiting_session(room)
     rolled = rolled_attendance_for_session(session) if session else {}
     participants_out = []
     nicknames = {
@@ -275,10 +291,17 @@ def create_or_get_today_session(
     return session
 
 
-def start_session(session: RoomSession, countdown_sec: int) -> RoomSession:
+def start_session(session: RoomSession, countdown_sec: int, allow_restart: bool = False) -> RoomSession:
     status = derived_status(session)
     if status == 'ended':
-        raise ApiError(409, 'session_ended', '이미 종료된 회차입니다')
+        if not allow_restart:
+            raise ApiError(409, 'already_ended', '이미 종료된 회차입니다')
+        now = utcnow()
+        session.ended_at = None
+        session.countdown_sec = countdown_sec
+        session.started_at = now + timedelta(seconds=countdown_sec)
+        session.status = 'countdown'
+        return session
     if status in ('countdown', 'running') or session.started_at is not None:
         raise ApiError(409, 'session_already_started', '이미 시작된 회차입니다')
     now = utcnow()
@@ -405,6 +428,7 @@ def today_payload(room: CrewRoom, session: Optional[RoomSession], day: date) -> 
             'nickname': nicknames.get(pid, ''),
             'track': info['track'],
             'state': info['state'],
+            'status': info['state'],
             'result_seconds': info['result_seconds'],
             'adjusted_by_host': info['adjusted_by_host'],
         })
@@ -419,6 +443,8 @@ def today_payload(room: CrewRoom, session: Optional[RoomSession], day: date) -> 
 
 
 def attendance_report(room: CrewRoom, day: date, days: int) -> dict[str, Any]:
+    if day == kst_today():
+        ensure_today_waiting_session(room)
     window_days, history_limited = _history_window(room, days)
     today = kst_today()
     oldest = today - timedelta(days=FREE_HISTORY_DAYS - 1) if room.plan_tier == 'free' else None
@@ -466,10 +492,21 @@ def attendance_report(room: CrewRoom, day: date, days: int) -> dict[str, Any]:
                 joined_marks += 1
             if mark == 'completed':
                 completed_marks += 1
+        today_info = rolled_by_date.get(day, {}).get(member.id)
+        latest_track = today_info['track'] if today_info else None
+        if latest_track is None:
+            for d in reversed(dates):
+                info = rolled_by_date[d].get(member.id)
+                if info and info.get('track'):
+                    latest_track = info['track']
+                    break
+        today_mark = today_info['state'] if today_info else 'none'
         week_rows.append({
             'participant_id': member.id,
             'nickname': member.nickname,
             'marks': marks,
+            'track': latest_track,
+            'status': 'absent' if today_mark == 'none' else today_mark,
         })
     completion_rate = (completed_marks / joined_marks) if joined_marks else 0.0
 
@@ -501,12 +538,20 @@ def attendance_report(room: CrewRoom, day: date, days: int) -> dict[str, Any]:
             'last_joined_date': last.isoformat() if last else None,
         })
 
-    header = ['닉네임'] + [f'{d.month}/{d.day}' for d in dates]
     csv_rows = []
     for week_row in week_rows:
-        csv_rows.append(
-            [week_row['nickname']] + [mark_label(mark) for mark in week_row['marks']]
-        )
+        marks = week_row['marks']
+        attended = sum(1 for mark in marks if mark in ('joined', 'completed'))
+        completed_days = sum(1 for mark in marks if mark == 'completed')
+        rate = int(round((completed_days / attended) * 100)) if attended else 0
+        csv_rows.append([
+            week_row['nickname'],
+            track_label(week_row.get('track')),
+            today_status_label('none' if week_row['status'] == 'absent' else week_row['status']),
+            str(attended),
+            str(completed_days),
+            f'{rate}%',
+        ])
 
     summary = format_summary_text(
         room.title,
@@ -525,7 +570,7 @@ def attendance_report(room: CrewRoom, day: date, days: int) -> dict[str, Any]:
         },
         'absent_recent': absent,
         'summary_text': summary,
-        'csv': build_csv(header, csv_rows),
+        'csv': build_csv(CSV_HEADER, csv_rows),
         'limits': {
             'plan_tier': room.plan_tier,
             'max_members': room.max_members,

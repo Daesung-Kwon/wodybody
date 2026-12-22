@@ -23,6 +23,7 @@ import {
     type HostAttendanceResponse,
 } from '../../lib/liveWodApi';
 import type { TrackId } from '../../lib/catalogTypes';
+import { formatClock } from '../../lib/formatDisplay';
 import { horizontalPadding } from '../../lib/windowClass';
 import {
     consumeHostKeyFromLocation,
@@ -30,8 +31,8 @@ import {
     inviteUrlFor,
     persistHostKey,
 } from './hostAuth';
-import { HOST_COPY, TRACK_LABEL } from './hostCopy';
-import { attendanceCsvToTsv, copyTextToClipboard } from './hostCsv';
+import { HOST_COPY, KO_WRAP, TRACK_LABEL, mergeOptionLabel } from './hostCopy';
+import { attendanceCsvText, copyTextToClipboard } from './hostCsv';
 
 const CTA_HEIGHT = 52;
 const POLL_MS = 5000;
@@ -45,15 +46,16 @@ interface MemberView {
     track: TrackId | null;
     marks: AttendanceMark[];
     today: AttendanceMark;
+    resultSeconds: number | null;
 }
 
 function weekPercent(rate: number): string {
     return `${Math.round((Number.isFinite(rate) ? rate : 0) * 100)}%`;
 }
 
-function statusLabel(state: AttendanceMark): string {
+function statusLabel(state: AttendanceMark, waiting = false): string {
     if (state === 'completed') return HOST_COPY.completed;
-    if (state === 'joined') return HOST_COPY.joined;
+    if (state === 'joined') return waiting ? HOST_COPY.waitingBadge : HOST_COPY.joined;
     return HOST_COPY.absent;
 }
 
@@ -88,9 +90,10 @@ function buildMembers(attendance: HostAttendanceResponse): MemberView[] {
             return {
                 participant_id: row.participant_id,
                 nickname: row.nickname,
-                track: today?.track ?? null,
+                track: today?.track ?? row.track ?? null,
                 marks: row.marks,
                 today: today ? today.state : lastMark(row.marks) === 'none' ? 'none' : lastMark(row.marks),
+                resultSeconds: today?.result_seconds ?? null,
             };
         });
     }
@@ -100,6 +103,7 @@ function buildMembers(attendance: HostAttendanceResponse): MemberView[] {
         track: row.track,
         marks: [],
         today: row.state,
+        resultSeconds: row.result_seconds,
     }));
 }
 
@@ -150,6 +154,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
     const [fakeDoorOpen, setFakeDoorOpen] = useState(false);
     const [mergeOpen, setMergeOpen] = useState(false);
     const [adjustTarget, setAdjustTarget] = useState<MemberView | null>(null);
+    const [endConfirmOpen, setEndConfirmOpen] = useState(false);
     const [mergeSource, setMergeSource] = useState<number | ''>('');
     const [mergeTarget, setMergeTarget] = useState<number | ''>('');
     const [pasteValue, setPasteValue] = useState('');
@@ -161,6 +166,8 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
 
     const pollRef = useRef<number | null>(null);
     const attendanceRef = useRef<HostAttendanceResponse | null>(null);
+    const hostTokenRef = useRef<string | null>(null);
+    hostTokenRef.current = hostToken;
 
     const members = useMemo(() => (attendance ? buildMembers(attendance) : []), [attendance]);
     const memberCount = attendance?.limits.member_count ?? members.length;
@@ -170,6 +177,8 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
     const roomTitle = active?.room.title || attendance?.summary_text.split('\n')[0] || code;
     const sessionStatus = active?.session?.status ?? null;
     const sessionLive = sessionStatus === 'countdown' || sessionStatus === 'running';
+    const sessionWaiting = sessionStatus === 'waiting' || sessionStatus == null;
+    const sessionEnded = sessionStatus === 'ended';
     const duplicates = useMemo(() => {
         const counts = new Map<string, number>();
         for (const member of members) counts.set(member.nickname, (counts.get(member.nickname) ?? 0) + 1);
@@ -185,7 +194,9 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                 setError(HOST_COPY.notFound);
                 return;
             }
-            const requestAuth = { hostToken: opts?.hostToken !== undefined ? opts.hostToken : hostToken };
+            const requestAuth = {
+                hostToken: opts?.hostToken !== undefined ? opts.hostToken : hostTokenRef.current,
+            };
             try {
                 const [nextAttendance, nextActive] = await Promise.all([
                     getHostAttendance(code, requestAuth, { days: 7 }),
@@ -206,7 +217,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                 setError(mapped.message);
             }
         },
-        [code, hostToken],
+        [code],
     );
 
     useEffect(() => {
@@ -256,11 +267,21 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
         }
     };
 
-    const handleSession = async (action: 'start' | 'end') => {
+    const handleSession = async (action: 'start' | 'end', allowRestart = false) => {
         setBusy(true);
         setActionError(null);
         try {
-            await manageSession(code, { action, wod_source: 'today_auto', countdown_sec: 10 }, auth);
+            await manageSession(
+                code,
+                {
+                    action,
+                    wod_source: 'today_auto',
+                    countdown_sec: 10,
+                    ...(allowRestart ? { allow_restart: true } : {}),
+                },
+                auth,
+            );
+            setEndConfirmOpen(false);
             await load();
         } catch (err) {
             setActionError(err instanceof LiveWodApiError ? err.message : HOST_COPY.network);
@@ -338,7 +359,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
             });
     };
 
-    const overlayOpen = sheetOpen || fakeDoorOpen || mergeOpen || Boolean(adjustTarget);
+    const overlayOpen = sheetOpen || fakeDoorOpen || mergeOpen || Boolean(adjustTarget) || endConfirmOpen;
     const showFixedFooter = !shortViewport && phase === 'ready';
     const footerPad = showFixedFooter
         ? `calc(${empty ? 88 : overLimit ? 220 : 168}px + env(safe-area-inset-bottom, 0px))`
@@ -353,7 +374,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                     component="button"
                     type="button"
                     onClick={() =>
-                        attendance ? void copyValue('csv', attendanceCsvToTsv(attendance.csv.header, attendance.csv.rows)) : undefined
+                        attendance ? void copyValue('csv', attendanceCsvText(attendance.csv)) : undefined
                     }
                     sx={{
                         width: '100%',
@@ -397,8 +418,8 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
     const primaryCta = empty
         ? { label: copied === 'invite' ? HOST_COPY.copied : HOST_COPY.copyInvite, onClick: () => void copyValue('invite', inviteUrl) }
         : {
-              label: HOST_COPY.copySummary,
-              onClick: () => setSheetOpen(true),
+              label: copied === 'summary' ? HOST_COPY.copied : HOST_COPY.copySummary,
+              onClick: () => (attendance ? void copyValue('summary', attendance.summary_text) : undefined),
           };
 
     return (
@@ -411,6 +432,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                 overflowX: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
+                ...KO_WRAP,
             }}
         >
             <Box
@@ -434,7 +456,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                     sx={{
                         flex: 1,
                         minWidth: 0,
-                        fontWeight: 800,
+                        fontWeight: 700,
                         fontSize: 18,
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
@@ -591,10 +613,20 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                         <Box sx={{ mt: 1.5, display: 'flex', justifyContent: 'flex-end' }}>
                             <WbTonalButton
                                 disabled={busy}
-                                onClick={() => void handleSession(sessionLive ? 'end' : 'start')}
+                                onClick={() => {
+                                    if (sessionLive) {
+                                        setEndConfirmOpen(true);
+                                        return;
+                                    }
+                                    void handleSession('start', sessionEnded);
+                                }}
                                 sx={{ minHeight: 48, minWidth: 96, px: 2 }}
                             >
-                                {sessionLive ? HOST_COPY.endWorkout : HOST_COPY.startWorkout}
+                                {sessionLive
+                                    ? HOST_COPY.endWorkout
+                                    : sessionEnded
+                                      ? HOST_COPY.restartWorkout
+                                      : HOST_COPY.startWorkout}
                             </WbTonalButton>
                         </Box>
 
@@ -630,7 +662,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                                             bgcolor: 'transparent',
                                             border: 'none',
                                             color: activeTab ? '#F5F5F7' : '#8B98A5',
-                                            fontWeight: activeTab ? 700 : 500,
+                                            fontWeight: activeTab ? 700 : 400,
                                             cursor: 'pointer',
                                         }}
                                     >
@@ -661,95 +693,11 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
 
                         {empty ? (
                             <Box sx={{ mt: 8, textAlign: 'center' }}>
-                                <Typography sx={{ fontWeight: 700, fontSize: '1.15rem' }}>{HOST_COPY.emptyTitle}</Typography>
-                                <Typography sx={{ color: '#8B98A5', mt: 1 }}>{HOST_COPY.emptyHint}</Typography>
+                                <Typography sx={{ fontWeight: 700, fontSize: '1.15rem', ...KO_WRAP }}>{HOST_COPY.emptyTitle}</Typography>
+                                <Typography sx={{ color: '#8B98A5', mt: 1, ...KO_WRAP }}>{HOST_COPY.emptyHint}</Typography>
                             </Box>
-                        ) : expanded ? (
-                            <Box sx={{ mt: 2, overflowX: 'hidden' }}>
-                                <Box
-                                    component="table"
-                                    sx={{
-                                        width: '100%',
-                                        borderCollapse: 'collapse',
-                                        fontVariantNumeric: 'tabular-nums',
-                                    }}
-                                >
-                                    <Box component="thead">
-                                        <Box component="tr">
-                                            <Box component="th" sx={{ textAlign: 'left', color: '#8B98A5', fontWeight: 500, py: 1 }}>
-                                                {HOST_COPY.colMember}
-                                            </Box>
-                                            {attendance.week.dates.map((date) => (
-                                                <Box
-                                                    key={date}
-                                                    component="th"
-                                                    sx={{ color: '#8B98A5', fontWeight: 500, py: 1, fontSize: 12 }}
-                                                >
-                                                    {date.slice(5).replace('-', '/')}
-                                                </Box>
-                                            ))}
-                                            <Box component="th" sx={{ color: '#8B98A5', fontWeight: 500, py: 1 }}>
-                                                {HOST_COPY.colToday}
-                                            </Box>
-                                        </Box>
-                                    </Box>
-                                    <Box component="tbody">
-                                        {members.map((member) => (
-                                            <Box
-                                                component="tr"
-                                                key={member.participant_id}
-                                                onClick={() => setAdjustTarget(member)}
-                                                sx={{ borderTop: '1px solid #2C2C2E', cursor: 'pointer', height: 56 }}
-                                            >
-                                                <Box component="td" sx={{ py: 1 }}>
-                                                    <Typography sx={{ fontWeight: 700 }}>{member.nickname}</Typography>
-                                                </Box>
-                                                {member.marks.map((mark, index) => (
-                                                    <Box
-                                                        key={`${member.participant_id}-${index}`}
-                                                        component="td"
-                                                        sx={{ textAlign: 'center', color: statusColor(mark), fontSize: 13 }}
-                                                    >
-                                                        {mark === 'none' ? '' : statusLabel(mark)}
-                                                    </Box>
-                                                ))}
-                                                <Box component="td" sx={{ textAlign: 'right', color: statusColor(member.today) }}>
-                                                    {statusLabel(member.today)}
-                                                </Box>
-                                            </Box>
-                                        ))}
-                                    </Box>
-                                </Box>
-                                {attendance.absent_recent.length > 0 ? (
-                                    <Box sx={{ mt: 3 }}>
-                                        <Typography sx={{ color: '#8B98A5', mb: 1 }}>{HOST_COPY.absentList}</Typography>
-                                        {attendance.absent_recent.map((row) => (
-                                            <Typography key={row.participant_id} sx={{ minHeight: 32, color: '#AEAEB2' }}>
-                                                {row.nickname}{' '}
-                                                {row.last_joined_date
-                                                    ? `${HOST_COPY.lastJoined} ${row.last_joined_date}`
-                                                    : HOST_COPY.neverJoined}
-                                            </Typography>
-                                        ))}
-                                    </Box>
-                                ) : null}
-                            </Box>
-                        ) : (
+                        ) : tab === 'today' ? (
                             <Box sx={{ mt: 1 }}>
-                                <Box
-                                    sx={{
-                                        display: 'grid',
-                                        gridTemplateColumns: '1fr auto auto',
-                                        gap: 1,
-                                        color: '#8B98A5',
-                                        fontSize: 13,
-                                        py: 1,
-                                    }}
-                                >
-                                    <span>{HOST_COPY.colMember}</span>
-                                    <span>{HOST_COPY.colWeek}</span>
-                                    <span>{HOST_COPY.colToday}</span>
-                                </Box>
                                 {members.map((member) => (
                                     <Box
                                         key={member.participant_id}
@@ -759,9 +707,8 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                                         sx={{
                                             width: '100%',
                                             minHeight: 56,
-                                            height: 56,
                                             display: 'grid',
-                                            gridTemplateColumns: '1fr auto auto',
+                                            gridTemplateColumns: '1fr auto',
                                             alignItems: 'center',
                                             gap: 1,
                                             bgcolor: 'transparent',
@@ -769,40 +716,69 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                                             borderBottom: '1px solid #2C2C2E',
                                             color: '#F5F5F7',
                                             px: 0,
+                                            py: 1,
                                             cursor: 'pointer',
                                             textAlign: 'left',
                                         }}
                                     >
                                         <Box sx={{ minWidth: 0 }}>
-                                            <Typography
-                                                sx={{
-                                                    fontWeight: 700,
-                                                    overflow: 'hidden',
-                                                    textOverflow: 'ellipsis',
-                                                    whiteSpace: 'nowrap',
-                                                }}
-                                            >
-                                                {member.nickname}
-                                                {member.track ? (
-                                                    <Box component="span" sx={{ color: '#8B98A5', fontWeight: 500, ml: 0.75, fontSize: 13 }}>
-                                                        {TRACK_LABEL[member.track as TrackId]}
-                                                    </Box>
-                                                ) : null}
+                                            <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{member.nickname}</Typography>
+                                            <Typography sx={{ color: '#8B98A5', fontSize: 13, fontWeight: 400 }}>
+                                                {member.track ? TRACK_LABEL[member.track as TrackId] : HOST_COPY.absent}
                                             </Typography>
+                                            {member.today === 'completed' && member.resultSeconds != null ? (
+                                                <Typography sx={{ color: '#AEAEB2', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>
+                                                    {formatClock(member.resultSeconds)}
+                                                </Typography>
+                                            ) : null}
                                         </Box>
-                                        <WeekDots marks={member.marks} />
-                                        <Typography sx={{ color: statusColor(member.today), fontWeight: 700, minWidth: 44, textAlign: 'right' }}>
-                                            {statusLabel(member.today)}
+                                        <Typography sx={{ color: statusColor(member.today), fontWeight: 700, minWidth: 56, textAlign: 'right' }}>
+                                            {statusLabel(member.today, sessionWaiting)}
                                         </Typography>
                                     </Box>
                                 ))}
-                                {tab === 'week' && attendance.absent_recent.length > 0 ? (
+                            </Box>
+                        ) : (
+                            <Box sx={{ mt: 1 }}>
+                                {members.map((member) => {
+                                    const weekCompleted = member.marks.filter((mark) => mark === 'completed').length;
+                                    const weekJoined = member.marks.filter((mark) => mark === 'joined' || mark === 'completed').length;
+                                    const weekRate = weekJoined ? Math.round((weekCompleted / weekJoined) * 100) : 0;
+                                    return (
+                                        <Box
+                                            key={member.participant_id}
+                                            sx={{
+                                                minHeight: 56,
+                                                display: 'grid',
+                                                gridTemplateColumns: '1fr auto',
+                                                alignItems: 'center',
+                                                gap: 1,
+                                                borderBottom: '1px solid #2C2C2E',
+                                                py: 1,
+                                            }}
+                                        >
+                                            <Box sx={{ minWidth: 0 }}>
+                                                <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{member.nickname}</Typography>
+                                                <Typography sx={{ color: '#8B98A5', fontSize: 13, fontWeight: 400 }}>
+                                                    {HOST_COPY.weekCompleted} {weekCompleted} {HOST_COPY.week} {weekRate}%
+                                                </Typography>
+                                            </Box>
+                                            <WeekDots marks={member.marks} />
+                                        </Box>
+                                    );
+                                })}
+                                {attendance.absent_recent.length > 0 ? (
                                     <Box sx={{ mt: 2 }}>
-                                        <Typography sx={{ color: '#8B98A5', mb: 1 }}>{HOST_COPY.absentList}</Typography>
+                                        <Typography sx={{ color: '#8B98A5', mb: 1, ...KO_WRAP }}>{HOST_COPY.absentList}</Typography>
                                         {attendance.absent_recent.map((row) => (
-                                            <Typography key={row.participant_id} sx={{ color: '#AEAEB2', minHeight: 32 }}>
-                                                {row.nickname}
-                                            </Typography>
+                                            <Box key={row.participant_id} sx={{ minHeight: 32 }}>
+                                                <Typography sx={{ color: '#AEAEB2', ...KO_WRAP }}>{row.nickname}</Typography>
+                                                <Typography sx={{ color: '#8B98A5', fontSize: 13, ...KO_WRAP }}>
+                                                    {row.last_joined_date
+                                                        ? `${HOST_COPY.lastJoined} ${row.last_joined_date}`
+                                                        : HOST_COPY.neverJoined}
+                                                </Typography>
+                                            </Box>
                                         ))}
                                     </Box>
                                 ) : null}
@@ -813,6 +789,14 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                             <Box sx={{ mt: 2 }}>
                                 <WbTonalButton onClick={() => setMergeOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
                                     {HOST_COPY.mergeTitle}
+                                </WbTonalButton>
+                            </Box>
+                        ) : null}
+
+                        {!empty ? (
+                            <Box sx={{ mt: 2 }}>
+                                <WbTonalButton onClick={() => setSheetOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
+                                    {HOST_COPY.previewSummary}
                                 </WbTonalButton>
                             </Box>
                         ) : null}
@@ -926,7 +910,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                     >
                         <Box sx={{ width: 36, height: 4, bgcolor: '#8B98A5', borderRadius: 2, mx: 'auto', mb: 1.5 }} />
                         <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <Typography sx={{ fontWeight: 800, fontSize: 18 }}>{HOST_COPY.summaryTitle}</Typography>
+                            <Typography sx={{ fontWeight: 700, fontSize: 18, ...KO_WRAP }}>{HOST_COPY.summaryTitle}</Typography>
                             <IconButton
                                 aria-label={HOST_COPY.close}
                                 onClick={() => setSheetOpen(false)}
@@ -982,8 +966,8 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                         onClick={(event) => event.stopPropagation()}
                         sx={{ width: '100%', maxWidth: 400, bgcolor: '#1C1C1E', border: '1px solid #2C2C2E', p: 2 }}
                     >
-                        <Typography sx={{ fontWeight: 800 }}>{HOST_COPY.fakeDoorTitle}</Typography>
-                        <Typography sx={{ color: '#AEAEB2', mt: 1 }}>{HOST_COPY.fakeDoorBody}</Typography>
+                        <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{HOST_COPY.fakeDoorTitle}</Typography>
+                        <Typography sx={{ color: '#AEAEB2', mt: 1, ...KO_WRAP }}>{HOST_COPY.fakeDoorBody}</Typography>
                         <Box sx={{ mt: 2 }}>
                             <WbTonalButton onClick={() => setFakeDoorOpen(false)} sx={{ minHeight: 48, width: '100%' }}>
                                 {HOST_COPY.fakeDoorClose}
@@ -1012,8 +996,8 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                         onClick={(event) => event.stopPropagation()}
                         sx={{ width: '100%', maxWidth: 400, bgcolor: '#1C1C1E', border: '1px solid #2C2C2E', p: 2 }}
                     >
-                        <Typography sx={{ fontWeight: 800 }}>{HOST_COPY.mergeTitle}</Typography>
-                        <Typography sx={{ color: '#AEAEB2', mt: 1 }}>{HOST_COPY.mergeHint}</Typography>
+                        <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{HOST_COPY.mergeTitle}</Typography>
+                        <Typography sx={{ color: '#AEAEB2', mt: 1, ...KO_WRAP }}>{HOST_COPY.mergeHint}</Typography>
                         <Typography sx={{ color: '#8B98A5', mt: 2, fontSize: 13 }}>{HOST_COPY.mergeSource}</Typography>
                         <Box
                             component="select"
@@ -1022,10 +1006,17 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                             onChange={(event) => setMergeSource(event.target.value ? Number(event.target.value) : '')}
                             sx={{ width: '100%', minHeight: 48, bgcolor: '#0F0F11', color: '#F5F5F7', border: '1px solid #2C2C2E' }}
                         >
-                            <option value=""> </option>
+                            <option value="" disabled>
+                                {HOST_COPY.mergePlaceholder}
+                            </option>
                             {duplicates.map((member) => (
                                 <option key={`s-${member.participant_id}`} value={member.participant_id}>
-                                    {member.nickname}
+                                    {mergeOptionLabel(
+                                        member.nickname,
+                                        member.track ? TRACK_LABEL[member.track as TrackId] : HOST_COPY.absent,
+                                        statusLabel(member.today, sessionWaiting),
+                                        member.participant_id,
+                                    )}
                                 </option>
                             ))}
                         </Box>
@@ -1037,10 +1028,17 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                             onChange={(event) => setMergeTarget(event.target.value ? Number(event.target.value) : '')}
                             sx={{ width: '100%', minHeight: 48, bgcolor: '#0F0F11', color: '#F5F5F7', border: '1px solid #2C2C2E' }}
                         >
-                            <option value=""> </option>
+                            <option value="" disabled>
+                                {HOST_COPY.mergePlaceholder}
+                            </option>
                             {duplicates.map((member) => (
                                 <option key={`t-${member.participant_id}`} value={member.participant_id}>
-                                    {member.nickname}
+                                    {mergeOptionLabel(
+                                        member.nickname,
+                                        member.track ? TRACK_LABEL[member.track as TrackId] : HOST_COPY.absent,
+                                        statusLabel(member.today, sessionWaiting),
+                                        member.participant_id,
+                                    )}
                                 </option>
                             ))}
                         </Box>
@@ -1068,11 +1066,11 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                 >
                     <Box
                         role="dialog"
-                        aria-label={HOST_COPY.adjustTitle}
+                        aria-label={`${HOST_COPY.adjustTitle} ${adjustTarget.nickname}`}
                         onClick={(event) => event.stopPropagation()}
-                        sx={{ width: '100%', maxWidth: 400, bgcolor: '#1C1C1E', border: '1px solid #2C2C2E', p: 2 }}
+                        sx={{ width: '100%', maxWidth: 400, bgcolor: '#1C1C1E', border: '1px solid #2C2C2E', p: 2, ...KO_WRAP }}
                     >
-                        <Typography sx={{ fontWeight: 800 }}>
+                        <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>
                             {HOST_COPY.adjustTitle} {adjustTarget.nickname}
                         </Typography>
                         <Box sx={{ mt: 2, display: 'grid', gap: 1 }}>
@@ -1085,6 +1083,42 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                             <WbTonalButton onClick={() => void handleAdjust('none')} sx={{ minHeight: 48 }}>
                                 {HOST_COPY.adjustNone}
                             </WbTonalButton>
+                            <WbTonalButton onClick={() => setAdjustTarget(null)} sx={{ minHeight: 48 }}>
+                                {HOST_COPY.close}
+                            </WbTonalButton>
+                        </Box>
+                    </Box>
+                </Box>
+            ) : null}
+
+            {endConfirmOpen ? (
+                <Box
+                    sx={{
+                        position: 'fixed',
+                        inset: 0,
+                        bgcolor: 'rgba(0,0,0,0.72)',
+                        zIndex: 22,
+                        display: 'grid',
+                        placeItems: 'center',
+                        px: 2,
+                    }}
+                    onClick={() => setEndConfirmOpen(false)}
+                >
+                    <Box
+                        role="dialog"
+                        aria-label={HOST_COPY.endConfirmTitle}
+                        onClick={(event) => event.stopPropagation()}
+                        sx={{ width: '100%', maxWidth: 400, bgcolor: '#1C1C1E', border: '1px solid #2C2C2E', p: 2, ...KO_WRAP }}
+                    >
+                        <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{HOST_COPY.endConfirmTitle}</Typography>
+                        <Typography sx={{ color: '#AEAEB2', mt: 1, ...KO_WRAP }}>{HOST_COPY.endConfirmBody}</Typography>
+                        <Box sx={{ mt: 2, display: 'grid', gap: 1 }}>
+                            <WbTonalButton onClick={() => setEndConfirmOpen(false)} sx={{ minHeight: 48, width: '100%' }}>
+                                {HOST_COPY.cancel}
+                            </WbTonalButton>
+                            <WbPrimaryButton disabled={busy} onClick={() => void handleSession('end')} sx={{ minHeight: 48 }}>
+                                {HOST_COPY.endConfirmCta}
+                            </WbPrimaryButton>
                         </Box>
                     </Box>
                 </Box>

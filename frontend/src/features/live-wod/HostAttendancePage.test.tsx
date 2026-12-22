@@ -283,31 +283,42 @@ describe('HostAttendancePage', () => {
         expect(getComputedStyle(kpi).fontVariantNumeric).toContain('tabular-nums');
     });
 
-    it('opens the Kakao summary sheet and copies server summary_text', async () => {
+    it('copies Kakao summary_text in one tap and can open a preview sheet', async () => {
         persistHostKey(CODE, TOKEN);
         mockHappy();
         renderHost();
         expect(await screen.findByRole('heading', { name: '아침 6시 홈트방' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: HOST_COPY.copySummary })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: HOST_COPY.copySummary }));
-        expect(await screen.findByRole('dialog', { name: HOST_COPY.summaryTitle })).toBeInTheDocument();
-        expect(screen.getByText(/이번 주 완주율 72%/)).toBeInTheDocument();
-        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.copyKakao }));
         await waitFor(() => {
             expect(writeText).toHaveBeenCalledWith(expect.stringContaining('참여 18명'));
         });
-        expect(await screen.findByRole('button', { name: HOST_COPY.copied })).toBeInTheDocument();
+        expect(await screen.findByText(HOST_COPY.copied)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.previewSummary }));
+        expect(await screen.findByRole('dialog', { name: HOST_COPY.summaryTitle })).toBeInTheDocument();
+        expect(screen.getByText(/이번 주 완주율 72%/)).toBeInTheDocument();
     });
 
-    it('copies tab-delimited CSV and shows the free-limit banner only over the limit', async () => {
+    it('copies RFC 4180 comma-separated CSV and shows the free-limit banner only over the limit', async () => {
         persistHostKey(CODE, TOKEN);
-        mockHappy();
+        mockHappy(
+            attendance({
+                csv: {
+                    header: ['닉네임', '트랙', '오늘상태', '최근7일출석', '최근7일완주', '주간완주율'],
+                    rows: [
+                        ['하늘', '맨몸', '완주', '3', '3', '100%'],
+                        ['아주아주아주아주긴닉네임입니다', '입문', '참여', '4', '0', '0%'],
+                    ],
+                    text: '닉네임,트랙,오늘상태,최근7일출석,최근7일완주,주간완주율\n하늘,맨몸,완주,3,3,100%\n아주아주아주아주긴닉네임입니다,입문,참여,4,0,0%',
+                },
+            }),
+        );
         renderHost();
         expect(await screen.findByRole('heading', { name: '아침 6시 홈트방' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: HOST_COPY.copyCsv })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: HOST_COPY.copyCsv }));
         await waitFor(() => {
-            expect(writeText).toHaveBeenCalledWith(expect.stringContaining('하늘\t완주'));
+            expect(writeText).toHaveBeenCalledWith(expect.stringContaining('하늘,맨몸,완주'));
         });
         expect(screen.getByText(HOST_COPY.fakeDoor)).toBeInTheDocument();
         fireEvent.click(screen.getByText(HOST_COPY.fakeDoor));
@@ -349,7 +360,17 @@ describe('HostAttendancePage', () => {
                             nickname: '하늘',
                             track: 'bodyweight',
                             state: 'completed',
+                            status: 'completed',
                             result_seconds: 100,
+                            adjusted_by_host: false,
+                        },
+                        {
+                            participant_id: 77,
+                            nickname: '하늘',
+                            track: 'dumbbell',
+                            state: 'joined',
+                            status: 'joined',
+                            result_seconds: null,
                             adjusted_by_host: false,
                         },
                     ],
@@ -369,6 +390,15 @@ describe('HostAttendancePage', () => {
         expect(screen.getByRole('button', { name: HOST_COPY.mergeTitle })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: HOST_COPY.mergeTitle }));
         expect(await screen.findByRole('dialog', { name: HOST_COPY.mergeTitle })).toBeInTheDocument();
+        const source = screen.getByLabelText(HOST_COPY.mergeSource) as HTMLSelectElement;
+        const target = screen.getByLabelText(HOST_COPY.mergeTarget) as HTMLSelectElement;
+        expect(source.value).toBe('');
+        expect(target.value).toBe('');
+        expect(source.options[0].textContent).toBe(HOST_COPY.mergePlaceholder);
+        expect(target.options[0].textContent).toBe(HOST_COPY.mergePlaceholder);
+        expect(source.options[0].disabled).toBe(true);
+        expect(Array.from(source.options).some((option) => option.textContent?.includes('#41'))).toBe(true);
+        expect(Array.from(source.options).some((option) => option.textContent?.includes('#77'))).toBe(true);
         fireEvent.change(screen.getByLabelText(HOST_COPY.mergeSource), { target: { value: '77' } });
         fireEvent.change(screen.getByLabelText(HOST_COPY.mergeTarget), { target: { value: '41' } });
         fireEvent.click(screen.getByRole('button', { name: HOST_COPY.mergeCta }));
@@ -394,5 +424,158 @@ describe('HostAttendancePage', () => {
             expect(startCall).toBeTruthy();
             expect(JSON.parse(String((startCall?.[1] as RequestInit).body)).action).toBe('start');
         });
+    });
+
+    it('shows pre-start waiting members in KPI and today attendance', async () => {
+        persistHostKey(CODE, TOKEN);
+        mockHappy(
+            attendance({
+                today: {
+                    session_date: '2026-12-22',
+                    joined: 1,
+                    completed: 0,
+                    rows: [
+                        {
+                            participant_id: 12,
+                            nickname: '민수',
+                            track: 'starter',
+                            state: 'joined',
+                            status: 'joined',
+                            result_seconds: null,
+                            adjusted_by_host: false,
+                        },
+                    ],
+                },
+                week: {
+                    dates: ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22'],
+                    completion_rate: 0,
+                    rows: [{ participant_id: 12, nickname: '민수', marks: ['none', 'none', 'none', 'none', 'none', 'none', 'joined'], track: 'starter', status: 'joined' }],
+                },
+                limits: {
+                    plan_tier: 'free',
+                    max_members: 10,
+                    member_count: 1,
+                    over_free_limit: false,
+                    history_days: 7,
+                    history_limited: true,
+                },
+            }),
+        );
+        renderHost();
+        expect(await screen.findByRole('heading', { name: '아침 6시 홈트방' })).toBeInTheDocument();
+        expect(await screen.findByText('민수')).toBeInTheDocument();
+        expect(screen.getByText('1')).toBeInTheDocument();
+        expect(screen.getByText(HOST_COPY.waitingBadge)).toBeInTheDocument();
+        expect(screen.getByRole('tab', { name: HOST_COPY.tabToday })).toHaveAttribute('aria-selected', 'true');
+        expect(screen.queryByText(HOST_COPY.absentList)).toBeNull();
+    });
+
+    it('asks for confirmation before ending and can restart an ended session', async () => {
+        persistHostKey(CODE, TOKEN);
+        fetchMock.mockImplementation(async (input: RequestInfo, init?: RequestInit) => {
+            const url = String(input);
+            if (url.includes('/attendance')) return jsonResponse(attendance());
+            if (url.includes('/active')) {
+                return jsonResponse({
+                    ...activeSnapshot(),
+                    session: { ...activeSnapshot().session!, status: 'running', started_at_ms: Date.now() - 1000 },
+                });
+            }
+            if (url.includes('/sessions')) {
+                const body = JSON.parse(String(init?.body ?? '{}')) as { action: string; allow_restart?: boolean };
+                if (body.action === 'end') {
+                    return jsonResponse({
+                        session: { id: 12, status: 'ended', started_at_ms: Date.now() - 1000, countdown_sec: 10, ended_at_ms: Date.now() },
+                        server_now_ms: Date.now(),
+                    });
+                }
+                return jsonResponse({
+                    session: { id: 12, status: 'countdown', started_at_ms: Date.now() + 10_000, countdown_sec: 10 },
+                    server_now_ms: Date.now(),
+                });
+            }
+            return jsonResponse({ error: 'not_found', message: '없음' }, 404);
+        });
+        renderHost();
+        expect(await screen.findByRole('button', { name: HOST_COPY.endWorkout })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.endWorkout }));
+        expect(await screen.findByRole('dialog', { name: HOST_COPY.endConfirmTitle })).toBeInTheDocument();
+        expect(screen.getByText(HOST_COPY.endConfirmBody)).toBeInTheDocument();
+        expect(fetchMock.mock.calls.some((call) => String(call[0]).includes('/sessions'))).toBe(false);
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.cancel }));
+        expect(screen.queryByRole('dialog', { name: HOST_COPY.endConfirmTitle })).toBeNull();
+
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.endWorkout }));
+        fireEvent.click(await screen.findByRole('button', { name: HOST_COPY.endConfirmCta }));
+        await waitFor(() => {
+            const endCall = fetchMock.mock.calls.find((call) => {
+                if (!String(call[0]).includes('/sessions')) return false;
+                return JSON.parse(String((call[1] as RequestInit).body)).action === 'end';
+            });
+            expect(endCall).toBeTruthy();
+        });
+    });
+
+    it('restarts an accidentally ended session with allow_restart', async () => {
+        persistHostKey(CODE, TOKEN);
+        fetchMock.mockImplementation(async (input: RequestInfo) => {
+            const url = String(input);
+            if (url.includes('/attendance')) return jsonResponse(attendance());
+            if (url.includes('/active')) {
+                return jsonResponse({
+                    ...activeSnapshot(),
+                    session: {
+                        ...activeSnapshot().session!,
+                        status: 'ended',
+                        started_at_ms: Date.now() - 60_000,
+                        ended_at_ms: Date.now() - 1_000,
+                    },
+                });
+            }
+            if (url.includes('/sessions')) {
+                return jsonResponse({
+                    session: { id: 12, status: 'countdown', started_at_ms: Date.now() + 10_000, countdown_sec: 10 },
+                    server_now_ms: Date.now(),
+                });
+            }
+            return jsonResponse({ error: 'not_found', message: '없음' }, 404);
+        });
+        renderHost();
+        expect(await screen.findByRole('button', { name: HOST_COPY.restartWorkout })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.restartWorkout }));
+        await waitFor(() => {
+            const startCall = fetchMock.mock.calls.find((call) => String(call[0]).includes('/sessions'));
+            expect(startCall).toBeTruthy();
+            expect(JSON.parse(String((startCall?.[1] as RequestInit).body))).toMatchObject({
+                action: 'start',
+                countdown_sec: 10,
+                allow_restart: true,
+            });
+        });
+    });
+
+    it('closes the attendance adjust modal with an explicit button', async () => {
+        persistHostKey(CODE, TOKEN);
+        mockHappy();
+        renderHost();
+        expect(await screen.findByText('하늘')).toBeInTheDocument();
+        fireEvent.click(screen.getByText('하늘'));
+        expect(await screen.findByRole('dialog', { name: `${HOST_COPY.adjustTitle} 하늘` })).toBeInTheDocument();
+        const close = screen.getByRole('button', { name: HOST_COPY.close });
+        expect(close).toBeInTheDocument();
+        fireEvent.click(close);
+        expect(screen.queryByRole('dialog', { name: `${HOST_COPY.adjustTitle} 하늘` })).toBeNull();
+    });
+
+    it('separates today attendance from the weekly matrix', async () => {
+        persistHostKey(CODE, TOKEN);
+        mockHappy();
+        renderHost();
+        expect(await screen.findByText('하늘')).toBeInTheDocument();
+        expect(screen.getByText('11:30')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('tab', { name: HOST_COPY.tabWeek }));
+        expect(screen.getByText(HOST_COPY.absentList)).toBeInTheDocument();
+        expect(screen.getAllByText(/주간 완주/).length).toBeGreaterThan(0);
+        expect(screen.queryByText('11:30')).toBeNull();
     });
 });

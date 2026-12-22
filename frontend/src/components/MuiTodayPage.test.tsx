@@ -87,6 +87,7 @@ describe('MuiTodayPage dated WOD', () => {
         expect(screen.getByText(wod!.title.ko)).toBeInTheDocument();
         expect(screen.queryByText('10/17(금) M-Fit')).not.toBeInTheDocument();
         expect(screen.getByRole('button', { name: '운동 시작하기' })).toBeInTheDocument();
+        expect(screen.getByRole('link', { name: '크루 방' })).toHaveAttribute('href', '/host/new');
         expect(todayApi.getToday).toHaveBeenCalled();
     });
 
@@ -131,7 +132,8 @@ describe('MuiTodayPage dated WOD', () => {
         const first = getMovement(wod!.movements[0].movementId);
         fireEvent.click(await screen.findByRole('button', { name: first!.name.ko }));
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
-        expect(screen.getByText('10초 동작 영상 보기 ↗')).toBeInTheDocument();
+        expect(screen.getByText('10초 동작 영상 보기')).toBeInTheDocument();
+        expect(screen.queryByText(/↗/)).toBeNull();
         fireEvent.click(screen.getAllByRole('button', { name: /이 동작으로 바꾸기/ })[0]);
         expect(await screen.findByText('대안')).toBeInTheDocument();
     });

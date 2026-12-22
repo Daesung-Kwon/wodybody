@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
@@ -284,6 +284,21 @@ const MuiTodayPage: React.FC<MuiTodayPageProps> = () => {
                 }}
             >
                 {copy.todayWorkout}
+            </Typography>
+            <Typography
+                component={RouterLink}
+                to="/host/new"
+                sx={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    minHeight: 44,
+                    mt: 0.5,
+                    color: 'var(--wb-text)',
+                    textDecoration: 'none',
+                    fontWeight: 600,
+                }}
+            >
+                {lang === 'en' ? 'Crew room' : '크루 방'}
             </Typography>
         </Box>
     );

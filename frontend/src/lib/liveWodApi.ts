@@ -108,6 +108,7 @@ export interface ManageSessionRequest {
     wod_source?: WodMode;
     pool_day?: number | null;
     countdown_sec?: number;
+    allow_restart?: boolean;
 }
 
 export interface ManageSessionResponse {
@@ -165,6 +166,7 @@ export interface HostAttendanceRow {
     nickname: string;
     track: TrackId;
     state: 'joined' | 'completed';
+    status?: 'completed' | 'joined' | 'absent';
     result_seconds: number | null;
     adjusted_by_host: boolean;
 }
@@ -173,6 +175,8 @@ export interface HostWeekRow {
     participant_id: number;
     nickname: string;
     marks: AttendanceMark[];
+    track?: TrackId | null;
+    status?: 'completed' | 'joined' | 'absent';
 }
 
 export interface HostAttendanceResponse {
@@ -193,7 +197,7 @@ export interface HostAttendanceResponse {
         last_joined_date: string | null;
     }>;
     summary_text: string;
-    csv: { header: string[]; rows: string[][] };
+    csv: { header: string[]; rows: string[][]; text?: string };
     limits: {
         plan_tier: PlanTier;
         max_members: number;

@@ -15,6 +15,7 @@ function renderLanding() {
                     <Routes>
                         <Route path="/" element={<LandingPage />} />
                         <Route path="/timer" element={<div>timer-route</div>} />
+                        <Route path="/host/new" element={<div>host-new-route</div>} />
                     </Routes>
                 </MemoryRouter>
             </LocaleProvider>
@@ -41,5 +42,14 @@ describe('guest landing WOD', () => {
         expect(session?.moves.map((move) => move.movementId)).toEqual(
             wod!.movements.map((move) => move.movementId),
         );
+    });
+
+    it('keeps today WOD as the primary CTA and links crew room creation', () => {
+        renderLanding();
+        expect(screen.getByRole('button', { name: '오늘 WOD 시작하기' })).toBeInTheDocument();
+        const crew = screen.getByRole('link', { name: '크루 방 만들기' });
+        expect(crew).toHaveAttribute('href', '/host/new');
+        fireEvent.click(crew);
+        expect(screen.getByText('host-new-route')).toBeInTheDocument();
     });
 });

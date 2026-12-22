@@ -194,7 +194,7 @@ def mutate_session(code):
         else:
             session = create_or_get_today_session(room, wod_source, pool_day, countdown)
             if action == 'start':
-                start_session(session, countdown)
+                start_session(session, countdown, allow_restart=bool(body.get('allow_restart')))
         db.session.commit()
     except ApiError as exc:
         db.session.rollback()

@@ -11,7 +11,7 @@ import { createRoom, LiveWodApiError, type CreateRoomResponse, type WodMode } fr
 import { horizontalPadding } from '../../lib/windowClass';
 import { copyTextToClipboard } from './hostCsv';
 import { hostManageUrlFor, inviteUrlFor, persistHostKey } from './hostAuth';
-import { HOST_COPY, START_TIME_PRESETS } from './hostCopy';
+import { HOST_COPY, KO_WRAP, START_TIME_PRESETS, poolDayLabel } from './hostCopy';
 
 const CTA_HEIGHT = 52;
 
@@ -45,6 +45,7 @@ export default function HostCreateRoomPage() {
     const [created, setCreated] = useState<CreateRoomResponse | null>(null);
     const [copied, setCopied] = useState<string | null>(null);
     const [fallbackText, setFallbackText] = useState<string | null>(null);
+    const [leaveWarning, setLeaveWarning] = useState(false);
 
     const inviteUrl = useMemo(
         () => (created ? inviteUrlFor(created.room_code) : ''),
@@ -100,6 +101,7 @@ export default function HostCreateRoomPage() {
                 overflowX: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
+                ...KO_WRAP,
             }}
         >
             <Box
@@ -114,12 +116,18 @@ export default function HostCreateRoomPage() {
             >
                 <IconButton
                     aria-label={HOST_COPY.back}
-                    onClick={() => navigate(-1)}
+                    onClick={() => {
+                        if (created && copied !== 'host') {
+                            setLeaveWarning(true);
+                            return;
+                        }
+                        navigate(-1);
+                    }}
                     sx={{ width: 48, height: 48, color: '#F5F5F7' }}
                 >
                     <ArrowBackIcon />
                 </IconButton>
-                <Typography sx={{ fontWeight: 800, fontSize: 18, width: 20, textAlign: 'center' }}>W</Typography>
+                <Typography sx={{ fontWeight: 700, fontSize: 18, width: 20, textAlign: 'center' }}>W</Typography>
                 <Typography sx={{ fontWeight: 700, fontSize: 17 }}>{HOST_COPY.createTitle}</Typography>
             </Box>
 
@@ -138,10 +146,14 @@ export default function HostCreateRoomPage() {
             >
                 {created ? (
                     <Box>
-                        <Typography component="h1" sx={{ fontWeight: 800, fontSize: '1.5rem', mt: 1 }}>
+                        <Typography component="h1" sx={{ fontWeight: 700, fontSize: '1.5rem', mt: 1, ...KO_WRAP }}>
                             {HOST_COPY.createdTitle}
                         </Typography>
-                        <Typography sx={{ color: '#AEAEB2', mt: 1 }}>{HOST_COPY.saveHostLink}</Typography>
+                        <Typography sx={{ color: '#AEAEB2', mt: 1, ...KO_WRAP }}>{HOST_COPY.saveHostLink}</Typography>
+                        <Typography sx={{ color: '#AEAEB2', mt: 1, ...KO_WRAP }}>{HOST_COPY.hostSavedOnDevice}</Typography>
+                        {leaveWarning ? (
+                            <Typography sx={{ color: '#F5F5F7', mt: 1.5, ...KO_WRAP }}>{HOST_COPY.copyHostBeforeLeave}</Typography>
+                        ) : null}
 
                         <Typography sx={{ color: '#8B98A5', mt: 3, fontSize: 13 }}>{HOST_COPY.inviteLink}</Typography>
                         <Typography sx={{ mt: 0.5, wordBreak: 'break-all' }}>{inviteUrl}</Typography>
@@ -198,7 +210,7 @@ export default function HostCreateRoomPage() {
                     <>
                         <Typography
                             component="h1"
-                            sx={{ fontWeight: 800, fontSize: '1.5rem', lineHeight: 1.35, mt: 1.5 }}
+                            sx={{ fontWeight: 700, fontSize: '1.5rem', lineHeight: 1.35, mt: 1.5, ...KO_WRAP }}
                         >
                             <Box component="span" sx={{ display: 'block' }}>
                                 {HOST_COPY.headlineLine1}
@@ -295,7 +307,7 @@ export default function HostCreateRoomPage() {
                                     {wodMode === 'today_auto' ? HOST_COPY.todayWorkoutAuto : HOST_COPY.todayWorkoutPool}
                                 </Typography>
                                 <Typography sx={{ color: '#8B98A5' }}>
-                                    {wodMode === 'today_auto' ? HOST_COPY.defaultBadge : `${poolDay}`}
+                                    {wodMode === 'today_auto' ? HOST_COPY.defaultBadge : poolDayLabel(poolDay)}
                                 </Typography>
                             </Box>
                             <Typography sx={{ color: '#8B98A5', fontSize: 13, mt: 1 }}>{HOST_COPY.workoutHelper}</Typography>
@@ -315,10 +327,13 @@ export default function HostCreateRoomPage() {
                                     >
                                         {Array.from({ length: 30 }, (_, index) => index + 1).map((day) => (
                                             <option key={day} value={day}>
-                                                {day}
+                                                {poolDayLabel(day)}
                                             </option>
                                         ))}
                                     </Box>
+                                    <Typography sx={{ color: '#8B98A5', fontSize: 13, mt: 1, ...KO_WRAP }}>
+                                        {HOST_COPY.poolDayHelper}
+                                    </Typography>
                                 </Box>
                             ) : null}
                         </Box>

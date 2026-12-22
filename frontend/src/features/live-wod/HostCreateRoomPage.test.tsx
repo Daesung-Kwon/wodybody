@@ -96,6 +96,8 @@ describe('HostCreateRoomPage', () => {
         expect(screen.getByText(/\/r\/k7m2pq9x/)).toBeInTheDocument();
         expect(screen.getByText(/#host_key=tok-1/)).toBeInTheDocument();
         expect(screen.getByText(HOST_COPY.saveHostLink)).toBeInTheDocument();
+        expect(screen.getByText(HOST_COPY.hostSavedOnDevice)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: HOST_COPY.openHost })).toBeInTheDocument();
         expect(containsForbiddenDecorators(container.textContent ?? '')).toBe(false);
         for (const value of hostCopyValues()) {
             expect(containsForbiddenDecorators(value)).toBe(false);
@@ -138,5 +140,34 @@ describe('HostCreateRoomPage', () => {
         fireEvent.click(screen.getByRole('button', { name: HOST_COPY.createCta }));
         expect(await screen.findByText(HOST_COPY.titleRequired)).toBeInTheDocument();
         expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('labels pool days as Day N and warns before leaving without copying the host link', async () => {
+        fetchMock.mockResolvedValue(
+            jsonResponse(
+                {
+                    room_code: 'k7m2pq9x',
+                    invite_url: 'https://www.wodybody.com/r/k7m2pq9x',
+                    host_url: 'https://www.wodybody.com/host/rooms/k7m2pq9x#host_key=tok-1',
+                    host_token: 'tok-1',
+                    plan_tier: 'free',
+                    max_members: 10,
+                    server_now_ms: Date.now(),
+                },
+                201,
+            ),
+        );
+        renderCreate();
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.todayWorkout }));
+        expect(screen.getByText(HOST_COPY.poolDayHelper)).toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'Day 1' })).toBeInTheDocument();
+        expect(screen.getByRole('option', { name: 'Day 30' })).toBeInTheDocument();
+
+        fireEvent.change(screen.getByLabelText(HOST_COPY.roomName), { target: { value: '아침 6시 홈트방' } });
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.createCta }));
+        expect(await screen.findByText(HOST_COPY.createdTitle)).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: HOST_COPY.back }));
+        expect(await screen.findByText(HOST_COPY.copyHostBeforeLeave)).toBeInTheDocument();
+        expect(screen.getByText(HOST_COPY.createdTitle)).toBeInTheDocument();
     });
 });

@@ -12,22 +12,32 @@ export const HOST_COPY = {
     defaultBadge: '기본',
     workoutHelper: '입문, 맨몸, 덤벨 3트랙을 30일 풀에서 매일 배정합니다.',
     poolDay: '풀 날짜',
+    poolDayHelper: '30일 WOD 풀에서 원하는 날을 고릅니다.',
     createCta: '고정 링크 만들기',
     createHelper: '링크를 만들면 멤버 초대 링크와 방장 관리 링크가 따로 발급됩니다.',
     createdTitle: '링크가 발급되었습니다',
     saveHostLink: '이 링크를 저장하세요. 방장 관리 링크는 다시 표시되지 않습니다.',
+    hostSavedOnDevice: '방장 권한은 이 기기에 저장됩니다.',
+    copyHostBeforeLeave: '방장 관리 링크를 아직 복사하지 않았습니다. 이 링크는 다시 표시되지 않습니다.',
     inviteLink: '멤버 초대 링크',
     hostLink: '방장 관리 링크',
     copy: '복사',
     copied: '복사했습니다',
-    openHost: '출석부 열기',
+    openHost: '방장 대시보드 열기',
     back: '뒤로',
     copyLink: '링크 복사',
     startWorkout: '운동 시작',
+    restartWorkout: '다시 시작',
     endWorkout: '종료',
+    endConfirmTitle: '오늘 운동을 종료할까요?',
+    endConfirmBody: '종료하면 참여자 화면의 완주 버튼이 닫힙니다.',
+    endConfirmCta: '종료하기',
+    cancel: '취소',
     joined: '참여',
     completed: '완주',
+    waitingBadge: '대기 중',
     week: '주간',
+    weekCompleted: '주간 완주',
     tabToday: '오늘 출석',
     tabWeek: '주간 현황',
     colMember: '멤버',
@@ -38,6 +48,7 @@ export const HOST_COPY = {
     emptyHint: '초대 링크를 단톡방에 공유하면 출석이 자동으로 쌓입니다.',
     copyInvite: '초대 링크 복사',
     copySummary: '오늘 완주 요약 복사',
+    previewSummary: '요약 미리보기',
     copyCsv: '출석부 CSV 복사',
     fakeDoor: '무료 방 10명 한도 도달, Pro로 인원 제한 풀기',
     fakeDoorTitle: '관심 등록',
@@ -62,6 +73,7 @@ export const HOST_COPY = {
     mergeHint: '같은 닉네임이 여러 기기로 기록되면 대표 참가자로 합칩니다.',
     mergeSource: '합칠 참가자',
     mergeTarget: '남길 참가자',
+    mergePlaceholder: '참가자 선택',
     mergeCta: '병합하기',
     adjustTitle: '출석 정정',
     adjustJoined: '참여',
@@ -84,10 +96,28 @@ export const TRACK_LABEL: Record<'starter' | 'bodyweight' | 'dumbbell', string> 
 
 export const START_TIME_PRESETS = ['매일 오전 6:00', '매일 오전 7:00', '평일 오전 6:00'] as const;
 
+export const KO_WRAP = {
+    wordBreak: 'keep-all',
+    overflowWrap: 'break-word',
+} as const;
+
 export function containsForbiddenDecorators(text: string): boolean {
-    return text.includes('·') || text.includes('→');
+    return text.includes('·') || text.includes('→') || text.includes('↗');
 }
 
 export function hostCopyValues(): string[] {
     return Object.values(HOST_COPY);
+}
+
+export function poolDayLabel(day: number): string {
+    return `Day ${day}`;
+}
+
+export function mergeOptionLabel(
+    nickname: string,
+    trackLabel: string,
+    statusLabel: string,
+    participantId: number,
+): string {
+    return `${nickname} (${trackLabel}, ${statusLabel}, #${participantId})`;
 }

@@ -9,6 +9,7 @@ export const LIVE_ROOM_COPY = {
     waitingTitle: '곧 시작합니다',
     waitingNoSession: '방장이 오늘 운동을 열면 여기에 표시됩니다',
     waitingReady: '방장이 시작하면 함께 출발합니다',
+    waitingJoined: '입장 완료. 방장이 시작하면 자동으로 카운트다운이 시작됩니다.',
     countdownLabel: '시작까지',
     elapsedLabel: '경과',
     joined: '참여',
@@ -16,7 +17,8 @@ export const LIVE_ROOM_COPY = {
     emptyMembers: '아직 참가한 멤버가 없습니다',
     wodPreview: '오늘의 운동',
     retry: '다시 시도',
-    notFound: '방을 찾을 수 없습니다',
+    notFound: '방 코드를 다시 확인해 주세요',
+    goHome: '홈으로',
     network: '네트워크에 연결할 수 없습니다',
     roomFull: '방 인원이 가득 찼습니다',
     sessionEnded: '종료된 회차입니다',
@@ -27,5 +29,5 @@ export const LIVE_ROOM_COPY = {
 } as const;
 
 export function containsForbiddenDecorators(text: string): boolean {
-    return text.includes('·') || text.includes('→');
+    return text.includes('·') || text.includes('→') || text.includes('↗');
 }

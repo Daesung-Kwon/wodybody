@@ -223,6 +223,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/" element={<RootRoute />} />
             <Route path="/timer" element={<TimerPage />} />
             <Route path="/r/:code" element={<LiveRoomPage />} />
+            <Route path="/host" element={<Navigate to="/host/new" replace />} />
             <Route path="/host/new" element={<HostCreateRoomPage />} />
             <Route path="/host/rooms/:code" element={<HostAttendancePage />} />
             <Route element={<GuestOnly />}>

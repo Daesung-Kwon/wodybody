@@ -139,7 +139,9 @@ def test_active_hides_history_and_supports_since(client):
     empty = client.get(f'/api/rooms/{code}/active')
     assert empty.status_code == 200
     body = empty.get_json()
-    assert body['session'] is None
+    assert body['session'] is not None
+    assert body['session']['status'] == 'waiting'
+    assert body['session']['id']
     assert body['room']['title'] == '아침 6시 홈트방'
     assert 'absent_recent' not in body
     assert 'week' not in body
@@ -603,3 +605,170 @@ def test_existing_health_route_unchanged(client):
     resp = client.get('/api/health')
     assert resp.status_code == 200
     assert resp.get_json()['status'] == 'healthy'
+
+
+def test_active_get_or_creates_waiting_session_for_today(client):
+    room = _create_room(client)
+    code = room['room_code']
+    first = client.get(f'/api/rooms/{code}/active')
+    assert first.status_code == 200
+    body = first.get_json()
+    assert body['session'] is not None
+    assert body['session']['status'] == 'waiting'
+    assert body['session']['id']
+    assert body['session']['wod']
+    session_id = body['session']['id']
+
+    again = client.get(f'/api/rooms/{code}/active')
+    assert again.get_json()['session']['id'] == session_id
+    assert again.get_json()['session']['status'] == 'waiting'
+
+
+def test_prestart_join_is_visible_on_active_and_host_attendance(client):
+    room = _create_room(client)
+    code, token = room['room_code'], room['host_token']
+    active = client.get(f'/api/rooms/{code}/active').get_json()
+    session_id = active['session']['id']
+    joined = client.post(
+        f'/api/rooms/{code}/sessions/{session_id}/join',
+        json={'participant_key': _dev_key(), 'nickname': '하늘', 'track': 'starter'},
+    )
+    assert joined.status_code == 200
+
+    snapshot = client.get(f'/api/rooms/{code}/active').get_json()
+    assert snapshot['session']['status'] == 'waiting'
+    assert snapshot['counts']['joined'] == 1
+    assert snapshot['participants'][0]['nickname'] == '하늘'
+
+    report = client.get(
+        f'/api/host/rooms/{code}/attendance',
+        headers=_host_headers(token),
+    )
+    assert report.status_code == 200
+    body = report.get_json()
+    assert body['today']['joined'] == 1
+    assert body['today']['rows'][0]['nickname'] == '하늘'
+    assert body['today']['rows'][0]['status'] == 'joined'
+    assert body['today']['rows'][0]['track'] == 'starter'
+    assert body['today']['rows'][0]['participant_id']
+
+
+def test_host_start_preserves_prestart_attendance(client):
+    room = _create_room(client)
+    code, token = room['room_code'], room['host_token']
+    session_id = client.get(f'/api/rooms/{code}/active').get_json()['session']['id']
+    client.post(
+        f'/api/rooms/{code}/sessions/{session_id}/join',
+        json={'participant_key': _dev_key(), 'nickname': '민수', 'track': 'dumbbell'},
+    )
+    started = _create_session(client, code, token, action='start', countdown_sec=10)
+    assert started.status_code == 200
+    assert started.get_json()['session']['id'] == session_id
+    assert started.get_json()['session']['status'] == 'countdown'
+
+    report = client.get(
+        f'/api/host/rooms/{code}/attendance',
+        headers=_host_headers(token),
+    ).get_json()
+    assert report['today']['joined'] == 1
+    assert report['today']['rows'][0]['nickname'] == '민수'
+
+
+def test_restart_ended_session_requires_allow_restart(client):
+    room = _create_room(client)
+    code, token = room['room_code'], room['host_token']
+    created = _create_session(client, code, token, action='start', countdown_sec=0)
+    session_id = created.get_json()['session']['id']
+    key = _dev_key()
+    client.post(
+        f'/api/rooms/{code}/sessions/{session_id}/join',
+        json={'participant_key': key, 'nickname': '하늘', 'track': 'bodyweight'},
+    )
+    client.post(
+        f'/api/rooms/{code}/sessions/{session_id}/complete',
+        json={'participant_key': key},
+    )
+    ended = _create_session(client, code, token, action='end')
+    assert ended.status_code == 200
+
+    blocked = _create_session(client, code, token, action='start', countdown_sec=10)
+    assert blocked.status_code == 409
+    assert blocked.get_json()['error'] == 'already_ended'
+
+    restarted = _create_session(
+        client, code, token, action='start', countdown_sec=10, allow_restart=True
+    )
+    assert restarted.status_code == 200
+    body = restarted.get_json()['session']
+    assert body['id'] == session_id
+    assert body['status'] == 'countdown'
+    assert body['ended_at_ms'] is None
+
+    report = client.get(
+        f'/api/host/rooms/{code}/attendance',
+        headers=_host_headers(token),
+    ).get_json()
+    assert report['today']['joined'] == 1
+    assert report['today']['completed'] == 1
+    assert report['today']['rows'][0]['nickname'] == '하늘'
+
+
+def test_attendance_participant_fields_distinguish_duplicate_nicknames(client):
+    room = _create_room(client)
+    code, token = room['room_code'], room['host_token']
+    session_id = client.get(f'/api/rooms/{code}/active').get_json()['session']['id']
+    first = client.post(
+        f'/api/rooms/{code}/sessions/{session_id}/join',
+        json={'participant_key': _dev_key(), 'nickname': '민수', 'track': 'starter'},
+    ).get_json()
+    second = client.post(
+        f'/api/rooms/{code}/sessions/{session_id}/join',
+        json={'participant_key': _dev_key(), 'nickname': '민수', 'track': 'dumbbell'},
+    ).get_json()
+
+    report = client.get(
+        f'/api/host/rooms/{code}/attendance',
+        headers=_host_headers(token),
+    ).get_json()
+    rows = {row['participant_id']: row for row in report['today']['rows']}
+    assert rows[first['participant_id']]['nickname'] == '민수'
+    assert rows[first['participant_id']]['track'] == 'starter'
+    assert rows[first['participant_id']]['status'] == 'joined'
+    assert rows[second['participant_id']]['track'] == 'dumbbell'
+    week_ids = {row['participant_id'] for row in report['week']['rows']}
+    assert first['participant_id'] in week_ids
+    assert second['participant_id'] in week_ids
+    for row in report['week']['rows']:
+        assert 'participant_id' in row
+        assert 'nickname' in row
+        assert 'track' in row
+        assert row['status'] in ('completed', 'joined', 'absent')
+
+
+def test_csv_is_rfc4180_comma_separated_with_track_column(client):
+    room = _create_room(client)
+    code, token = room['room_code'], room['host_token']
+    session_id = client.get(f'/api/rooms/{code}/active').get_json()['session']['id']
+    client.post(
+        f'/api/rooms/{code}/sessions/{session_id}/join',
+        json={'participant_key': _dev_key(), 'nickname': '하늘,별', 'track': 'dumbbell'},
+    )
+    report = client.get(
+        f'/api/host/rooms/{code}/attendance',
+        headers=_host_headers(token),
+    ).get_json()
+    csv_payload = report['csv']
+    assert csv_payload['header'] == [
+        '닉네임',
+        '트랙',
+        '오늘상태',
+        '최근7일출석',
+        '최근7일완주',
+        '주간완주율',
+    ]
+    assert csv_payload['rows'][0][0] == '하늘,별'
+    assert csv_payload['rows'][0][1] == '덤벨'
+    text = csv_payload['text']
+    assert text.splitlines()[0] == '닉네임,트랙,오늘상태,최근7일출석,최근7일완주,주간완주율'
+    assert '"하늘,별"' in text
+    assert '\t' not in text.splitlines()[0]

@@ -79,6 +79,7 @@ describe('LiveRoomPage member room', () => {
     afterEach(() => {
         vi.unstubAllGlobals();
         vi.useRealTimers();
+        vi.restoreAllMocks();
     });
 
     it('shows a loading placeholder before the first snapshot arrives', async () => {
@@ -114,7 +115,7 @@ describe('LiveRoomPage member room', () => {
         );
         const first = renderRoom();
         expect(await screen.findByText(LIVE_ROOM_COPY.notFound)).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: LIVE_ROOM_COPY.retry })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: LIVE_ROOM_COPY.goHome })).toBeInTheDocument();
         first.unmount();
 
         fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
@@ -231,7 +232,7 @@ describe('LiveRoomPage member room', () => {
         fireEvent.click(screen.getByRole('tab', { name: '입문' }));
         fireEvent.change(screen.getByLabelText(LIVE_ROOM_COPY.nickname), { target: { value: '하늘하늘하늘하늘하늘하늘하늘' } });
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.enter }));
-        expect(await screen.findByText(LIVE_ROOM_COPY.waitingReady)).toBeInTheDocument();
+        expect(await screen.findByText(LIVE_ROOM_COPY.waitingJoined)).toBeInTheDocument();
         expect(screen.getByText(/첫날 스쿼트와 당기기/)).toBeInTheDocument();
         const joinCall = fetchMock.mock.calls.find((call) => String(call[0]).includes('/join'));
         expect(joinCall).toBeTruthy();
@@ -274,9 +275,9 @@ describe('LiveRoomPage member room', () => {
             );
         });
         renderRoom();
-        expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.startWorkout })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.enter })).toBeInTheDocument();
         fireEvent.change(screen.getByLabelText(LIVE_ROOM_COPY.nickname), { target: { value: '하늘' } });
-        fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.startWorkout }));
+        fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.enter }));
         expect(await screen.findByText(LIVE_ROOM_COPY.countdownLabel)).toBeInTheDocument();
         expect(screen.getByText('00:08')).toBeInTheDocument();
         const timer = document.querySelector('[data-live-timer]');
@@ -325,9 +326,9 @@ describe('LiveRoomPage member room', () => {
             );
         });
         renderRoom();
-        expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.startWorkout })).toBeInTheDocument();
+        expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.enter })).toBeInTheDocument();
         fireEvent.change(screen.getByLabelText(LIVE_ROOM_COPY.nickname), { target: { value: '하늘' } });
-        fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.startWorkout }));
+        fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.enter }));
         expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.complete })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.complete }));
         expect(await screen.findByText(LIVE_ROOM_COPY.completedBadge)).toBeInTheDocument();
@@ -394,6 +395,97 @@ describe('LiveRoomPage member room', () => {
         const row = await screen.findByRole('button', { name: '팔 벌려 뛰기' });
         fireEvent.click(row);
         expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    });
+
+    it('joins immediately in waiting state and shows the joined nickname and count', async () => {
+        const waiting = snapshot({
+            session: {
+                id: 12,
+                session_date: '2026-12-22',
+                status: 'waiting',
+                countdown_sec: 10,
+                started_at_ms: null,
+                ended_at_ms: null,
+                wod: wodSnapshot(),
+            },
+            version: '12:waiting:0:0:0',
+        });
+        const afterJoin = snapshot({
+            session: waiting.session,
+            counts: { joined: 1, completed: 0 },
+            participants: [{ nickname: '하늘', track: 'bodyweight', completed: false }],
+            version: '12:waiting:1:0:1',
+        });
+        let joined = false;
+        fetchMock.mockImplementation(async (input: RequestInfo) => {
+            if (String(input).includes('/join')) {
+                joined = true;
+                return jsonResponse({
+                    participant_id: 41,
+                    nickname: '하늘',
+                    track: 'bodyweight',
+                    joined_at_ms: Date.now(),
+                    completed_at_ms: null,
+                    server_now_ms: Date.now(),
+                });
+            }
+            return jsonResponse(joined ? afterJoin : waiting);
+        });
+        renderRoom();
+        expect(await screen.findByRole('heading', { name: '아침 6시 홈트방' })).toBeInTheDocument();
+        fireEvent.change(screen.getByLabelText(LIVE_ROOM_COPY.nickname), { target: { value: '하늘' } });
+        fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.enter }));
+        expect(await screen.findByText(LIVE_ROOM_COPY.waitingJoined)).toBeInTheDocument();
+        expect(screen.getByText('하늘')).toBeInTheDocument();
+        expect(screen.getByText('1')).toBeInTheDocument();
+        expect(fetchMock.mock.calls.some((call) => String(call[0]).includes('/join'))).toBe(true);
+    });
+
+    it('keeps the join CTA as 입장하기 when the session is already running', async () => {
+        fetchMock.mockResolvedValue(
+            jsonResponse(
+                snapshot({
+                    session: {
+                        id: 12,
+                        session_date: '2026-12-22',
+                        status: 'running',
+                        countdown_sec: 0,
+                        started_at_ms: Date.now() - 5_000,
+                        ended_at_ms: null,
+                        wod: wodSnapshot(),
+                    },
+                    version: '12:running:0:0:0',
+                }),
+            ),
+        );
+        renderRoom();
+        expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.enter })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: LIVE_ROOM_COPY.startWorkout })).toBeNull();
+    });
+
+    it('shows a home button instead of retry when the room code is missing', async () => {
+        fetchMock.mockResolvedValueOnce(
+            jsonResponse({ error: 'room_not_found', message: '방을 찾을 수 없습니다', server_now_ms: Date.now() }, 404),
+        );
+        render(
+            <ThemeProvider>
+                <LocaleProvider>
+                    <AuthProvider onRedirectToLogin={() => undefined}>
+                        <MemoryRouter initialEntries={[`/r/${CODE}`]}>
+                            <Routes>
+                                <Route path="/r/:code" element={<LiveRoomPage pollWaitingMs={3000} pollIdleMs={5000} />} />
+                                <Route path="/" element={<div>home-route</div>} />
+                            </Routes>
+                        </MemoryRouter>
+                    </AuthProvider>
+                </LocaleProvider>
+            </ThemeProvider>,
+        );
+        expect(await screen.findByText(LIVE_ROOM_COPY.notFound)).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: LIVE_ROOM_COPY.goHome })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: LIVE_ROOM_COPY.retry })).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.goHome }));
+        expect(await screen.findByText('home-route')).toBeInTheDocument();
     });
 
     it('keeps member copy free of payment, Pro, and decorative separators', async () => {

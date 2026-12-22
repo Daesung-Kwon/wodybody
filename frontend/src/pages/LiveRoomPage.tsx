@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import TrackSegment from '../components/today/TrackSegment';
@@ -46,6 +46,7 @@ import { horizontalPadding } from '../lib/windowClass';
 
 const TIMER_TICK_MS = 250;
 const CTA_HEIGHT = 52;
+const KO_WRAP = { wordBreak: 'keep-all', overflowWrap: 'break-word' } as const;
 
 type PagePhase = 'loading' | 'ready' | 'error';
 
@@ -78,6 +79,7 @@ export interface LiveRoomPageProps {
 
 export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }: LiveRoomPageProps) {
     const { code: rawCode } = useParams<{ code: string }>();
+    const navigate = useNavigate();
     const code = (rawCode ?? '').trim().toLowerCase();
     const { user, ready } = useAuth();
     const { lang, copy } = useLocale();
@@ -99,6 +101,9 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
     const [nowMs, setNowMs] = useState(() => serverNowMs());
     const [openSlot, setOpenSlot] = useState<number | null>(null);
     const [localMoves, setLocalMoves] = useState<ActiveMove[] | null>(null);
+    const [shortViewport, setShortViewport] = useState(
+        () => typeof window !== 'undefined' && window.innerHeight <= 640,
+    );
 
     const versionRef = useRef<string | null>(null);
     const snapshotRef = useRef<ActiveRoomSnapshot | null>(null);
@@ -212,6 +217,12 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
     useEffect(() => {
         const id = window.setInterval(() => setNowMs(serverNowMs()), TIMER_TICK_MS);
         return () => window.clearInterval(id);
+    }, []);
+
+    useEffect(() => {
+        const onResize = () => setShortViewport(window.innerHeight <= 640);
+        window.addEventListener('resize', onResize);
+        return () => window.removeEventListener('resize', onResize);
     }, []);
 
     const tryJoin = useCallback(async () => {
@@ -355,9 +366,8 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
         if (phase !== 'ready') return null;
         if (completed) return null;
         if (!entered) {
-            const running = derived === 'countdown' || derived === 'running';
             return {
-                label: running ? LIVE_ROOM_COPY.startWorkout : LIVE_ROOM_COPY.enter,
+                label: LIVE_ROOM_COPY.enter,
                 onClick: () => void handleEnter(),
             };
         }
@@ -377,6 +387,8 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                 overflowX: 'hidden',
                 display: 'flex',
                 flexDirection: 'column',
+                wordBreak: 'keep-all',
+                overflowWrap: 'break-word',
             }}
         >
             <Box
@@ -384,10 +396,11 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                     flex: 1,
                     minWidth: 0,
                     px: `${pad}px`,
-                    pt: 2,
-                    pb: primaryCta
-                        ? `calc(${CTA_HEIGHT + 32}px + env(safe-area-inset-bottom, 0px))`
-                        : 'calc(24px + env(safe-area-inset-bottom, 0px))',
+                    pt: shortViewport ? 1 : 2,
+                    pb:
+                        primaryCta && !shortViewport
+                            ? `calc(${CTA_HEIGHT + 32}px + env(safe-area-inset-bottom, 0px))`
+                            : 'calc(24px + env(safe-area-inset-bottom, 0px))',
                     boxSizing: 'border-box',
                     maxWidth: 560,
                     width: '100%',
@@ -411,16 +424,24 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
 
                 {phase === 'error' && error ? (
                     <Box>
-                        <Typography sx={{ color: '#F5F5F7', fontWeight: 700, fontSize: '1.25rem' }}>
+                        <Typography sx={{ color: '#F5F5F7', fontWeight: 700, fontSize: '1.25rem', ...KO_WRAP }}>
                             {error.message}
                         </Typography>
-                        <Typography sx={{ color: '#AEAEB2', mt: 1 }}>
-                            {LIVE_ROOM_COPY.retry} 버튼을 눌러 다시 불러오세요
-                        </Typography>
+                        {error.code === 'room_not_found' ? null : (
+                            <Typography sx={{ color: '#AEAEB2', mt: 1, ...KO_WRAP }}>
+                                {LIVE_ROOM_COPY.retry} 버튼을 눌러 다시 불러오세요
+                            </Typography>
+                        )}
                         <Box sx={{ mt: 3 }}>
-                            <WbTonalButton onClick={() => void sync({ initial: true })} sx={{ minHeight: 48, width: '100%' }}>
-                                {LIVE_ROOM_COPY.retry}
-                            </WbTonalButton>
+                            {error.code === 'room_not_found' ? (
+                                <WbTonalButton onClick={() => navigate('/')} sx={{ minHeight: 48, width: '100%' }}>
+                                    {LIVE_ROOM_COPY.goHome}
+                                </WbTonalButton>
+                            ) : (
+                                <WbTonalButton onClick={() => void sync({ initial: true })} sx={{ minHeight: 48, width: '100%' }}>
+                                    {LIVE_ROOM_COPY.retry}
+                                </WbTonalButton>
+                            )}
                         </Box>
                     </Box>
                 ) : null}
@@ -452,8 +473,8 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                         <Typography
                             component="h1"
                             sx={{
-                                fontWeight: 800,
-                                fontSize: '1.5rem',
+                                fontWeight: 700,
+                                fontSize: shortViewport ? '1.2rem' : '1.5rem',
                                 color: '#F5F5F7',
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis',
@@ -468,13 +489,13 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
 
                         <Box
                             sx={{
-                                mt: 2,
+                                mt: shortViewport ? 1 : 2,
                                 display: 'flex',
                                 gap: 2,
                                 bgcolor: '#1C1C1E',
                                 px: 2,
-                                py: 1.5,
-                                minHeight: 56,
+                                py: shortViewport ? 1 : 1.5,
+                                minHeight: shortViewport ? 44 : 56,
                                 alignItems: 'center',
                             }}
                         >
@@ -537,17 +558,21 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
 
                         {showWaiting ? (
                             <Box sx={{ mt: 3 }}>
-                                <Typography sx={{ fontWeight: 700, fontSize: '1.15rem' }}>
+                                <Typography sx={{ fontWeight: 700, fontSize: '1.15rem', ...KO_WRAP }}>
                                     {LIVE_ROOM_COPY.waitingTitle}
                                 </Typography>
-                                <Typography sx={{ color: '#AEAEB2', mt: 0.5 }}>
-                                    {derived === 'none' ? LIVE_ROOM_COPY.waitingNoSession : LIVE_ROOM_COPY.waitingReady}
+                                <Typography sx={{ color: '#AEAEB2', mt: 0.5, ...KO_WRAP }}>
+                                    {joined
+                                        ? LIVE_ROOM_COPY.waitingJoined
+                                        : derived === 'none'
+                                          ? LIVE_ROOM_COPY.waitingNoSession
+                                          : LIVE_ROOM_COPY.waitingReady}
                                 </Typography>
                             </Box>
                         ) : null}
 
                         {showLive ? (
-                            <Box sx={{ mt: 3 }}>
+                            <Box sx={{ mt: shortViewport ? 1.5 : 3 }}>
                                 <Typography sx={{ color: '#AEAEB2' }}>
                                     {derived === 'countdown' ? LIVE_ROOM_COPY.countdownLabel : LIVE_ROOM_COPY.elapsedLabel}
                                 </Typography>
@@ -555,10 +580,10 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                                     data-live-timer=""
                                     sx={{
                                         mt: 0.5,
-                                        height: 64,
-                                        lineHeight: '64px',
-                                        fontSize: '3rem',
-                                        fontWeight: 800,
+                                        height: shortViewport ? 48 : 64,
+                                        lineHeight: shortViewport ? '48px' : '64px',
+                                        fontSize: shortViewport ? '2.25rem' : '3rem',
+                                        fontWeight: 700,
                                         fontVariantNumeric: 'tabular-nums',
                                         color: '#F5F5F7',
                                     }}
@@ -578,7 +603,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                                         px: 1.5,
                                         bgcolor: '#1C1C1E',
                                         color: '#4ADE80',
-                                        fontWeight: 800,
+                                        fontWeight: 700,
                                     }}
                                 >
                                     {LIVE_ROOM_COPY.completedBadge}
@@ -589,7 +614,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                                         height: 48,
                                         lineHeight: '48px',
                                         fontSize: '2rem',
-                                        fontWeight: 800,
+                                        fontWeight: 700,
                                         fontVariantNumeric: 'tabular-nums',
                                         color: '#F5F5F7',
                                     }}
@@ -615,7 +640,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                                             key={id}
                                             sx={{
                                                 color: id === track ? '#F5F5F7' : '#AEAEB2',
-                                                fontWeight: id === track ? 700 : 500,
+                                                fontWeight: id === track ? 700 : 400,
                                                 mb: 0.5,
                                             }}
                                         >
@@ -625,18 +650,19 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                                 })}
                                 {entered
                                     ? moves.map((move) => (
-                                          <MovementRow
-                                              key={`${move.slot}-${move.movementId}`}
-                                              move={{
-                                                  ...move,
-                                                  displayValue: compactMeasure(move.displayValue, lang),
-                                              }}
-                                              lang={lang}
-                                              swapBadge={copy.swapBadge}
-                                              onOpen={(slot) => {
-                                                  if (getMovement(moves[slot]?.movementId)) setOpenSlot(slot);
-                                              }}
-                                          />
+                                          <Box key={`${move.slot}-${move.movementId}`} data-exercise-row="">
+                                              <MovementRow
+                                                  move={{
+                                                      ...move,
+                                                      displayValue: compactMeasure(move.displayValue, lang),
+                                                  }}
+                                                  lang={lang}
+                                                  swapBadge={copy.swapBadge}
+                                                  onOpen={(slot) => {
+                                                      if (getMovement(moves[slot]?.movementId)) setOpenSlot(slot);
+                                                  }}
+                                              />
+                                          </Box>
                                       ))
                                     : null}
                             </Box>
@@ -679,12 +705,35 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                                 )}
                             </Box>
                         ) : null}
+
+                        {shortViewport && primaryCta ? (
+                            <Box
+                                data-live-cta=""
+                                sx={{
+                                    mt: 3,
+                                    position: 'sticky',
+                                    bottom: 0,
+                                    pt: 1.5,
+                                    pb: 'calc(12px + env(safe-area-inset-bottom, 0px))',
+                                    bgcolor: '#000000',
+                                }}
+                            >
+                                <WbPrimaryButton
+                                    disabled={busy}
+                                    onClick={primaryCta.onClick}
+                                    sx={{ minHeight: CTA_HEIGHT, height: CTA_HEIGHT }}
+                                >
+                                    {primaryCta.label}
+                                </WbPrimaryButton>
+                            </Box>
+                        ) : null}
                     </>
                 ) : null}
             </Box>
 
-            {primaryCta ? (
+            {primaryCta && !shortViewport ? (
                 <Box
+                    data-live-cta=""
                     sx={{
                         position: 'fixed',
                         left: 0,

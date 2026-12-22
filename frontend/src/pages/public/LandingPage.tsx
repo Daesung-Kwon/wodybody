@@ -77,6 +77,25 @@ function WodCard({ onStart }: { onStart: () => void }) {
             <WbPrimaryButton startIcon={<PlayArrowIcon />} onClick={onStart} sx={{ mt: 2 }}>
                 {lang === 'en' ? "Start today's WOD" : '오늘 WOD 시작하기'}
             </WbPrimaryButton>
+            <Box
+                component={RouterLink}
+                to="/host/new"
+                sx={{
+                    mt: 1.5,
+                    minHeight: 48,
+                    width: '100%',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    bgcolor: 'var(--wb-elevated)',
+                    color: 'var(--wb-text)',
+                    textDecoration: 'none',
+                    fontWeight: 600,
+                    borderRadius: '12px',
+                }}
+            >
+                {lang === 'en' ? 'Create crew room' : '크루 방 만들기'}
+            </Box>
         </Box>
     );
 }

@@ -15,3 +15,16 @@ test('renders public landing with login link', async () => {
     });
     expect(screen.getByRole('heading', { name: '오늘의 WOD' })).toBeInTheDocument();
 });
+
+test('redirects /host to /host/new', async () => {
+    localStorage.setItem('wb-lang', 'ko');
+    window.history.pushState({}, '', '/host');
+    render(
+        <ThemeProvider>
+            <App />
+        </ThemeProvider>,
+    );
+    await waitFor(() => {
+        expect(screen.getByText('방 만들기')).toBeInTheDocument();
+    });
+});

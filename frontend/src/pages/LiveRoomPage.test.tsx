@@ -91,6 +91,9 @@ describe('LiveRoomPage member room', () => {
         );
         renderRoom();
         expect(await screen.findByLabelText(LIVE_ROOM_COPY.loading)).toBeInTheDocument();
+        await waitFor(() => {
+            expect(resolveFetch).toBeTypeOf('function');
+        });
         resolveFetch?.(jsonResponse(snapshot()));
         expect(await screen.findByRole('heading', { name: '아침 6시 홈트방' })).toBeInTheDocument();
     });

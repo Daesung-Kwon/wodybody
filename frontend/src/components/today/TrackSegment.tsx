@@ -29,7 +29,7 @@ export default function TrackSegment({ track, copy, onChange, disabled }: TrackS
                 bgcolor: 'transparent',
                 overflow: 'visible',
                 mb: 1,
-                '@media (max-height: 620px)': { mb: 0.5 },
+                '@media (max-height: 640px)': { mb: 0, height: 44, minHeight: 44 },
             }}
         >
             {TRACKS.map((id) => {
@@ -46,6 +46,7 @@ export default function TrackSegment({ track, copy, onChange, disabled }: TrackS
                             width: '100%',
                             height: 48,
                             minHeight: 48,
+                            '@media (max-height: 640px)': { height: 44, minHeight: 44 },
                             px: 0,
                             fontWeight: active ? 700 : 500,
                             color: active ? '#F5F5F7' : '#8B98A5',

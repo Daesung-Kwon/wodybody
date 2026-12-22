@@ -22,6 +22,7 @@ export default function MovementRow({ move, lang, swapBadge, onOpen, locked }: M
                 sx={{
                     height: 48,
                     borderTop: '1px solid var(--wb-border-subtle)',
+                    '@media (max-height: 640px)': { height: 44 },
                 }}
             />
         );
@@ -39,6 +40,7 @@ export default function MovementRow({ move, lang, swapBadge, onOpen, locked }: M
                 width: '100%',
                 height: 48,
                 minHeight: 48,
+                '@media (max-height: 640px)': { height: 44, minHeight: 44 },
                 display: 'flex',
                 alignItems: 'center',
                 gap: 2,

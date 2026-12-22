@@ -7,6 +7,7 @@ from .workout_record import WorkoutRecords
 from .preference import UserPreferences
 from .daily_assignment import DailyAssignments
 from .push_token import PushTokens
+from .crew_room import CrewRoom, RoomSession, RoomParticipant, RoomAttendance
 
 __all__ = [
     'Users',
@@ -17,4 +18,8 @@ __all__ = [
     'UserPreferences',
     'DailyAssignments',
     'PushTokens',
+    'CrewRoom',
+    'RoomSession',
+    'RoomParticipant',
+    'RoomAttendance',
 ]

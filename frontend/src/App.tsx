@@ -31,6 +31,7 @@ import RootRoute from './pages/public/RootRoute';
 import TermsPage from './pages/public/TermsPage';
 import PrivacyPage from './pages/public/PrivacyPage';
 import TimerPage from './pages/timer/TimerPage';
+import LiveRoomPage from './pages/LiveRoomPage';
 import TopBar from './components/shell/TopBar';
 import BottomTabBar from './components/shell/BottomTabBar';
 import NavRail from './components/shell/NavRail';
@@ -219,6 +220,7 @@ const AppRoutes: React.FC = () => {
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/" element={<RootRoute />} />
             <Route path="/timer" element={<TimerPage />} />
+            <Route path="/r/:code" element={<LiveRoomPage />} />
             <Route element={<GuestOnly />}>
                 <Route
                     path="/login"

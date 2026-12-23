@@ -6,7 +6,7 @@
 
 ## 1. 레포 개요
 
-`Daesung-Kwon/wodybody` 는 모노레포 형태입니다.
+`simadeit/wodybody` 는 모노레포 형태입니다.
 
 ```
 crossfit-system/

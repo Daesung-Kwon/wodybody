@@ -290,7 +290,7 @@ Request Headers:
 {
   "access_token": "eyJ...",  ← 발급되는지 확인
   "user_id": 1,
-  "name": "권대성",
+  "name": "테스트 사용자",
   "role": "user"
 }
 ```
@@ -449,7 +449,7 @@ if (accessToken) {
 ### 백엔드 서버 시작
 
 ```bash
-cd /Users/malife/crossfit-system/backend
+cd <repo-root>/backend
 export DATABASE_URL="postgresql://crossfit_user:crossfit_password@localhost:5432/crossfit"
 source venv/bin/activate
 python app.py
@@ -458,7 +458,7 @@ python app.py
 ### 테스트 실행
 
 ```bash
-cd /Users/malife/crossfit-system/backend
+cd <repo-root>/backend
 ./test_refactoring.sh         # 기본 테스트
 ./test_integration_full.sh    # 통합 테스트  
 ./test_crud_operations.sh     # CRUD 테스트
@@ -476,7 +476,7 @@ curl http://localhost:5001/api/programs
 # 로그인 (테스트)
 curl -X POST http://localhost:5001/api/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"simadeit@naver.com","password":"<rotated-password>"}'
+  -d '{"email":"test-user@example.com","password":"<rotated-password>"}'
 ```
 
 ---

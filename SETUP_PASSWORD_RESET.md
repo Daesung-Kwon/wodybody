@@ -34,9 +34,9 @@ MAIL_SERVER=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USE_TLS=True
 MAIL_USE_SSL=False
-MAIL_USERNAME=your-email@gmail.com
+MAIL_USERNAME=your-mail-account@example.com
 MAIL_PASSWORD=abcd-efgh-ijkl-mnop  # 앱 비밀번호 16자리
-MAIL_DEFAULT_SENDER=your-email@gmail.com
+MAIL_DEFAULT_SENDER=your-mail-account@example.com
 EOF
 ```
 
@@ -201,9 +201,9 @@ python -m migrations.add_password_reset_table
 railway variables set MAIL_SERVER=smtp.gmail.com
 railway variables set MAIL_PORT=587
 railway variables set MAIL_USE_TLS=True
-railway variables set MAIL_USERNAME=your-email@gmail.com
+railway variables set MAIL_USERNAME=your-mail-account@example.com
 railway variables set MAIL_PASSWORD=your-app-password
-railway variables set MAIL_DEFAULT_SENDER=your-email@gmail.com
+railway variables set MAIL_DEFAULT_SENDER=your-mail-account@example.com
 ```
 
 ### 2. 데이터베이스 마이그레이션

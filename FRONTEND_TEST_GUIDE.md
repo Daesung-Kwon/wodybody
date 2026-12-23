@@ -26,7 +26,7 @@ URL: http://localhost:3000
 ### 2. 로그인 정보
 
 ```
-Email: simadeit@naver.com
+Email: test-user@example.com
 Password: <rotated-password>
 ```
 
@@ -34,7 +34,7 @@ Password: <rotated-password>
 
 ✅ **성공 시**:
 - 토큰 발급: `access_token` 받음
-- 사용자 정보: `{id: 1, name: "권대성", role: "user"}`
+- 사용자 정보: `{id: 1, name: "테스트 사용자", role: "user"}`
 - 네비게이션 바 표시
 - 프로그램 목록 페이지로 이동
 

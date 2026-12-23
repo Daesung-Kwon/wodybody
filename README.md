@@ -53,7 +53,7 @@ WODYBODY는 크로스핏 운동을 사랑하는 사람들을 위한 피트니스
 
 ### 공지 (2026-04)
 - BurnFat는 wodybody 모노레포(`burnfat/`)에 완전 통합되어 운영됩니다.
-- 기존 단독 BurnFat 저장소(`/Users/malife/burnfat`)는 sunset 처리되었으며 더 이상 유지보수하지 않습니다.
+- 기존 단독 BurnFat 저장소(`<repo-root>/burnfat`)는 sunset 처리되었으며 더 이상 유지보수하지 않습니다.
 - BurnFat의 `주간 기록` 탭 진입 시, Grok 기반 AI 조언 고도화/유료 크레딧/개인화 전략 안내 팝업이 하루 1회 노출됩니다.
 
 ### 기술 스택

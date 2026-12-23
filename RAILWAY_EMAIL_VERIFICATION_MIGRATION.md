@@ -12,7 +12,7 @@
 터미널을 열고 다음 명령을 실행:
 
 ```bash
-cd /Users/malife/crossfit-system
+cd <repo-root>
 export PATH="$HOME/.npm-global/bin:$PATH"
 railway connect
 ```

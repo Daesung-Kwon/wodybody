@@ -202,7 +202,7 @@ await fetch('http://localhost:5001/api/login', {
   method: 'POST',
   headers: {'Content-Type': 'application/json'},
   body: JSON.stringify({
-    email: 'simadeit@naver.com', 
+    email: 'test-user@example.com', 
     password: '<rotated-password>'
   })
 }).then(r => r.json()).then(d => {

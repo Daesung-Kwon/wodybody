@@ -4,7 +4,7 @@
 - **날짜**: 2025년 11월 1일
 - **버전**: v1.3.0 (Production Ready)
 - **프로젝트**: WodyBody - CrossFit 프로그램 관리 시스템
-- **담당자**: 권대성 + AI Assistant
+- **담당자**: simadeit + AI Assistant
 
 ---
 
@@ -297,7 +297,7 @@ wodybody/
 
 - **웹사이트**: https://wodybody.com
 - **이메일**: no-reply@wodybody.com
-- **GitHub**: https://github.com/Daesung-Kwon/wodybody
+- **GitHub**: https://github.com/simadeit/wodybody
 
 ---
 

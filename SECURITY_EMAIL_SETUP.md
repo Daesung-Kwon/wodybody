@@ -72,7 +72,7 @@ MAIL_DEFAULT_SENDER=noreply@yourdomain.com
 
 개인 Gmail 대신 프로젝트 전용 Gmail 계정 생성:
 
-1. 새 Gmail 계정 생성 (예: wodybody.system@gmail.com)
+1. 새 Gmail 계정 생성 (예: new-account@example.com)
 2. 2단계 인증 활성화
 3. 앱 비밀번호 생성
 4. 이 계정만 프로젝트에 사용
@@ -88,7 +88,7 @@ MAIL_DEFAULT_SENDER=noreply@yourdomain.com
 
 ```bash
 # ~/.zshrc 또는 ~/.bashrc에 추가
-export MAIL_USERNAME="your-email@gmail.com"
+export MAIL_USERNAME="your-mail-account@example.com"
 export MAIL_PASSWORD="your-app-password"
 
 # 적용
@@ -163,7 +163,7 @@ Railway 배포 시에는 더 안전합니다:
 
 ```bash
 # Railway 환경 변수는 암호화되어 저장됨
-railway variables set MAIL_USERNAME="your-email@gmail.com"
+railway variables set MAIL_USERNAME="your-mail-account@example.com"
 railway variables set MAIL_PASSWORD="your-app-password"
 ```
 

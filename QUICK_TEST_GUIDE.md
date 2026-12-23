@@ -2,7 +2,7 @@
 
 ## ✅ 현재 상태
 - 백엔드 서버: **실행 중** ✅ (http://localhost:5001)
-- 이메일 전송: **성공** ✅ (simadeit@naver.com으로 전송됨)
+- 이메일 전송: **성공** ✅ (test-user@example.com으로 전송됨)
 - 인증번호: **374144**
 
 ## 📱 웹 브라우저 테스트 (권장)
@@ -10,7 +10,7 @@
 ### 1. 프론트엔드 실행
 ```bash
 # 새 터미널 열기
-cd /Users/malife/crossfit-system/frontend
+cd <repo-root>/frontend
 npm start
 ```
 
@@ -21,7 +21,7 @@ npm start
 2. 로그인 화면에서 **"비밀번호를 잊으셨나요?"** 버튼 클릭
 
 #### Step 2: 이메일 입력
-1. 이메일 주소 입력 (예: `simadeit@naver.com`)
+1. 이메일 주소 입력 (예: `test-user@example.com`)
 2. **"인증번호 전송"** 버튼 클릭
 3. 성공 메시지 확인: "인증번호가 이메일로 전송되었습니다"
 
@@ -54,14 +54,14 @@ npm start
 # 1. 인증번호 요청
 curl -X POST http://localhost:5001/api/password-reset/request \
   -H "Content-Type: application/json" \
-  -d '{"email":"simadeit@naver.com"}'
+  -d '{"email":"test-user@example.com"}'
 
 # 응답: {"message": "인증번호가 이메일로 전송되었습니다. (10분간 유효)"}
 
 # 2. 이메일에서 받은 인증번호로 확인 (예: 374144)
 curl -X POST http://localhost:5001/api/password-reset/verify \
   -H "Content-Type: application/json" \
-  -d '{"email":"simadeit@naver.com","code":"374144"}'
+  -d '{"email":"test-user@example.com","code":"374144"}'
 
 # 응답: {"message": "인증이 완료되었습니다", "verified": true, "reset_id": 1}
 
@@ -69,7 +69,7 @@ curl -X POST http://localhost:5001/api/password-reset/verify \
 curl -X POST http://localhost:5001/api/password-reset/reset \
   -H "Content-Type: application/json" \
   -d '{
-    "email":"simadeit@naver.com",
+    "email":"test-user@example.com",
     "reset_id":1,
     "new_password":"newpassword123"
   }'
@@ -79,7 +79,7 @@ curl -X POST http://localhost:5001/api/password-reset/reset \
 # 4. 새 비밀번호로 로그인 테스트
 curl -X POST http://localhost:5001/api/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"simadeit@naver.com","password":"newpassword123"}'
+  -d '{"email":"test-user@example.com","password":"newpassword123"}'
 
 # 성공 시 access_token 반환
 ```
@@ -89,10 +89,10 @@ curl -X POST http://localhost:5001/api/login \
 ### 백엔드 로그
 ```bash
 # 전체 로그
-tail -f /Users/malife/crossfit-system/backend/logs/crossfit.log
+tail -f <repo-root>/backend/logs/crossfit.log
 
 # 비밀번호 재설정 관련만
-tail -f /Users/malife/crossfit-system/backend/logs/crossfit.log | grep -i "password\|mail\|인증"
+tail -f <repo-root>/backend/logs/crossfit.log | grep -i "password\|mail\|인증"
 ```
 
 ### 서버 출력
@@ -115,7 +115,7 @@ LIMIT 5;
 
 # 특정 이메일의 재설정 이력
 SELECT * FROM password_resets 
-WHERE email = 'simadeit@naver.com' 
+WHERE email = 'test-user@example.com' 
 ORDER BY created_at DESC;
 ```
 
@@ -126,11 +126,11 @@ ORDER BY created_at DESC;
 1. **스팸함 확인** (가장 흔한 이유)
 2. **로그 확인**:
    ```bash
-   grep -i "mail\|email" /Users/malife/crossfit-system/backend/logs/crossfit.log | tail -20
+   grep -i "mail\|email" <repo-root>/backend/logs/crossfit.log | tail -20
    ```
 3. **환경 변수 확인**:
    ```bash
-   cd /Users/malife/crossfit-system/backend
+   cd <repo-root>/backend
    grep MAIL .env.local
    ```
 

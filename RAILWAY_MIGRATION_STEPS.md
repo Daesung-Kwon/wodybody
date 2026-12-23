@@ -8,7 +8,7 @@
 ### 1. Railway 연결
 
 ```bash
-cd /Users/malife/crossfit-system
+cd <repo-root>
 export PATH="$HOME/.npm-global/bin:$PATH"
 railway connect
 ```
@@ -64,7 +64,7 @@ CREATE INDEX IF NOT EXISTS idx_email_verifications_code ON email_verifications(v
 
 ```bash
 export PATH="$HOME/.npm-global/bin:$PATH"
-cd /Users/malife/crossfit-system
+cd <repo-root>
 cat backend/migrations/add_password_reset_table.sql | railway run psql
 ```
 

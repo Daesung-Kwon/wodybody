@@ -135,7 +135,7 @@ frontend/
 
 ```bash
 # 프론트엔드 서버 재시작
-cd /Users/malife/crossfit-system/frontend
+cd <repo-root>/frontend
 npm start
 ```
 
@@ -151,7 +151,7 @@ npm start
 2. F12 개발자 도구 열기
 3. Console 탭 선택
 4. 로그인:
-   - Email: simadeit@naver.com
+   - Email: test-user@example.com
    - Password: <rotated-password>
 5. Console에서 확인:
    [auth] access_token received, storing to localStorage
@@ -265,7 +265,7 @@ refactor/route-separation-v2 → develop
 
 ```bash
 # 프론트엔드 재시작
-cd /Users/malife/crossfit-system/frontend
+cd <repo-root>/frontend
 npm start
 ```
 

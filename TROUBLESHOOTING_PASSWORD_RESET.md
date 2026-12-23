@@ -32,9 +32,9 @@ MAIL_SERVER=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USE_TLS=True
 MAIL_USE_SSL=False
-MAIL_USERNAME=your-email@gmail.com
+MAIL_USERNAME=your-mail-account@example.com
 MAIL_PASSWORD=your-gmail-app-password
-MAIL_DEFAULT_SENDER=your-email@gmail.com
+MAIL_DEFAULT_SENDER=your-mail-account@example.com
 EOF
 ```
 
@@ -171,7 +171,7 @@ cd backend
 
 # 1. 가상환경 확인
 which python
-# /Users/malife/crossfit-system/backend/venv/bin/python 이어야 함
+# <repo-root>/backend/venv/bin/python 이어야 함
 
 # 2. Flask-Mail 확인
 python -c "import flask_mail; print('✅ Flask-Mail OK')"
@@ -245,7 +245,7 @@ init_mail(app)
 
 with app.app_context():
     success, message = send_verification_code(
-        'your-email@gmail.com',
+        'your-mail-account@example.com',
         '123456',
         '테스트'
     )

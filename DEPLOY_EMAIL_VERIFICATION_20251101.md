@@ -3,7 +3,7 @@
 ## 📅 배포 정보
 - **날짜**: 2025년 11월 1일
 - **버전**: v1.2.0
-- **담당자**: AI Assistant + 권대성
+- **담당자**: AI Assistant + simadeit
 
 ---
 
@@ -224,7 +224,7 @@ CREATE INDEX IF NOT EXISTS idx_email_verifications_code ...;
 
 ### Resend 테스트 계정 제한
 - **현재 상태**: Resend 테스트 계정
-- **제한**: 본인 이메일(`simadeit@naver.com`)로만 발송 가능
+- **제한**: 본인 이메일(`test-user@example.com`)로만 발송 가능
 - **해결**: `wodybody.com` 도메인 인증 완료 (프로덕션 레벨)
 - **권장**: Resend 유료 플랜으로 업그레이드 시 모든 이메일로 발송 가능
 

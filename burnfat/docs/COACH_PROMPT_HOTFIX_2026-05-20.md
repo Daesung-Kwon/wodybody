@@ -133,7 +133,7 @@ stream_max_tokens        = 900 if list_requested else ASSISTANT_MAX_TOKENS
 ## 4. 검토 포인트 (커밋 전 1회 확인)
 
 ```bash
-cd /Users/malife/crossfit-system
+cd <repo-root>
 git diff backend/routes/burnfat_coach.py | less
 ```
 
@@ -185,7 +185,7 @@ fix(burnfat-coach): 반복 응답·정형 마무리 완화 — 시스템 프롬�
 명령(워크플로):
 
 ```bash
-cd /Users/malife/crossfit-system
+cd <repo-root>
 git add backend/routes/burnfat_coach.py burnfat/docs/COACH_PROMPT_HOTFIX_2026-05-20.md
 git commit  # 위 메시지 사용
 git push origin <현재 브랜치>
@@ -300,9 +300,9 @@ curl -s https://wodybody-production.up.railway.app/api/burnfat/coach/health | jq
 
 | PR | commit | 머지 시각 (KST) | 목적 |
 |----|--------|------------------|------|
-| [#17](https://github.com/Daesung-Kwon/wodybody/pull/17) | `c2650e4` | 2026-05-20 17:35 | 반복 응답·정형 마무리 완화 (본 핫픽스 기본 변경) |
-| [#18](https://github.com/Daesung-Kwon/wodybody/pull/18) | `97f4e65` | 2026-05-20 17:56 | **회귀 fix** — `grok-4.3` 400 `Model does not support parameter presencePenalty`. 페널티 송신을 env 토글(`XAI_SEND_PENALTIES`) 로 차단, 기본 미송신. |
-| [#19](https://github.com/Daesung-Kwon/wodybody/pull/19) | `9f271e2` | 2026-05-31 13:14 | **잘림 fix** — 1주일치(7일×3끼=21항목) × 다중 플랜 응답이 마지막 마무리 문장에서 잘림. `_wants_list` 분기 `max_tokens` 900→1400. |
+| [#17](https://github.com/simadeit/wodybody/pull/17) | `c2650e4` | 2026-05-20 17:35 | 반복 응답·정형 마무리 완화 (본 핫픽스 기본 변경) |
+| [#18](https://github.com/simadeit/wodybody/pull/18) | `97f4e65` | 2026-05-20 17:56 | **회귀 fix** — `grok-4.3` 400 `Model does not support parameter presencePenalty`. 페널티 송신을 env 토글(`XAI_SEND_PENALTIES`) 로 차단, 기본 미송신. |
+| [#19](https://github.com/simadeit/wodybody/pull/19) | `9f271e2` | 2026-05-31 13:14 | **잘림 fix** — 1주일치(7일×3끼=21항목) × 다중 플랜 응답이 마지막 마무리 문장에서 잘림. `_wants_list` 분기 `max_tokens` 900→1400. |
 
 배포 시각(최종): **2026-05-31 13:14 KST** (PR #19 머지)
 프로덕션 commit: **`9f271e2`**

@@ -114,7 +114,7 @@ session['user_id'] = user_id   # ← 검증 없음
 
 `backend/routes/workout_records.py:130`, `backend/routes/goals.py:30` — `get_user_id_from_session_or_cookies()` 실패 시 Safari User-Agent만 감지되면 `user_id = 1`로 고정 세팅합니다.
 
-영향: user 1번(= `simadeit@naver.com` 주석)의 운동 기록/목표가 익명 Safari 사용자에게 그대로 노출됩니다.
+영향: user 1번(= `test-user@example.com` 주석)의 운동 기록/목표가 익명 Safari 사용자에게 그대로 노출됩니다.
 
 조치: 두 줄 모두 즉시 제거. 인증 실패 시 401.
 

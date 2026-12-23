@@ -42,9 +42,9 @@ MAIL_SERVER=smtp.gmail.com
 MAIL_PORT=587
 MAIL_USE_TLS=True
 MAIL_USE_SSL=False
-MAIL_USERNAME=your-email@gmail.com
+MAIL_USERNAME=your-mail-account@example.com
 MAIL_PASSWORD=your-gmail-app-password
-MAIL_DEFAULT_SENDER=your-email@gmail.com
+MAIL_DEFAULT_SENDER=your-mail-account@example.com
 ```
 
 #### Gmail 앱 비밀번호 생성 방법:
@@ -61,7 +61,7 @@ MAIL_DEFAULT_SENDER=your-email@gmail.com
 #### 설정 후 서버 재시작:
 
 ```bash
-cd /Users/malife/crossfit-system/backend
+cd <repo-root>/backend
 source venv/bin/activate
 
 # 기존 서버 종료
@@ -76,7 +76,7 @@ python app.py
 새 터미널에서:
 
 ```bash
-cd /Users/malife/crossfit-system/frontend
+cd <repo-root>/frontend
 npm start
 ```
 
@@ -100,7 +100,7 @@ npm start
 curl -X POST http://localhost:5001/api/register \
   -H "Content-Type: application/json" \
   -d '{
-    "email": "your-test-email@gmail.com",
+    "email": "test-recipient@example.com",
     "name": "테스트",
     "password": "oldpassword123"
   }'
@@ -108,12 +108,12 @@ curl -X POST http://localhost:5001/api/register \
 # 2. 비밀번호 재설정 요청
 curl -X POST http://localhost:5001/api/password-reset/request \
   -H "Content-Type: application/json" \
-  -d '{"email":"your-test-email@gmail.com"}'
+  -d '{"email":"test-recipient@example.com"}'
 
 # 3. 이메일 확인 후 인증번호 입력 (예: 123456)
 curl -X POST http://localhost:5001/api/password-reset/verify \
   -H "Content-Type: application/json" \
-  -d '{"email":"your-test-email@gmail.com","code":"123456"}'
+  -d '{"email":"test-recipient@example.com","code":"123456"}'
 
 # 응답에서 reset_id 확인 (예: 1)
 
@@ -121,7 +121,7 @@ curl -X POST http://localhost:5001/api/password-reset/verify \
 curl -X POST http://localhost:5001/api/password-reset/reset \
   -H "Content-Type: application/json" \
   -d '{
-    "email":"your-test-email@gmail.com",
+    "email":"test-recipient@example.com",
     "reset_id":1,
     "new_password":"newpassword123"
   }'
@@ -130,7 +130,7 @@ curl -X POST http://localhost:5001/api/password-reset/reset \
 curl -X POST http://localhost:5001/api/login \
   -H "Content-Type: application/json" \
   -d '{
-    "email":"your-test-email@gmail.com",
+    "email":"test-recipient@example.com",
     "password":"newpassword123"
   }'
 ```
@@ -150,7 +150,7 @@ curl -X POST http://localhost:5001/api/login \
 
 ### 백엔드 로그:
 ```bash
-tail -f /Users/malife/crossfit-system/backend/logs/crossfit.log
+tail -f <repo-root>/backend/logs/crossfit.log
 ```
 
 ### 실시간 서버 출력:
@@ -160,7 +160,7 @@ tail -f /tmp/backend_server.log
 
 ### 비밀번호 재설정 관련 로그만:
 ```bash
-grep -i "password" /Users/malife/crossfit-system/backend/logs/crossfit.log | tail -20
+grep -i "password" <repo-root>/backend/logs/crossfit.log | tail -20
 ```
 
 ## ⚠️ 이메일 미설정 시 동작

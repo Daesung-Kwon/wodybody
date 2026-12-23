@@ -1,0 +1,91 @@
+name: Vercel Deploy (manual safeguard)
+
+# Manual-only Vercel CLI deploy safeguard for the move to the simadeit GitHub Org.
+# Trigger is workflow_dispatch ONLY on purpose: Vercel Git auto-deploy is still
+# active on main, so enabling push would double-deploy.
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Deployment target
+        type: choice
+        options:
+          - preview
+          - production
+        default: preview
+      project:
+        description: Which Vercel project to deploy
+        type: choice
+        options:
+          - all
+          - wodybody-web
+          - burnfat
+        default: all
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-web:
+    name: deploy-web
+    if: ${{ inputs.project == 'all' || inputs.project == 'wodybody-web' }}
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_WEB }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy production (wodybody-web)
+        if: ${{ inputs.target == 'production' }}
+        run: |
+          vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+          vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy preview (wodybody-web)
+        if: ${{ inputs.target != 'production' }}
+        run: |
+          vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+          vercel build --token=${{ secrets.VERCEL_TOKEN }}
+          vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }}
+
+  deploy-burnfat:
+    name: deploy-burnfat
+    if: ${{ inputs.project == 'all' || inputs.project == 'burnfat' }}
+    runs-on: ubuntu-latest
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID_BURNFAT }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install Vercel CLI
+        run: npm install --global vercel@latest
+
+      - name: Deploy production (burnfat)
+        if: ${{ inputs.target == 'production' }}
+        run: |
+          vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+          vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: Deploy preview (burnfat)
+        if: ${{ inputs.target != 'production' }}
+        run: |
+          vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
+          vercel build --token=${{ secrets.VERCEL_TOKEN }}
+          vercel deploy --prebuilt --token=${{ secrets.VERCEL_TOKEN }}

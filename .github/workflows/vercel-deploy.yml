@@ -1,9 +1,13 @@
-name: Vercel Deploy (manual safeguard)
+name: Vercel Deploy
 
-# Manual-only Vercel CLI deploy safeguard for the move to the simadeit GitHub Org.
-# Trigger is workflow_dispatch ONLY on purpose: Vercel Git auto-deploy is still
-# active on main, so enabling push would double-deploy.
+# Vercel Git integration is disconnected; GitHub Actions is the sole deploy path.
+# push to main touching frontend/ or burnfat/ deploys production; manual runs choose target.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - 'burnfat/**'
   workflow_dispatch:
     inputs:
       target:
@@ -25,10 +29,66 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: vercel-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
+  changes:
+    name: changes
+    runs-on: ubuntu-latest
+    outputs:
+      web: ${{ steps.decide.outputs.web }}
+      burnfat: ${{ steps.decide.outputs.burnfat }}
+      environment: ${{ steps.decide.outputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Decide projects and environment
+        id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_TARGET: ${{ inputs.target }}
+          INPUT_PROJECT: ${{ inputs.project }}
+        run: |
+          web=false
+          burnfat=false
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            project="${INPUT_PROJECT:-all}"
+            case "$project" in
+              all) web=true; burnfat=true ;;
+              wodybody-web) web=true ;;
+              burnfat) burnfat=true ;;
+            esac
+          else
+            if git rev-parse --verify -q HEAD~1 >/dev/null; then
+              changed="$(git diff --name-only HEAD~1 HEAD)"
+            else
+              changed="$(git ls-tree -r --name-only HEAD)"
+            fi
+            echo "Changed files:"
+            echo "$changed"
+            if echo "$changed" | grep -Eq '^(frontend/|burnfat/src/)'; then web=true; fi
+            if echo "$changed" | grep -Eq '^burnfat/'; then burnfat=true; fi
+          fi
+
+          if [ "$EVENT_NAME" = "push" ] || [ "$INPUT_TARGET" = "production" ]; then
+            environment=production
+          else
+            environment=preview
+          fi
+
+          echo "web=$web" >> "$GITHUB_OUTPUT"
+          echo "burnfat=$burnfat" >> "$GITHUB_OUTPUT"
+          echo "environment=$environment" >> "$GITHUB_OUTPUT"
+          echo "web=$web burnfat=$burnfat environment=$environment"
+
   deploy-web:
     name: deploy-web
-    if: ${{ inputs.project == 'all' || inputs.project == 'wodybody-web' }}
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -45,14 +105,14 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Deploy production (wodybody-web)
-        if: ${{ inputs.target == 'production' }}
+        if: needs.changes.outputs.environment == 'production'
         run: |
           vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
           vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
           vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy preview (wodybody-web)
-        if: ${{ inputs.target != 'production' }}
+        if: needs.changes.outputs.environment != 'production'
         run: |
           vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
           vercel build --token=${{ secrets.VERCEL_TOKEN }}
@@ -60,7 +120,8 @@ jobs:
 
   deploy-burnfat:
     name: deploy-burnfat
-    if: ${{ inputs.project == 'all' || inputs.project == 'burnfat' }}
+    needs: changes
+    if: needs.changes.outputs.burnfat == 'true'
     runs-on: ubuntu-latest
     env:
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -77,14 +138,14 @@ jobs:
         run: npm install --global vercel@latest
 
       - name: Deploy production (burnfat)
-        if: ${{ inputs.target == 'production' }}
+        if: needs.changes.outputs.environment == 'production'
         run: |
           vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
           vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
           vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: Deploy preview (burnfat)
-        if: ${{ inputs.target != 'production' }}
+        if: needs.changes.outputs.environment != 'production'
         run: |
           vercel pull --yes --environment=preview --token=${{ secrets.VERCEL_TOKEN }}
           vercel build --token=${{ secrets.VERCEL_TOKEN }}

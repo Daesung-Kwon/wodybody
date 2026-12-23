@@ -8,7 +8,7 @@
 
 - BurnFat는 이제 wodybody 레포의 `burnfat/` 디렉터리에서 통합 운영됩니다.
 - 기존 단독 BurnFat 저장소(`/Users/malife/burnfat`)는 sunset 상태이며 더 이상 유지보수하지 않습니다.
-- 새 기준 저장소: [`Daesung-Kwon/wodybody`](https://github.com/Daesung-Kwon/wodybody) (하위 `burnfat/`)
+- 새 기준 저장소: [`simadeit/wodybody`](https://github.com/simadeit/wodybody) (하위 `burnfat/`)
 
 ## 최근 변경
 

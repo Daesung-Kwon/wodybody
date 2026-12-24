@@ -428,7 +428,7 @@ const MuiRegisterPage: React.FC<RegisterPageProps> = ({ goLogin }) => {
                                             borderRadius: 2,
                                             px: 3,
                                             py: 1,
-                                            fontWeight: 500,
+                                            fontWeight: 600,
                                         }}
                                     >
                                         로그인

@@ -230,7 +230,7 @@ export default function LandingPage() {
                     borderBottom: expanded ? '1px solid var(--wb-border-subtle)' : 'none',
                 }}
             >
-                <Typography sx={{ fontWeight: 800, mr: 1 }}>W</Typography>
+                <Typography sx={{ fontWeight: 700, mr: 1 }}>W</Typography>
                 <Typography sx={{ flex: 1, fontWeight: 700 }}>WodyBody</Typography>
                 <Typography
                     component={RouterLink}
@@ -259,7 +259,7 @@ export default function LandingPage() {
                     <Typography sx={{ color: 'var(--wb-text-secondary)', fontWeight: 600 }}>
                         {copy.dateLine(today)}
                     </Typography>
-                    <Typography variant="h3" component="h1" sx={{ fontWeight: 800, mt: 0.5, mb: 2 }}>
+                    <Typography variant="h3" component="h1" sx={{ fontWeight: 700, mt: 0.5, mb: 2 }}>
                         {lang === 'en' ? "Today's WOD" : '오늘의 WOD'}
                     </Typography>
                     <WodCard onStart={start} />

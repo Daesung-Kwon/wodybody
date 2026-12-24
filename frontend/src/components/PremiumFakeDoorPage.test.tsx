@@ -18,6 +18,9 @@ describe('premium fake door', () => {
     expect(screen.getAllByText(/₩4,900/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/₩39,000/).length).toBeGreaterThan(0);
     expect(document.body.textContent).not.toMatch(/CrossFit/);
+    expect(document.body.textContent).not.toContain('·');
+    expect(document.body.textContent).not.toContain('→');
+    expect(document.body.textContent).not.toContain('↗');
 
     fireEvent.click(screen.getByRole('button', { name: '시작하기' }));
     expect(screen.getByRole('heading', { name: '준비 중입니다, 출시 알림 받기' })).toBeInTheDocument();

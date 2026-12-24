@@ -30,5 +30,5 @@ export const LIVE_ROOM_COPY = {
 } as const;
 
 export function containsForbiddenDecorators(text: string): boolean {
-    return text.includes('·') || text.includes('→') || text.includes('↗');
+    return text.includes('\u00B7') || text.includes('\u2192') || text.includes('\u2197');
 }

@@ -121,7 +121,7 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                 >
                                                     <FitnessCenterIcon />
                                                 </Avatar>
-                                                <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
+                                                <Typography variant="h5" sx={{ fontWeight: 700 }}>
                                                     서비스 탄생 배경
                                                 </Typography>
                                             </Stack>
@@ -206,7 +206,7 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                             sx={{
                                                                 lineHeight: 1.8,
                                                                 fontSize: '1.05rem',
-                                                                fontWeight: 500,
+                                                                fontWeight: 400,
                                                                 color: 'text.primary',
                                                                 wordBreak: 'keep-all',
                                                                 overflowWrap: 'break-word',
@@ -252,7 +252,7 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                 >
                                                     <GroupIcon />
                                                 </Avatar>
-                                                <Typography variant="h5" sx={{ fontWeight: 'bold' }}>
+                                                <Typography variant="h5" sx={{ fontWeight: 700 }}>
                                                     감사 인사
                                                 </Typography>
                                             </Stack>
@@ -322,7 +322,7 @@ const MuiAboutPage: React.FC<MuiAboutPageProps> = ({ onBack }) => {
                                                             <Typography
                                                                 variant="h6"
                                                                 sx={{
-                                                                    fontWeight: 'bold',
+                                                                    fontWeight: 700,
                                                                     color: 'text.primary',
                                                                 }}
                                                             >

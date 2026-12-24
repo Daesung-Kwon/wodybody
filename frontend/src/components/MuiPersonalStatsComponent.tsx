@@ -83,7 +83,7 @@ const MuiPersonalStatsComponent: React.FC<MuiPersonalStatsComponentProps> = ({ s
                                 <FitnessCenterIcon sx={{ fontSize: 18 }} />
                             </Avatar>
                             <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                                <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                                     {stats.total_workouts}
                                 </Typography>
                                 <Typography variant="caption" sx={{ opacity: 0.9 }}>
@@ -111,7 +111,7 @@ const MuiPersonalStatsComponent: React.FC<MuiPersonalStatsComponentProps> = ({ s
                                 <TimerIcon sx={{ fontSize: 18 }} />
                             </Avatar>
                             <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                                <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                                     {formatTime(stats.average_time)}
                                 </Typography>
                                 <Typography variant="caption" sx={{ opacity: 0.9 }}>
@@ -139,7 +139,7 @@ const MuiPersonalStatsComponent: React.FC<MuiPersonalStatsComponentProps> = ({ s
                                 <EmojiEventsIcon sx={{ fontSize: 18 }} />
                             </Avatar>
                             <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                                <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                                     {formatTime(stats.best_time)}
                                 </Typography>
                                 <Typography variant="caption" sx={{ opacity: 0.9 }}>
@@ -167,7 +167,7 @@ const MuiPersonalStatsComponent: React.FC<MuiPersonalStatsComponentProps> = ({ s
                                 {getImprovementIcon(stats.recent_improvement)}
                             </Avatar>
                             <Box sx={{ flex: 1 }}>
-                                <Typography variant="h6" sx={{ fontWeight: 'bold', mb: 0.5 }}>
+                                <Typography variant="h6" sx={{ fontWeight: 700, mb: 0.5 }}>
                                     {stats.recent_improvement > 0 ? '+' : ''}{stats.recent_improvement.toFixed(1)}%
                                 </Typography>
                                 <Typography variant="caption" sx={{ opacity: 0.9 }}>

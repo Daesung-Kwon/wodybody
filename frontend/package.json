@@ -10,8 +10,9 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
+    "lint:constitution": "node scripts/constitution-scan.mjs && eslint -c eslint.constitution.mjs src",
     "e2e": "playwright test",
-    "e2e:smoke": "playwright test e2e/plan-a-smoke.spec.ts"
+    "e2e:smoke": "playwright test e2e/plan-a-smoke.spec.ts e2e/mobile-viewport-smoke.spec.ts"
   },
   "dependencies": {
     "@capacitor/app": "^7.0.0",
@@ -42,7 +43,9 @@
     "@types/node": "^22.10.0",
     "@types/react": "^18.3.18",
     "@types/react-dom": "^18.3.5",
+    "@typescript-eslint/parser": "^8.77.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "eslint": "^10.17.0",
     "jsdom": "^25.0.1",
     "typescript": "~5.6.0",
     "vite": "^6.0.0",

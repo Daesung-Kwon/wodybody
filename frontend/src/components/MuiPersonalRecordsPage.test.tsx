@@ -57,4 +57,13 @@ describe('MuiPersonalRecordsPage summary stats', () => {
         expect(await screen.findByText('총 운동')).toBeInTheDocument();
         expectSafeZeroSummary();
     });
+
+    it('keeps history sort buttons at least 44px tall', async () => {
+        vi.mocked(personalStatsApi.getStats).mockResolvedValue(zeroRecordStats);
+        renderHistory();
+        const recent = await screen.findByRole('button', { name: '최신순' });
+        const best = screen.getByRole('button', { name: '최고 기록' });
+        expect(Number.parseFloat(getComputedStyle(recent).minHeight)).toBeGreaterThanOrEqual(44);
+        expect(Number.parseFloat(getComputedStyle(best).minHeight)).toBeGreaterThanOrEqual(44);
+    });
 });

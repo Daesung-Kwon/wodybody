@@ -147,7 +147,7 @@ const AppShellLayout: React.FC = () => {
                             height: 56,
                             display: 'grid',
                             placeItems: 'center',
-                            fontWeight: 800,
+                            fontWeight: 700,
                             borderBottom: '1px solid var(--wb-border-subtle)',
                         }}
                     >

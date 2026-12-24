@@ -243,7 +243,7 @@ const MuiLoginPage: React.FC<ExtendedLoginPageProps> = ({ setUser, goRegister, g
                                     borderRadius: 2,
                                     px: 3,
                                     py: 1,
-                                    fontWeight: 500,
+                                    fontWeight: 600,
                                 }}
                             >
                                 회원가입

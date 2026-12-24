@@ -173,7 +173,6 @@ const MuiWorkoutTimer: React.FC<MuiWorkoutTimerProps> = ({
                                 mx: 'auto',
                                 background: 'rgba(255, 255, 255, 0.1)',
                                 border: '4px solid rgba(255, 255, 255, 0.3)',
-                                backdropFilter: 'blur(10px)',
                                 transition: 'all 0.3s ease',
                                 '&:hover': {
                                     transform: 'scale(1.05)',

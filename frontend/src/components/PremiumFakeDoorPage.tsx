@@ -68,9 +68,9 @@ export default function PremiumFakeDoorPage() {
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default', py: 4, px: 2 }}>
       <Box sx={{ maxWidth: 560, mx: 'auto' }}>
         <Typography variant="overline" color="text.secondary">
-          비공개 시험 화면 · 공개 홈이 아닙니다
+          비공개 시험 화면입니다. 공개 홈이 아닙니다
         </Typography>
-        <Typography variant="h4" component="h1" fontWeight={800} gutterBottom>
+        <Typography variant="h4" component="h1" fontWeight={700} gutterBottom>
           혼자 하는 크로스핏식 WOD — WodyBody 프리미엄
         </Typography>
         <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
@@ -99,7 +99,7 @@ export default function PremiumFakeDoorPage() {
         <Card sx={{ mb: 2 }}>
           <CardContent>
             <Typography variant="overline">월간</Typography>
-            <Typography variant="h3" component="p" fontWeight={800}>
+            <Typography variant="h3" component="p" fontWeight={700}>
               {formatKrw(monthly)}
               <Typography component="span" variant="body1" color="text.secondary">
                 {' '}

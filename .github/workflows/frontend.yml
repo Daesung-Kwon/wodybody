@@ -38,6 +38,10 @@ jobs:
       working-directory: ./frontend
       run: npm test
 
+    - name: Constitution lint
+      working-directory: ./frontend
+      run: npm run lint:constitution
+
     - name: Install Playwright browser (chromium)
       working-directory: ./frontend
       run: npx playwright install --with-deps chromium

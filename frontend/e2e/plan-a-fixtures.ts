@@ -29,7 +29,8 @@ export function wodSnapshot() {
 
 export function participants(count = 18) {
     return Array.from({ length: count }, (_, index) => ({
-        nickname: index === 0 ? LONG_NICK : `멤버${index + 1}`,
+        participant_id: 40 + index,
+        nickname: index === 0 ? LONG_NICK : index === count - 1 ? '하늘' : `멤버${index + 1}`,
         track: index % 3 === 0 ? 'starter' : index % 3 === 1 ? 'bodyweight' : 'dumbbell',
         completed: index < 12,
     }));
@@ -149,7 +150,7 @@ export async function mockPlanAApi(
 
         if (url.includes('/join') && method === 'POST') {
             return json(route, {
-                participant_id: 41,
+                participant_id: 57,
                 nickname: '하늘',
                 track: 'bodyweight',
                 joined_at_ms: Date.now(),

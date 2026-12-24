@@ -114,6 +114,8 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
             await expect(page.locator('[data-live-room]')).toBeVisible();
             await expect(page.getByRole('heading', { name: /아침 6시/ })).toBeVisible();
             await expect(page.getByRole('button', { name: '완주 기록하기' })).toBeVisible();
+            await expect(page.locator('[data-avatar-grid]')).toBeVisible();
+            await expect(page.locator('[data-avatar-me]')).toBeVisible();
             await assertConstitution(page, viewport.pad, viewport);
 
             if (viewport.width === 375 && viewport.height === 553) {
@@ -122,6 +124,34 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
                 const box = await cta.boundingBox();
                 expect(box).toBeTruthy();
                 expect(box!.y + box!.height).toBeLessThanOrEqual(553);
+                await expect(page.getByText('오늘의 운동')).toBeVisible();
+                await expect(page.locator('[data-exercise-row]')).toHaveCount(3);
+                for (const row of await page.locator('[data-exercise-row]').all()) {
+                    await expect(row).toBeVisible();
+                    const rowBox = await row.boundingBox();
+                    expect(rowBox).toBeTruthy();
+                    expect(rowBox!.y + rowBox!.height).toBeLessThanOrEqual(553);
+                }
+                const gridBox = await page.locator('[data-avatar-grid]').boundingBox();
+                expect(gridBox).toBeTruthy();
+                expect(gridBox!.y).toBeLessThan(box!.y);
+                expect(box!.y - gridBox!.y).toBeGreaterThanOrEqual(32);
+                const firstTile = await page.locator('[data-avatar-tile]').first().boundingBox();
+                expect(firstTile).toBeTruthy();
+                expect(firstTile!.y + firstTile!.height).toBeLessThanOrEqual(box!.y + 1);
+            }
+
+            if (viewport.width === 1280 && viewport.height === 800) {
+                await expect(page.locator('[data-live-counts-divider]')).toBeVisible();
+                await expect(page.getByText('누적 참여')).toBeVisible();
+                await expect(page.getByText('누적 완주')).toBeVisible();
+                await expect(page.getByText('함께하는 멤버')).toBeVisible();
+                await expect(page.locator('[data-today-complete]')).toBeVisible();
+                const divider = await page.locator('[data-live-counts-divider]').evaluate((el) => {
+                    const style = getComputedStyle(el);
+                    return { borderTopWidth: style.borderTopWidth, borderTopColor: style.borderTopColor };
+                });
+                expect(divider.borderTopWidth).toBe('1px');
             }
         });
 

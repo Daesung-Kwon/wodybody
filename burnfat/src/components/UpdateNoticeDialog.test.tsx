@@ -44,8 +44,10 @@ describe('April 2026 update notice', () => {
       </MemoryRouter>,
     );
     expect(screen.getByRole('heading', { name: /Burn\s*Fat/ })).toBeInTheDocument();
-    expect(screen.getByText(/2026-02-23/)).toBeInTheDocument();
-    expect(screen.getByText(/2026-10-06\/08/)).toBeInTheDocument();
+    expect(screen.getByText(/2026년 2월 23일/)).toBeInTheDocument();
+    expect(screen.getByText(/2026년 10월 6일/)).toBeInTheDocument();
+    expect(screen.getByText(/2026년 10월 8일/)).toBeInTheDocument();
+    expect(screen.queryByText(/2026-10-06\/08/)).not.toBeInTheDocument();
     expect(screen.queryByText('2026년 4월')).not.toBeInTheDocument();
   });
 });

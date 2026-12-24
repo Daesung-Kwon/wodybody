@@ -3,12 +3,12 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
-import { formatKrwRange } from '../../lib/formatDisplay';
 import { track, type FakeDoorPlan } from '../../lib/analytics';
 import { useWindowClass } from '../../hooks/useWindowClass';
 import { horizontalPadding } from '../../lib/windowClass';
 import { WbPrimaryButton, WbTonalButton } from '../../components/wb/WbButtons';
 import FakeDoorDone from './FakeDoorDone';
+import { LANDING_COPY } from './landingCopy';
 import { useLocale } from '../../contexts/LocaleContext';
 import { assignmentDate, dateKey, dayIndexForDate, poolWodFor, readDayOffset, readStoredTrack, wodIdFor, wrapDayIndex } from '../../lib/wodPool';
 import { applyStoredSwaps, baseMovesFromWod, compactMeasure, readStoredSwaps } from '../../lib/movementSwap';
@@ -105,11 +105,13 @@ function PlanRow({
     price,
     detail,
     onNotify,
+    notifyLabel,
 }: {
     name: string;
     price: string;
     detail: string;
     onNotify: () => void;
+    notifyLabel: string;
 }) {
     return (
         <Box
@@ -138,7 +140,7 @@ function PlanRow({
                 </Typography>
             </Box>
             <WbTonalButton onClick={onNotify} sx={{ flexShrink: 0 }}>
-                알림 받기
+                {notifyLabel}
             </WbTonalButton>
         </Box>
     );
@@ -150,6 +152,7 @@ export default function LandingPage() {
     const pad = horizontalPadding(windowClass);
     const expanded = windowClass === 'expanded';
     const { lang, copy } = useLocale();
+    const lc = LANDING_COPY[lang];
     const [plan, setPlan] = useState<FakeDoorPlan | null>(null);
     const today = assignmentDate();
 
@@ -181,18 +184,20 @@ export default function LandingPage() {
     const membership = (
         <Box>
             <Typography variant="h6" sx={{ fontWeight: 700, mb: 1, color: 'var(--wb-text)' }}>
-                멤버십
+                {lc.membership}
             </Typography>
             <PlanRow
-                name="스탠다드"
-                price={formatKrwRange(4900, 9900)}
-                detail="크루 방과 내 수준에 맞춘 WOD"
+                name={lc.standardName}
+                price={lc.priceRange(4900, 9900)}
+                detail={lc.standardDetail}
+                notifyLabel={lc.notify}
                 onNotify={() => openPlan('standard')}
             />
             <PlanRow
-                name="AI 전담 PT"
-                price={formatKrwRange(19900, 29900)}
-                detail="내 자세를 보고 실시간으로 코칭"
+                name={lc.aiPtName}
+                price={lc.priceRange(19900, 29900)}
+                detail={lc.aiPtDetail}
+                notifyLabel={lc.notify}
                 onNotify={() => openPlan('ai_pt')}
             />
             <Box sx={{ display: 'flex', gap: 2, mt: 2 }}>
@@ -201,14 +206,14 @@ export default function LandingPage() {
                     to="/terms"
                     sx={{ color: 'var(--wb-text-tertiary)', textDecoration: 'none', minHeight: 48, display: 'inline-flex', alignItems: 'center' }}
                 >
-                    이용약관
+                    {lc.terms}
                 </Typography>
                 <Typography
                     component={RouterLink}
                     to="/privacy"
                     sx={{ color: 'var(--wb-text-tertiary)', textDecoration: 'none', minHeight: 48, display: 'inline-flex', alignItems: 'center' }}
                 >
-                    개인정보처리방침
+                    {lc.privacy}
                 </Typography>
             </Box>
         </Box>
@@ -239,7 +244,7 @@ export default function LandingPage() {
                         fontWeight: 600,
                     }}
                 >
-                    로그인
+                    {lc.login}
                 </Typography>
             </Box>
 
@@ -278,6 +283,7 @@ export default function LandingPage() {
                 plan={plan}
                 windowClass={windowClass}
                 onClose={() => setPlan(null)}
+                copy={lc}
             />
         </Box>
     );

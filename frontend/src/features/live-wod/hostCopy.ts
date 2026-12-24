@@ -86,6 +86,10 @@ export const HOST_COPY = {
     clipboardFallback: '복사가 되지 않으면 아래 글을 길게 눌러 복사하세요.',
     creating: '방을 만드는 중',
     sessionBusy: '회차를 바꾸는 중',
+    previewTitle: '미리보기',
+    previewLinksPending: '방을 만들면 멤버 초대 링크와 방장 관리 링크가 여기에 표시됩니다.',
+    previewTracks: '3트랙 미리보기',
+    weekOverview: '주간 현황',
 } as const;
 
 export const TRACK_LABEL: Record<'starter' | 'bodyweight' | 'dumbbell', string> = {

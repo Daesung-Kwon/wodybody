@@ -107,7 +107,8 @@ describe('TrackSegment Option A underline tabs', () => {
         );
         expect(rgbToHex(getComputedStyle(inactiveStarter).color)).toBe('#8B98A5');
         expect(rgbToHex(getComputedStyle(inactiveDumbbell).color)).toBe('#8B98A5');
-        expect(Number(getComputedStyle(inactiveStarter).fontWeight)).toBeGreaterThanOrEqual(500);
+        expect(Number(getComputedStyle(inactiveStarter).fontWeight)).toBe(400);
+        expect(Number(getComputedStyle(inactiveDumbbell).fontWeight)).toBe(400);
 
         const indicator = active.querySelector('[data-track-indicator]');
         expect(indicator).not.toBeNull();

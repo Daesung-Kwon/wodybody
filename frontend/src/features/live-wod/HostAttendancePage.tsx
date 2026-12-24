@@ -9,7 +9,9 @@ import CloseIcon from '@mui/icons-material/Close';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { WbPrimaryButton, WbTonalButton } from '../../components/wb/WbButtons';
 import WbSkeleton from '../../components/wb/WbSkeleton';
+import PlanASplit from '../../components/liveRoom/PlanASplit';
 import { useAuth } from '../../contexts/AuthContext';
+import { useDelayedFlag } from '../../hooks/useDelayedFlag';
 import { useWindowClass } from '../../hooks/useWindowClass';
 import {
     getActiveRoom,
@@ -36,6 +38,8 @@ import { attendanceCsvText, copyTextToClipboard } from './hostCsv';
 
 const CTA_HEIGHT = 52;
 const POLL_MS = 5000;
+const LOADING_RETRY_MS = 3000;
+const ACTION_ERROR_SLOT_HEIGHT = 28;
 
 type PagePhase = 'loading' | 'ready' | 'error' | 'unauthorized';
 type HostTab = 'today' | 'week';
@@ -163,6 +167,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
     const [shortViewport, setShortViewport] = useState(
         () => typeof window !== 'undefined' && window.innerHeight <= 620,
     );
+    const slowLoad = useDelayedFlag(phase === 'loading', LOADING_RETRY_MS);
 
     const pollRef = useRef<number | null>(null);
     const attendanceRef = useRef<HostAttendanceResponse | null>(null);
@@ -494,26 +499,46 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                     flex: 1,
                     px: `${pad}px`,
                     pb: footerPad,
-                    maxWidth: expanded ? 960 : 560,
+                    maxWidth: expanded ? 1120 : 560,
                     width: '100%',
                     mx: 'auto',
                     boxSizing: 'border-box',
                 }}
+                data-plan-a-body=""
             >
                 {phase === 'loading' ? (
-                    <Box aria-busy="true" aria-label={HOST_COPY.loading}>
+                    <Box aria-busy="true" aria-label={HOST_COPY.loading} data-host-loading="">
                         <WbSkeleton height={72} />
                         <Box sx={{ mt: 2 }}>
                             <WbSkeleton height={48} />
                         </Box>
-                        <Box sx={{ mt: 2 }}>
-                            <WbSkeleton height={56} />
+                        <Box sx={{ mt: 1.5 }}>
+                            <WbSkeleton height={48} />
+                        </Box>
+                        <Box sx={{ mt: 1 }}>
+                            <WbSkeleton height={48} />
                         </Box>
                         <Box sx={{ mt: 1 }}>
                             <WbSkeleton height={56} />
                         </Box>
                         <Box sx={{ mt: 1 }}>
                             <WbSkeleton height={56} />
+                        </Box>
+                        <Box sx={{ mt: 1 }}>
+                            <WbSkeleton height={56} />
+                        </Box>
+                        <Box data-loading-retry-slot="" sx={{ mt: 3, minHeight: 48, height: 48 }}>
+                            {slowLoad ? (
+                                <WbTonalButton
+                                    onClick={() => {
+                                        setPhase('loading');
+                                        void load({ initial: true });
+                                    }}
+                                    sx={{ minHeight: 48, width: '100%' }}
+                                >
+                                    {HOST_COPY.retry}
+                                </WbTonalButton>
+                            ) : null}
                         </Box>
                     </Box>
                 ) : null}
@@ -523,13 +548,11 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                         <Typography sx={{ fontWeight: 700, fontSize: '1.25rem' }}>
                             {phase === 'unauthorized' ? HOST_COPY.unauthorizedTitle : error || HOST_COPY.network}
                         </Typography>
-                        <Typography sx={{ color: '#AEAEB2', mt: 1 }}>
-                            {queryRejected
-                                ? HOST_COPY.queryRejected
-                                : phase === 'unauthorized'
-                                  ? HOST_COPY.unauthorizedHint
-                                  : `${HOST_COPY.retry} 버튼을 눌러 다시 불러오세요`}
-                        </Typography>
+                        {queryRejected || phase === 'unauthorized' ? (
+                            <Typography sx={{ color: '#AEAEB2', mt: 1 }}>
+                                {queryRejected ? HOST_COPY.queryRejected : HOST_COPY.unauthorizedHint}
+                            </Typography>
+                        ) : null}
                         {phase === 'unauthorized' ? (
                             <Box sx={{ mt: 2 }}>
                                 <Typography sx={{ color: '#8B98A5', fontSize: 13 }}>{HOST_COPY.pasteHostLink}</Typography>
@@ -568,240 +591,301 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
 
                 {phase === 'ready' && attendance ? (
                     <>
-                        <Box
-                            sx={{
-                                mt: 1,
-                                display: 'grid',
-                                gridTemplateColumns: '1fr 1fr 1fr',
-                                bgcolor: '#1C1C1E',
-                                borderRadius: '16px',
-                                minHeight: 72,
-                                alignItems: 'center',
-                                px: 1,
-                            }}
-                        >
-                            {[
-                                [HOST_COPY.joined, String(attendance.today.joined)],
-                                [HOST_COPY.completed, String(attendance.today.completed)],
-                                [HOST_COPY.week, weekPercent(attendance.week.completion_rate)],
-                            ].map(([label, value]) => (
+                        {(() => {
+                            const kpiStrip = (
                                 <Box
-                                    key={label}
+                                    data-host-kpi=""
                                     sx={{
-                                        display: 'flex',
-                                        alignItems: 'baseline',
-                                        justifyContent: 'center',
-                                        gap: 0.75,
+                                        mt: expanded ? 0 : 1,
+                                        display: 'grid',
+                                        gridTemplateColumns: '1fr 1fr 1fr',
+                                        bgcolor: '#1C1C1E',
+                                        borderRadius: '16px',
+                                        minHeight: 72,
+                                        alignItems: 'center',
+                                        px: 1,
                                     }}
                                 >
-                                    <Typography sx={{ color: '#8B98A5', fontSize: 13 }}>{label}</Typography>
-                                    <Typography
-                                        sx={{
-                                            color: '#F5F5F7',
-                                            fontSize: 24,
-                                            fontWeight: 700,
-                                            fontVariantNumeric: 'tabular-nums',
-                                            lineHeight: 1.2,
-                                        }}
-                                    >
-                                        {value}
-                                    </Typography>
-                                </Box>
-                            ))}
-                        </Box>
-
-                        <Box sx={{ mt: 1.5, display: 'flex', justifyContent: 'flex-end' }}>
-                            <WbTonalButton
-                                disabled={busy}
-                                onClick={() => {
-                                    if (sessionLive) {
-                                        setEndConfirmOpen(true);
-                                        return;
-                                    }
-                                    void handleSession('start', sessionEnded);
-                                }}
-                                sx={{ minHeight: 48, minWidth: 96, px: 2 }}
-                            >
-                                {sessionLive
-                                    ? HOST_COPY.endWorkout
-                                    : sessionEnded
-                                      ? HOST_COPY.restartWorkout
-                                      : HOST_COPY.startWorkout}
-                            </WbTonalButton>
-                        </Box>
-
-                        <Box
-                            role="tablist"
-                            aria-label={HOST_COPY.tabToday}
-                            sx={{
-                                display: 'grid',
-                                gridTemplateColumns: '1fr 1fr',
-                                height: 48,
-                                minHeight: 48,
-                                borderBottom: '1px solid #2C2C2E',
-                                mt: 1,
-                            }}
-                        >
-                            {([
-                                ['today', HOST_COPY.tabToday],
-                                ['week', HOST_COPY.tabWeek],
-                            ] as const).map(([id, label]) => {
-                                const activeTab = tab === id;
-                                return (
-                                    <Box
-                                        key={id}
-                                        component="button"
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={activeTab}
-                                        onClick={() => setTab(id)}
-                                        sx={{
-                                            position: 'relative',
-                                            height: 48,
-                                            minHeight: 48,
-                                            bgcolor: 'transparent',
-                                            border: 'none',
-                                            color: activeTab ? '#F5F5F7' : '#8B98A5',
-                                            fontWeight: activeTab ? 700 : 400,
-                                            cursor: 'pointer',
-                                        }}
-                                    >
-                                        {label}
-                                        {activeTab ? (
-                                            <Box
-                                                component="span"
-                                                aria-hidden
+                                    {[
+                                        [HOST_COPY.joined, String(attendance.today.joined)],
+                                        [HOST_COPY.completed, String(attendance.today.completed)],
+                                        [HOST_COPY.week, weekPercent(attendance.week.completion_rate)],
+                                    ].map(([label, value]) => (
+                                        <Box
+                                            key={label}
+                                            sx={{
+                                                display: 'flex',
+                                                alignItems: 'baseline',
+                                                justifyContent: 'center',
+                                                gap: 0.75,
+                                            }}
+                                        >
+                                            <Typography sx={{ color: '#8B98A5', fontSize: 13 }}>{label}</Typography>
+                                            <Typography
                                                 sx={{
-                                                    position: 'absolute',
-                                                    left: '50%',
-                                                    bottom: 0,
-                                                    transform: 'translateX(-50%)',
-                                                    width: 44,
-                                                    height: 3,
-                                                    bgcolor: '#F5F5F7',
+                                                    color: '#F5F5F7',
+                                                    fontSize: 24,
+                                                    fontWeight: 700,
+                                                    fontVariantNumeric: 'tabular-nums',
+                                                    lineHeight: 1.2,
                                                 }}
-                                            />
-                                        ) : null}
-                                    </Box>
-                                );
-                            })}
-                        </Box>
-
-                        {actionError ? (
-                            <Typography sx={{ color: '#F87171', mt: 1 }}>{actionError}</Typography>
-                        ) : null}
-
-                        {empty ? (
-                            <Box sx={{ mt: 8, textAlign: 'center' }}>
-                                <Typography sx={{ fontWeight: 700, fontSize: '1.15rem', ...KO_WRAP }}>{HOST_COPY.emptyTitle}</Typography>
-                                <Typography sx={{ color: '#8B98A5', mt: 1, ...KO_WRAP }}>{HOST_COPY.emptyHint}</Typography>
-                            </Box>
-                        ) : tab === 'today' ? (
-                            <Box sx={{ mt: 1 }}>
-                                {members.map((member) => (
-                                    <Box
-                                        key={member.participant_id}
-                                        component="button"
-                                        type="button"
-                                        onClick={() => setAdjustTarget(member)}
-                                        sx={{
-                                            width: '100%',
-                                            minHeight: 56,
-                                            display: 'grid',
-                                            gridTemplateColumns: '1fr auto',
-                                            alignItems: 'center',
-                                            gap: 1,
-                                            bgcolor: 'transparent',
-                                            border: 'none',
-                                            borderBottom: '1px solid #2C2C2E',
-                                            color: '#F5F5F7',
-                                            px: 0,
-                                            py: 1,
-                                            cursor: 'pointer',
-                                            textAlign: 'left',
-                                        }}
-                                    >
-                                        <Box sx={{ minWidth: 0 }}>
-                                            <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{member.nickname}</Typography>
-                                            <Typography sx={{ color: '#8B98A5', fontSize: 13, fontWeight: 400 }}>
-                                                {member.track ? TRACK_LABEL[member.track as TrackId] : HOST_COPY.absent}
+                                            >
+                                                {value}
                                             </Typography>
-                                            {member.today === 'completed' && member.resultSeconds != null ? (
-                                                <Typography sx={{ color: '#AEAEB2', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>
-                                                    {formatClock(member.resultSeconds)}
-                                                </Typography>
-                                            ) : null}
                                         </Box>
-                                        <Typography sx={{ color: statusColor(member.today), fontWeight: 700, minWidth: 56, textAlign: 'right' }}>
-                                            {statusLabel(member.today, sessionWaiting)}
-                                        </Typography>
-                                    </Box>
-                                ))}
-                            </Box>
-                        ) : (
-                            <Box sx={{ mt: 1 }}>
-                                {members.map((member) => {
-                                    const weekCompleted = member.marks.filter((mark) => mark === 'completed').length;
-                                    const weekJoined = member.marks.filter((mark) => mark === 'joined' || mark === 'completed').length;
-                                    const weekRate = weekJoined ? Math.round((weekCompleted / weekJoined) * 100) : 0;
-                                    return (
+                                    ))}
+                                </Box>
+                            );
+
+                            const sessionButton = (
+                                <Box sx={{ mt: 1.5, display: 'flex', justifyContent: 'flex-end' }}>
+                                    <WbTonalButton
+                                        disabled={busy}
+                                        onClick={() => {
+                                            if (sessionLive) {
+                                                setEndConfirmOpen(true);
+                                                return;
+                                            }
+                                            void handleSession('start', sessionEnded);
+                                        }}
+                                        sx={{ minHeight: 48, minWidth: 96, px: 2 }}
+                                    >
+                                        {sessionLive
+                                            ? HOST_COPY.endWorkout
+                                            : sessionEnded
+                                              ? HOST_COPY.restartWorkout
+                                              : HOST_COPY.startWorkout}
+                                    </WbTonalButton>
+                                </Box>
+                            );
+
+                            const todayList = (
+                                <Box sx={{ mt: 1 }} data-host-today="">
+                                    {members.map((member) => (
                                         <Box
                                             key={member.participant_id}
+                                            component="button"
+                                            type="button"
+                                            onClick={() => setAdjustTarget(member)}
                                             sx={{
+                                                width: '100%',
                                                 minHeight: 56,
                                                 display: 'grid',
                                                 gridTemplateColumns: '1fr auto',
                                                 alignItems: 'center',
                                                 gap: 1,
+                                                bgcolor: 'transparent',
+                                                border: 'none',
                                                 borderBottom: '1px solid #2C2C2E',
+                                                color: '#F5F5F7',
+                                                px: 0,
                                                 py: 1,
+                                                cursor: 'pointer',
+                                                textAlign: 'left',
                                             }}
                                         >
                                             <Box sx={{ minWidth: 0 }}>
                                                 <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{member.nickname}</Typography>
                                                 <Typography sx={{ color: '#8B98A5', fontSize: 13, fontWeight: 400 }}>
-                                                    {HOST_COPY.weekCompleted} {weekCompleted} {HOST_COPY.week} {weekRate}%
+                                                    {member.track ? TRACK_LABEL[member.track as TrackId] : HOST_COPY.absent}
                                                 </Typography>
+                                                {member.today === 'completed' && member.resultSeconds != null ? (
+                                                    <Typography sx={{ color: '#AEAEB2', fontSize: 13, fontVariantNumeric: 'tabular-nums' }}>
+                                                        {formatClock(member.resultSeconds)}
+                                                    </Typography>
+                                                ) : null}
                                             </Box>
-                                            <WeekDots marks={member.marks} />
+                                            <Typography sx={{ color: statusColor(member.today), fontWeight: 700, minWidth: 56, textAlign: 'right' }}>
+                                                {statusLabel(member.today, sessionWaiting)}
+                                            </Typography>
                                         </Box>
-                                    );
-                                })}
-                                {attendance.absent_recent.length > 0 ? (
-                                    <Box sx={{ mt: 2 }}>
-                                        <Typography sx={{ color: '#8B98A5', mb: 1, ...KO_WRAP }}>{HOST_COPY.absentList}</Typography>
-                                        {attendance.absent_recent.map((row) => (
-                                            <Box key={row.participant_id} sx={{ minHeight: 32 }}>
-                                                <Typography sx={{ color: '#AEAEB2', ...KO_WRAP }}>{row.nickname}</Typography>
-                                                <Typography sx={{ color: '#8B98A5', fontSize: 13, ...KO_WRAP }}>
-                                                    {row.last_joined_date
-                                                        ? `${HOST_COPY.lastJoined} ${row.last_joined_date}`
-                                                        : HOST_COPY.neverJoined}
-                                                </Typography>
+                                    ))}
+                                </Box>
+                            );
+
+                            const weekList = (
+                                <Box sx={{ mt: 1 }} data-host-week="">
+                                    {members.map((member) => {
+                                        const weekCompleted = member.marks.filter((mark) => mark === 'completed').length;
+                                        const weekJoined = member.marks.filter((mark) => mark === 'joined' || mark === 'completed').length;
+                                        const weekRate = weekJoined ? Math.round((weekCompleted / weekJoined) * 100) : 0;
+                                        return (
+                                            <Box
+                                                key={member.participant_id}
+                                                sx={{
+                                                    minHeight: 56,
+                                                    display: 'grid',
+                                                    gridTemplateColumns: '1fr auto',
+                                                    alignItems: 'center',
+                                                    gap: 1,
+                                                    borderBottom: '1px solid #2C2C2E',
+                                                    py: 1,
+                                                }}
+                                            >
+                                                <Box sx={{ minWidth: 0 }}>
+                                                    <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{member.nickname}</Typography>
+                                                    <Typography sx={{ color: '#8B98A5', fontSize: 13, fontWeight: 400 }}>
+                                                        {HOST_COPY.weekCompleted} {weekCompleted} {HOST_COPY.week} {weekRate}%
+                                                    </Typography>
+                                                </Box>
+                                                <WeekDots marks={member.marks} />
                                             </Box>
-                                        ))}
+                                        );
+                                    })}
+                                    {attendance.absent_recent.length > 0 ? (
+                                        <Box sx={{ mt: 2 }}>
+                                            <Typography sx={{ color: '#8B98A5', mb: 1, ...KO_WRAP }}>{HOST_COPY.absentList}</Typography>
+                                            {attendance.absent_recent.map((row) => (
+                                                <Box key={row.participant_id} sx={{ minHeight: 32 }}>
+                                                    <Typography sx={{ color: '#AEAEB2', ...KO_WRAP }}>{row.nickname}</Typography>
+                                                    <Typography sx={{ color: '#8B98A5', fontSize: 13, ...KO_WRAP }}>
+                                                        {row.last_joined_date
+                                                            ? `${HOST_COPY.lastJoined} ${row.last_joined_date}`
+                                                            : HOST_COPY.neverJoined}
+                                                    </Typography>
+                                                </Box>
+                                            ))}
+                                        </Box>
+                                    ) : null}
+                                </Box>
+                            );
+
+                            const emptyState = (
+                                <Box sx={{ mt: 8, textAlign: 'center' }}>
+                                    <Typography sx={{ fontWeight: 700, fontSize: '1.15rem', ...KO_WRAP }}>{HOST_COPY.emptyTitle}</Typography>
+                                    <Typography sx={{ color: '#8B98A5', mt: 1, ...KO_WRAP }}>{HOST_COPY.emptyHint}</Typography>
+                                </Box>
+                            );
+
+                            const actionErrorSlot = (
+                                <Box data-action-error-slot="" sx={{ minHeight: ACTION_ERROR_SLOT_HEIGHT, mt: 1 }}>
+                                    {actionError ? (
+                                        <Typography sx={{ color: '#F87171' }}>{actionError}</Typography>
+                                    ) : null}
+                                </Box>
+                            );
+
+                            const todayMain = (
+                                <>
+                                    {sessionButton}
+                                    {actionErrorSlot}
+                                    {empty ? emptyState : todayList}
+                                    {duplicates.length > 1 ? (
+                                        <Box sx={{ mt: 2 }}>
+                                            <WbTonalButton onClick={() => setMergeOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
+                                                {HOST_COPY.mergeTitle}
+                                            </WbTonalButton>
+                                        </Box>
+                                    ) : null}
+                                </>
+                            );
+
+                            const weekSide = (
+                                <>
+                                    {kpiStrip}
+                                    <Typography sx={{ color: '#AEAEB2', mt: 2, mb: 1, fontWeight: 600 }}>
+                                        {HOST_COPY.weekOverview}
+                                    </Typography>
+                                    {empty ? null : weekList}
+                                    {!empty ? extras : null}
+                                    {!empty ? (
+                                        <Box sx={{ mt: 2 }}>
+                                            <WbTonalButton onClick={() => setSheetOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
+                                                {HOST_COPY.previewSummary}
+                                            </WbTonalButton>
+                                        </Box>
+                                    ) : null}
+                                </>
+                            );
+
+                            if (expanded) {
+                                return (
+                                    <Box sx={{ mt: 1 }}>
+                                        <PlanASplit expanded main={todayMain} side={weekSide} />
                                     </Box>
-                                ) : null}
-                            </Box>
-                        )}
+                                );
+                            }
 
-                        {duplicates.length > 1 ? (
-                            <Box sx={{ mt: 2 }}>
-                                <WbTonalButton onClick={() => setMergeOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
-                                    {HOST_COPY.mergeTitle}
-                                </WbTonalButton>
-                            </Box>
-                        ) : null}
-
-                        {!empty ? (
-                            <Box sx={{ mt: 2 }}>
-                                <WbTonalButton onClick={() => setSheetOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
-                                    {HOST_COPY.previewSummary}
-                                </WbTonalButton>
-                            </Box>
-                        ) : null}
-
-                        {shortViewport && !empty ? <Box sx={{ mt: 2 }}>{extras}</Box> : null}
+                            return (
+                                <>
+                                    {kpiStrip}
+                                    {sessionButton}
+                                    <Box
+                                        role="tablist"
+                                        aria-label={HOST_COPY.tabToday}
+                                        sx={{
+                                            display: 'grid',
+                                            gridTemplateColumns: '1fr 1fr',
+                                            height: 48,
+                                            minHeight: 48,
+                                            borderBottom: '1px solid #2C2C2E',
+                                            mt: 1,
+                                        }}
+                                    >
+                                        {([
+                                            ['today', HOST_COPY.tabToday],
+                                            ['week', HOST_COPY.tabWeek],
+                                        ] as const).map(([id, label]) => {
+                                            const activeTab = tab === id;
+                                            return (
+                                                <Box
+                                                    key={id}
+                                                    component="button"
+                                                    type="button"
+                                                    role="tab"
+                                                    aria-selected={activeTab}
+                                                    onClick={() => setTab(id)}
+                                                    sx={{
+                                                        position: 'relative',
+                                                        height: 48,
+                                                        minHeight: 48,
+                                                        bgcolor: 'transparent',
+                                                        border: 'none',
+                                                        color: activeTab ? '#F5F5F7' : '#8B98A5',
+                                                        fontWeight: activeTab ? 700 : 400,
+                                                        cursor: 'pointer',
+                                                    }}
+                                                >
+                                                    {label}
+                                                    {activeTab ? (
+                                                        <Box
+                                                            component="span"
+                                                            aria-hidden
+                                                            sx={{
+                                                                position: 'absolute',
+                                                                left: '50%',
+                                                                bottom: 0,
+                                                                transform: 'translateX(-50%)',
+                                                                width: 44,
+                                                                height: 3,
+                                                                bgcolor: '#F5F5F7',
+                                                            }}
+                                                        />
+                                                    ) : null}
+                                                </Box>
+                                            );
+                                        })}
+                                    </Box>
+                                    {actionErrorSlot}
+                                    {empty ? emptyState : tab === 'today' ? todayList : weekList}
+                                    {duplicates.length > 1 ? (
+                                        <Box sx={{ mt: 2 }}>
+                                            <WbTonalButton onClick={() => setMergeOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
+                                                {HOST_COPY.mergeTitle}
+                                            </WbTonalButton>
+                                        </Box>
+                                    ) : null}
+                                    {!empty ? (
+                                        <Box sx={{ mt: 2 }}>
+                                            <WbTonalButton onClick={() => setSheetOpen(true)} sx={{ minHeight: 48, width: '100%' }}>
+                                                {HOST_COPY.previewSummary}
+                                            </WbTonalButton>
+                                        </Box>
+                                    ) : null}
+                                    {shortViewport && !empty ? <Box sx={{ mt: 2 }}>{extras}</Box> : null}
+                                </>
+                            );
+                        })()}
 
                         {fallbackText ? (
                             <Box sx={{ mt: 2 }}>
@@ -840,7 +924,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                         boxSizing: 'border-box',
                     }}
                 >
-                    <Box sx={{ maxWidth: expanded ? 960 : 560, mx: 'auto' }}>
+                    <Box sx={{ maxWidth: expanded ? 1120 : 560, mx: 'auto' }}>
                         {overlayOpen ? (
                             <WbTonalButton onClick={primaryCta.onClick} sx={{ minHeight: CTA_HEIGHT, height: CTA_HEIGHT, width: '100%' }}>
                                 {primaryCta.label}
@@ -850,7 +934,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                                 {primaryCta.label}
                             </WbPrimaryButton>
                         )}
-                        {!empty ? extras : null}
+                        {!empty && !expanded ? extras : null}
                     </Box>
                 </Box>
             ) : null}

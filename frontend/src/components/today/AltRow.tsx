@@ -40,7 +40,7 @@ export default function AltRow({ name, gear, reason, action, onSwap }: AltRowPro
                     }}
                 >
                     {name}
-                    <Box component="span" sx={{ ml: 1, color: 'var(--wb-text-secondary)', fontWeight: 500, fontSize: '0.85rem' }}>
+                    <Box component="span" sx={{ ml: 1, color: 'var(--wb-text-secondary)', fontWeight: 400, fontSize: '0.85rem' }}>
                         {gear}
                     </Box>
                 </Typography>

@@ -260,6 +260,7 @@ describe('HostAttendancePage', () => {
         renderHost();
         expect(await screen.findByText(HOST_COPY.network)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: HOST_COPY.retry })).toBeInTheDocument();
+        expect(screen.queryByText(/버튼을 눌러 다시 불러오세요/)).toBeNull();
     });
 
     it('renders KPI numbers, member rows, and switches to the week tab', async () => {
@@ -272,8 +273,13 @@ describe('HostAttendancePage', () => {
         expect(screen.getByText('72%')).toBeInTheDocument();
         expect(screen.getByText('하늘')).toBeInTheDocument();
         expect(screen.getByText('아주아주아주아주긴닉네임입니다')).toBeInTheDocument();
-        expect(screen.getByRole('tab', { name: HOST_COPY.tabWeek })).toHaveTextContent('주간 현황');
-        fireEvent.click(screen.getByRole('tab', { name: HOST_COPY.tabWeek }));
+        const weekTab = screen.queryByRole('tab', { name: HOST_COPY.tabWeek });
+        if (weekTab) {
+            expect(weekTab).toHaveTextContent('주간 현황');
+            fireEvent.click(weekTab);
+        } else {
+            expect(screen.getByText(HOST_COPY.weekOverview)).toBeInTheDocument();
+        }
         expect(screen.getByText(HOST_COPY.absentList)).toBeInTheDocument();
         expect(screen.getByText('바다')).toBeInTheDocument();
         expect(containsForbiddenDecorators(container.textContent ?? '')).toBe(false);

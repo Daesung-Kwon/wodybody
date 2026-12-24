@@ -26,6 +26,7 @@ export const LIVE_ROOM_COPY = {
     nicknameRequired: '닉네임을 입력해 주세요',
     endedHint: '오늘 운동이 끝났습니다',
     resultTime: '기록',
+    membersTitle: '참가자',
 } as const;
 
 export function containsForbiddenDecorators(text: string): boolean {

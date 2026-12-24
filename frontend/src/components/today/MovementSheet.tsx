@@ -80,7 +80,7 @@ export default function MovementSheet({
                     </Box>
                 ) : null}
                 <Box sx={{ display: 'flex', alignItems: 'center', minHeight: 48 }}>
-                    <Typography id="movement-sheet-title" sx={{ flex: 1, fontWeight: 800, fontSize: '1.35rem' }}>
+                    <Typography id="movement-sheet-title" sx={{ flex: 1, fontWeight: 700, fontSize: '1.35rem' }}>
                         {movement.name[lang]}
                     </Typography>
                     <IconButton

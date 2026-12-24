@@ -92,6 +92,8 @@ describe('LiveRoomPage member room', () => {
         );
         renderRoom();
         expect(await screen.findByLabelText(LIVE_ROOM_COPY.loading)).toBeInTheDocument();
+        expect(document.querySelector('[data-loading-retry-slot]')).not.toBeNull();
+        expect(screen.queryByRole('button', { name: LIVE_ROOM_COPY.retry })).toBeNull();
         await waitFor(() => {
             expect(resolveFetch).toBeTypeOf('function');
         });
@@ -121,6 +123,7 @@ describe('LiveRoomPage member room', () => {
         fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
         const second = renderRoom();
         expect(await screen.findByText(LIVE_ROOM_COPY.network)).toBeInTheDocument();
+        expect(screen.queryByText(/버튼을 눌러 다시 불러오세요/)).toBeNull();
         second.unmount();
 
         fetchMock.mockResolvedValue(
@@ -486,6 +489,14 @@ describe('LiveRoomPage member room', () => {
         expect(screen.queryByRole('button', { name: LIVE_ROOM_COPY.retry })).toBeNull();
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.goHome }));
         expect(await screen.findByText('home-route')).toBeInTheDocument();
+    });
+
+    it('reveals the delayed retry control after 3 seconds of loading', async () => {
+        fetchMock.mockImplementation(() => new Promise<Response>(() => undefined));
+        renderRoom();
+        expect(await screen.findByLabelText(LIVE_ROOM_COPY.loading)).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: LIVE_ROOM_COPY.retry })).toBeNull();
+        expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.retry }, { timeout: 4000 })).toBeInTheDocument();
     });
 
     it('keeps member copy free of payment, Pro, and decorative separators', async () => {

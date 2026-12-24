@@ -115,7 +115,7 @@ Railway 대시보드에서 배포 상태 확인:
 
 #### 2-1. "내 WOD" 수정 기능
 1. https://wodybody.vercel.app 접속
-2. 로그인: `simadeit@naver.com`
+2. 로그인: `test-user@example.com`
 3. **내 프로그램** 메뉴 클릭
 4. 비공개 프로그램 선택
 5. **수정** 버튼 클릭

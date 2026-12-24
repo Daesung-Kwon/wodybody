@@ -44,7 +44,7 @@ supabase secrets set OPENAI_API_KEY=sk-프로젝트키
 
 ```bash
 # 프로젝트 루트에서
-cd /Users/malife/burnfat
+cd <repo-root>/burnfat
 
 # ai-advice 함수 배포
 supabase functions deploy ai-advice

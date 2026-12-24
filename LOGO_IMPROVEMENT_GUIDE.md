@@ -192,7 +192,7 @@
 
 작업 완료 후 다음 위치에 파일 교체:
 ```bash
-/Users/malife/crossfit-system/frontend/public/
+<repo-root>/frontend/public/
 ├── logo-dark.png       (교체)
 ├── logo-light.png      (교체)
 ├── logo-dark.svg       (신규)

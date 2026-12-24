@@ -9,7 +9,7 @@
 4. **MCP 서버 추가** — Supabase / GitHub / Vercel (Railway는 CLI 그대로)
 
 > 이 지시서를 Claude Code 세션에 그대로 붙여 넣으면 됩니다. Claude 는 각 단계를 순서대로 수행합니다.
-> 모든 경로는 macOS 기준(`/Users/malife/crossfit-system/`).
+> 모든 경로는 macOS 기준(`<repo-root>/`).
 
 ---
 
@@ -33,7 +33,7 @@ export GITHUB_TOKEN="ghp_xxx"
 export VERCEL_TOKEN="xxx"
 
 # 2) 검증 + 커밋
-cd /Users/malife/crossfit-system/burnfat
+cd <repo-root>/burnfat
 claude
 > /sprint-status     # 슬래시 커맨드 인식 확인
 > /verify            # tsc + vitest + build 베이스라인
@@ -56,7 +56,7 @@ git commit -m "chore(burnfat): add Claude Code workspace setup (commands, hooks,
 claude --version || curl https://claude.ai/install.sh | sh
 
 # 작업 디렉토리
-cd /Users/malife/crossfit-system
+cd <repo-root>
 
 # 현재 상태
 git status
@@ -113,7 +113,7 @@ crossfit-system/
 **전제: 토큰 환경변수가 셸에 export 되어 있어야 함** (§6-2 참고).
 
 ```bash
-cd /Users/malife/crossfit-system/burnfat
+cd <repo-root>/burnfat
 claude
 ```
 
@@ -139,7 +139,7 @@ claude mcp list
 `/verify` 가 통과한 뒤에만 커밋. `settings.local.json` 이 staging 에 들어가면 안 됩니다(`.gitignore` 가 막아주지만 한 번 더 확인).
 
 ```bash
-cd /Users/malife/crossfit-system
+cd <repo-root>
 git status                       # .claude/settings.local.json 이 없어야 함
 git add burnfat/.claude/ burnfat/.mcp.json burnfat/.gitignore BURNFAT_CLAUDE_CODE_SETUP.md
 git commit -m "chore(burnfat): add Claude Code workspace setup (commands, hooks, mcp)"
@@ -508,7 +508,7 @@ export VERCEL_TOKEN="xxx"                # https://vercel.com/account/tokens
 `.mcp.json` 대신 CLI 로 등록하고 싶다면:
 
 ```bash
-cd /Users/malife/crossfit-system/burnfat
+cd <repo-root>/burnfat
 claude mcp add supabase "npx -y @supabase/mcp-server-supabase --access-token $SUPABASE_ACCESS_TOKEN"
 claude mcp add github   "npx -y @modelcontextprotocol/server-github"   --env GITHUB_PERSONAL_ACCESS_TOKEN=$GITHUB_TOKEN
 claude mcp add vercel   "npx -y @vercel/mcp-adapter"                    --env VERCEL_API_TOKEN=$VERCEL_TOKEN
@@ -522,7 +522,7 @@ claude mcp list
 평상시 사용 시나리오:
 
 ```bash
-cd /Users/malife/crossfit-system/burnfat
+cd <repo-root>/burnfat
 claude
 
 > /sprint-status          # 무엇부터 할지 파악

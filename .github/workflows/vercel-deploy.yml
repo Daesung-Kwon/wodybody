@@ -102,7 +102,7 @@ jobs:
           node-version: '22'
 
       - name: Install Vercel CLI
-        run: npm install --global vercel@latest
+        run: npm install --global vercel@69.8.0
 
       - name: Deploy production (wodybody-web)
         if: needs.changes.outputs.environment == 'production'
@@ -135,7 +135,7 @@ jobs:
           node-version: '24'
 
       - name: Install Vercel CLI
-        run: npm install --global vercel@latest
+        run: npm install --global vercel@69.8.0
 
       - name: Deploy production (burnfat)
         if: needs.changes.outputs.environment == 'production'

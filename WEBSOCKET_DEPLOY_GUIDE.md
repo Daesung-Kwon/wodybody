@@ -64,7 +64,7 @@ railway variables set FRONTEND_URLS="https://your-vercel-app.vercel.app,http://l
 
 #### 방법 A: Git Push로 자동 배포 (권장)
 ```bash
-cd /Users/malife/crossfit-system
+cd <repo-root>
 
 # 변경사항 커밋
 git add backend/requirements.txt

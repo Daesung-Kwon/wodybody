@@ -23,7 +23,7 @@
 1. Railway 환경변수 확인: `SECRET_KEY`, `DATABASE_URL`(postgresql), `CORS_ORIGINS`에 `https://burnfat.wodybody.com` 포함
 2. Supabase SQL Editor에 `burnfat/supabase/migrations/20260820000001_challenge_admin_rpc.sql` 적용
 3. 백엔드 배포 → 프런트/BurnFat 배포
-4. **계정 `simadeit@naver.com` 비밀번호를 즉시 교체** (문서에 평문으로 들어 있었음)
+4. **계정 `test-user@example.com` 비밀번호를 즉시 교체** (문서에 평문으로 들어 있었음)
 
 ## 테스트
 

@@ -97,7 +97,7 @@ $ git push origin backend
 
 #### 3-1. 로그인 후 "내 WOD" 테스트
 1. 프로덕션 사이트 접속: https://wodybody.vercel.app
-2. 로그인: `simadeit@naver.com`
+2. 로그인: `test-user@example.com`
 3. **내 프로그램** 메뉴 클릭
 4. 비공개 프로그램 선택 → **수정** 버튼 클릭
 5. ✅ 수정 모달이 정상적으로 열리는지 확인
@@ -107,7 +107,7 @@ $ git push origin backend
 # 1. 로그인하여 토큰 받기
 TOKEN=$(curl -s -X POST https://wodybody-production.up.railway.app/api/login \
   -H "Content-Type: application/json" \
-  -d '{"email":"simadeit@naver.com","password":"<rotated-password>"}' | jq -r '.access_token')
+  -d '{"email":"test-user@example.com","password":"<rotated-password>"}' | jq -r '.access_token')
 
 # 2. 비공개 프로그램 조회 (creator)
 curl -H "Authorization: Bearer $TOKEN" \

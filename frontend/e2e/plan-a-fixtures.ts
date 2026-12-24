@@ -29,7 +29,8 @@ export function wodSnapshot() {
 
 export function participants(count = 18) {
     return Array.from({ length: count }, (_, index) => ({
-        nickname: index === 0 ? LONG_NICK : `멤버${index + 1}`,
+        participant_id: 40 + index,
+        nickname: index === 0 ? LONG_NICK : index === count - 1 ? '하늘' : `멤버${index + 1}`,
         track: index % 3 === 0 ? 'starter' : index % 3 === 1 ? 'bodyweight' : 'dumbbell',
         completed: index < 12,
     }));
@@ -116,7 +117,7 @@ function json(route: Route, body: unknown, status = 200) {
 export async function mockPlanAApi(
     page: Page,
     options: {
-        room?: 'ok' | 'loading' | 'error' | 'done';
+        room?: 'ok' | 'loading' | 'error' | 'done' | 'waiting';
         host?: 'ok' | 'empty' | 'loading' | 'error';
     } = {},
 ) {
@@ -140,16 +141,44 @@ export async function mockPlanAApi(
             if (roomMode === 'error') {
                 return json(route, { error: 'network_error', message: '네트워크에 연결할 수 없습니다' }, 503);
             }
-            const snapshot = activeRoom();
-            if (roomMode === 'done') {
-                return json(route, snapshot);
+            if (roomMode === 'waiting') {
+                return json(
+                    route,
+                    activeRoom({
+                        session: {
+                            id: 12,
+                            session_date: '2026-12-22',
+                            status: 'waiting',
+                            countdown_sec: 10,
+                            started_at_ms: null,
+                            ended_at_ms: null,
+                            wod: wodSnapshot(),
+                        },
+                        counts: { joined: 18, completed: 0 },
+                        participants: participants(18).map((person) => ({ ...person, completed: false })),
+                        version: '12:waiting:18:0:18',
+                    }),
+                );
             }
-            return json(route, snapshot);
+            if (roomMode === 'done') {
+                return json(
+                    route,
+                    activeRoom({
+                        counts: { joined: 1284, completed: 1098 },
+                        participants: participants(18).map((person, index) => ({
+                            ...person,
+                            completed: index < 12 || person.nickname === '하늘',
+                        })),
+                        version: '12:running:1284:1098:18',
+                    }),
+                );
+            }
+            return json(route, activeRoom());
         }
 
         if (url.includes('/join') && method === 'POST') {
             return json(route, {
-                participant_id: 41,
+                participant_id: 57,
                 nickname: '하늘',
                 track: 'bodyweight',
                 joined_at_ms: Date.now(),

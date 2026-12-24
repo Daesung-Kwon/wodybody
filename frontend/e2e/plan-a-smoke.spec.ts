@@ -114,7 +114,40 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
             await expect(page.locator('[data-live-room]')).toBeVisible();
             await expect(page.getByRole('heading', { name: /아침 6시/ })).toBeVisible();
             await expect(page.getByRole('button', { name: '완주 기록하기' })).toBeVisible();
+            await expect(page.locator('[data-avatar-grid]')).toBeVisible();
+            await expect(page.locator('[data-avatar-me]')).toBeVisible();
+            const liveCta = page.locator('[data-live-cta] button');
+            const liveCtaColors = await liveCta.evaluate((el) => {
+                const style = getComputedStyle(el);
+                return { bg: style.backgroundColor, color: style.color, opacity: style.opacity };
+            });
+            expect(liveCtaColors.bg).toBe('rgb(56, 189, 248)');
+            expect(liveCtaColors.color).toBe('rgb(0, 0, 0)');
+            expect(liveCtaColors.opacity).toBe('1');
             await assertConstitution(page, viewport.pad, viewport);
+
+            if (viewport.width < 840) {
+                await expect(page.getByText('함께하는 멤버')).toBeVisible();
+                await expect(page.locator('[data-today-complete]')).toBeVisible();
+                const counts = page.locator('[data-live-counts]');
+                const card = await counts.evaluate((el) => {
+                    const style = getComputedStyle(el);
+                    return { radius: style.borderRadius, border: style.borderTopWidth };
+                });
+                expect(card.radius).toBe('12px');
+                expect(card.border).toBe('1px');
+            }
+
+            if (viewport.width === 390 && viewport.height === 844) {
+                const ctaBox = await liveCta.boundingBox();
+                const tiles = page.locator('[data-avatar-tile]');
+                expect(await tiles.count()).toBeGreaterThanOrEqual(10);
+                for (let i = 0; i < 10; i += 1) {
+                    const tileBox = await tiles.nth(i).boundingBox();
+                    expect(tileBox).toBeTruthy();
+                    expect(tileBox!.y + tileBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
+                }
+            }
 
             if (viewport.width === 375 && viewport.height === 553) {
                 const cta = page.locator('[data-live-cta] button');
@@ -122,6 +155,32 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
                 const box = await cta.boundingBox();
                 expect(box).toBeTruthy();
                 expect(box!.y + box!.height).toBeLessThanOrEqual(553);
+                await expect(page.getByText('오늘의 운동')).toBeVisible();
+                await expect(page.getByText('함께하는 멤버')).toBeVisible();
+                await expect(page.locator('[data-today-complete]')).toHaveText('오늘 완주 12 / 18명');
+                await expect(page.locator('[data-exercise-row]')).toHaveCount(3);
+                for (const row of await page.locator('[data-exercise-row]').all()) {
+                    await expect(row).toBeVisible();
+                    const rowBox = await row.boundingBox();
+                    expect(rowBox).toBeTruthy();
+                    expect(rowBox!.y + rowBox!.height).toBeLessThanOrEqual(553);
+                }
+                const firstTile = await page.locator('[data-avatar-tile]').first().boundingBox();
+                expect(firstTile).toBeTruthy();
+                expect(firstTile!.y + firstTile!.height).toBeLessThanOrEqual(box!.y + 1);
+            }
+
+            if (viewport.width === 1280 && viewport.height === 800) {
+                await expect(page.locator('[data-live-counts-divider]')).toBeVisible();
+                await expect(page.getByText('누적 참여')).toBeVisible();
+                await expect(page.getByText('누적 완주')).toBeVisible();
+                await expect(page.getByText('함께하는 멤버')).toBeVisible();
+                await expect(page.locator('[data-today-complete]')).toBeVisible();
+                const divider = await page.locator('[data-live-counts-divider]').evaluate((el) => {
+                    const style = getComputedStyle(el);
+                    return { borderTopWidth: style.borderTopWidth, borderTopColor: style.borderTopColor };
+                });
+                expect(divider.borderTopWidth).toBe('1px');
             }
         });
 

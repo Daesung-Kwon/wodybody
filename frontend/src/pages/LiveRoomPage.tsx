@@ -9,6 +9,12 @@ import { WbPrimaryButton, WbTonalButton } from '../components/wb/WbButtons';
 import WbSkeleton from '../components/wb/WbSkeleton';
 import { LIVE_ROOM_COPY } from '../components/liveRoom/liveRoomCopy';
 import PlanASplit from '../components/liveRoom/PlanASplit';
+import ParticipantAvatarGrid from '../features/live-wod/ParticipantAvatarGrid';
+import {
+    PARTICIPANT_AVATAR_COPY,
+    todayCompletedLabel,
+} from '../features/live-wod/participantAvatarCopy';
+import { todayCompletionCounts, type AvatarParticipantInput } from '../features/live-wod/participantAvatar';
 import { useAuth } from '../contexts/AuthContext';
 import { useLocale } from '../contexts/LocaleContext';
 import { useDelayedFlag } from '../hooks/useDelayedFlag';
@@ -110,6 +116,11 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
     const [shortViewport, setShortViewport] = useState(
         () => typeof window !== 'undefined' && window.innerHeight <= 640,
     );
+    const [viewport, setViewport] = useState(() => ({
+        width: typeof window !== 'undefined' ? window.innerWidth : 390,
+        height: typeof window !== 'undefined' ? window.innerHeight : 844,
+    }));
+    const [participantId, setParticipantId] = useState<number | null>(null);
     const slowLoad = useDelayedFlag(phase === 'loading', LOADING_RETRY_MS);
 
     const versionRef = useRef<string | null>(null);
@@ -227,7 +238,10 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
     }, []);
 
     useEffect(() => {
-        const onResize = () => setShortViewport(window.innerHeight <= 640);
+        const onResize = () => {
+            setShortViewport(window.innerHeight <= 640);
+            setViewport({ width: window.innerWidth, height: window.innerHeight });
+        };
         window.addEventListener('resize', onResize);
         return () => window.removeEventListener('resize', onResize);
     }, []);
@@ -256,6 +270,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             persistPendingEnter(code, false);
             setJoined(true);
             setEntered(true);
+            if (typeof result.participant_id === 'number') setParticipantId(result.participant_id);
             if (result.completed_at_ms != null) setCompleted(true);
             if (result.nickname) setNickname(result.nickname);
             void sync();
@@ -284,6 +299,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             track,
         })
             .then((result) => {
+                if (typeof result.participant_id === 'number') setParticipantId(result.participant_id);
                 if (result.nickname) setNickname(result.nickname);
                 if (result.completed_at_ms != null) setCompleted(true);
             })
@@ -371,44 +387,73 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
 
     const primaryCta = (() => {
         if (phase !== 'ready') return null;
-        if (completed) return null;
         if (!entered) {
             return {
                 label: LIVE_ROOM_COPY.enter,
+                tone: 'active' as const,
                 onClick: () => void handleEnter(),
             };
         }
-        if (joined && derived === 'running') {
-            return { label: LIVE_ROOM_COPY.complete, onClick: () => void handleComplete() };
+        if (completed) {
+            return {
+                label: LIVE_ROOM_COPY.completedBadge,
+                tone: 'done' as const,
+            };
         }
-        return null;
+        if (joined && derived === 'running') {
+            return {
+                label: LIVE_ROOM_COPY.complete,
+                tone: 'active' as const,
+                onClick: () => void handleComplete(),
+            };
+        }
+        return {
+            label: LIVE_ROOM_COPY.complete,
+            tone: 'idle' as const,
+        };
     })();
 
-    const statusBlockHeight = shortViewport ? 80 : 96;
+    const tightViewport = viewport.height <= 620;
+    const compact = windowClass === 'compact';
+    const compactShort = tightViewport && !expanded;
+    const statusBlockHeight = compactShort ? 56 : compact || shortViewport ? 72 : 96;
     const contentMaxWidth = expanded ? 1120 : 560;
+    const sessionLive = derived === 'countdown' || derived === 'running';
+    const roomParticipants: AvatarParticipantInput[] = snapshot
+        ? snapshot.participants.map((person) => ({
+              nickname: person.nickname,
+              track: person.track,
+              completed: person.completed,
+              participant_id: (person as { participant_id?: number }).participant_id,
+          }))
+        : [];
+    const todayCounts = todayCompletionCounts(roomParticipants);
 
     const countsBar = snapshot ? (
         <Box
             data-live-counts=""
             sx={{
-                mt: expanded ? 0 : shortViewport ? 1 : 2,
+                mt: expanded ? 0 : compactShort ? 0.5 : shortViewport ? 1 : 2,
                 display: 'flex',
                 gap: 2,
-                bgcolor: '#1C1C1E',
-                px: 2,
-                py: shortViewport ? 1 : 1.5,
-                minHeight: shortViewport ? 44 : 56,
+                bgcolor: expanded ? 'transparent' : '#1C1C1E',
+                px: expanded ? 0 : 2,
+                py: compactShort ? 0.5 : shortViewport ? 1 : 1.5,
+                minHeight: compactShort ? 32 : shortViewport ? 44 : 56,
                 alignItems: 'center',
+                borderRadius: expanded ? 0 : '12px',
+                border: expanded ? 'none' : '1px solid rgba(255,255,255,0.12)',
+                boxSizing: 'border-box',
             }}
         >
             <Typography sx={{ color: '#AEAEB2' }}>
-                {LIVE_ROOM_COPY.joined}{' '}
+                {expanded ? PARTICIPANT_AVATAR_COPY.cumulativeJoined : LIVE_ROOM_COPY.joined}{' '}
                 <Box component="span" sx={{ color: '#F5F5F7', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                     {snapshot.counts.joined}
                 </Box>
             </Typography>
             <Typography sx={{ color: '#AEAEB2' }}>
-                {LIVE_ROOM_COPY.completed}{' '}
+                {expanded ? PARTICIPANT_AVATAR_COPY.cumulativeCompleted : LIVE_ROOM_COPY.completed}{' '}
                 <Box component="span" sx={{ color: '#F5F5F7', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
                     {snapshot.counts.completed}
                 </Box>
@@ -418,43 +463,61 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
 
     const membersBlock =
         snapshot && entered ? (
-            <Box sx={{ mt: expanded ? 2 : 3 }}>
+            <Box
+                data-live-members-panel=""
+                sx={{
+                    mt: expanded ? 0 : compactShort ? 0.5 : 1.5,
+                    minHeight: 0,
+                    flex: compactShort ? 1 : undefined,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    overflow: compactShort || compact ? 'hidden' : 'visible',
+                }}
+            >
                 {expanded ? (
-                    <Typography sx={{ color: '#AEAEB2', mb: 1, fontWeight: 600 }}>{LIVE_ROOM_COPY.membersTitle}</Typography>
-                ) : null}
-                {snapshot.participants.length === 0 ? (
-                    <Typography sx={{ color: '#8B98A5' }}>{LIVE_ROOM_COPY.emptyMembers}</Typography>
+                    <>
+                        <Box
+                            data-live-counts-divider=""
+                            sx={{ mt: 1.5, mb: 1.5, borderTop: '1px solid #2C2C2E', height: 0 }}
+                        />
+                        <Typography sx={{ color: '#F5F5F7', mb: 0.5, fontWeight: 600 }}>
+                            {PARTICIPANT_AVATAR_COPY.membersTogether}
+                        </Typography>
+                        <Typography data-today-complete="" sx={{ color: '#AEAEB2', mb: 1 }}>
+                            {todayCompletedLabel(todayCounts.completed, todayCounts.joined)}
+                        </Typography>
+                    </>
                 ) : (
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-                        {snapshot.participants.map((person, index) => (
-                            <Box
-                                key={`${person.nickname}-${index}`}
-                                sx={{
-                                    maxWidth: '100%',
-                                    minHeight: 32,
-                                    px: 1.25,
-                                    display: 'inline-flex',
-                                    alignItems: 'center',
-                                    bgcolor: '#1C1C1E',
-                                    border: '1px solid #2C2C2E',
-                                    color: person.completed ? '#4ADE80' : '#F5F5F7',
-                                }}
-                            >
-                                <Typography
-                                    sx={{
-                                        maxWidth: 180,
-                                        overflow: 'hidden',
-                                        textOverflow: 'ellipsis',
-                                        whiteSpace: 'nowrap',
-                                        fontSize: '0.875rem',
-                                    }}
-                                >
-                                    {person.nickname}
-                                </Typography>
-                            </Box>
-                        ))}
+                    <Box
+                        data-live-members-header=""
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'baseline',
+                            justifyContent: 'space-between',
+                            gap: 1,
+                            mb: compactShort ? 0.5 : 1,
+                            flexShrink: 0,
+                        }}
+                    >
+                        <Typography sx={{ color: '#F5F5F7', fontWeight: 600 }}>
+                            {PARTICIPANT_AVATAR_COPY.membersTogether}
+                        </Typography>
+                        <Typography data-today-complete="" sx={{ color: '#AEAEB2', flexShrink: 0 }}>
+                            {todayCompletedLabel(todayCounts.completed, todayCounts.joined)}
+                        </Typography>
                     </Box>
                 )}
+                <ParticipantAvatarGrid
+                    participants={roomParticipants}
+                    nickname={nickname}
+                    participantId={participantId}
+                    sessionLive={sessionLive}
+                    width={viewport.width}
+                    height={viewport.height}
+                    compactScroll={compactShort || compact}
+                    fillHeight={compactShort}
+                    visibleRows={compactShort ? 1 : compact ? 2 : undefined}
+                />
             </Box>
         ) : null;
 
@@ -488,7 +551,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             </Box>
         </Box>
     ) : (
-        <Box sx={{ mt: 2 }}>
+        <Box sx={{ mt: compact ? 1 : 2 }}>
             <TrackSegment
                 track={track}
                 copy={copy}
@@ -503,7 +566,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             <Box
                 data-live-status=""
                 sx={{
-                    mt: shortViewport ? 1.5 : 3,
+                    mt: compactShort ? 0.5 : compact ? 1 : shortViewport ? 1.5 : 3,
                     minHeight: statusBlockHeight,
                     height: statusBlockHeight,
                     display: 'flex',
@@ -520,9 +583,9 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                             data-live-timer=""
                             sx={{
                                 mt: 0.5,
-                                height: shortViewport ? 48 : 64,
-                                lineHeight: shortViewport ? '48px' : '64px',
-                                fontSize: shortViewport ? '2.25rem' : '3rem',
+                                height: compactShort ? 32 : compact || shortViewport ? 48 : 64,
+                                lineHeight: compactShort ? '32px' : compact || shortViewport ? '48px' : '64px',
+                                fontSize: compactShort ? '1.75rem' : compact || shortViewport ? '2.25rem' : '3rem',
                                 fontWeight: 700,
                                 fontVariantNumeric: 'tabular-nums',
                                 color: '#F5F5F7',
@@ -567,8 +630,22 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
         ) : null;
 
     const wodBlock = session ? (
-        <Box sx={{ mt: 3 }} data-live-wod="">
-            <Typography sx={{ color: '#AEAEB2', mb: 1 }}>{LIVE_ROOM_COPY.wodPreview}</Typography>
+        <Box
+            sx={{
+                mt: compactShort ? 0.5 : compact ? 1.5 : 3,
+                flexShrink: 0,
+                ...(compactShort
+                    ? {
+                          '& [data-exercise-row] > *': {
+                              height: 36,
+                              minHeight: 36,
+                          },
+                      }
+                    : {}),
+            }}
+            data-live-wod=""
+        >
+            <Typography sx={{ color: '#AEAEB2', mb: compactShort ? 0.25 : 1 }}>{LIVE_ROOM_COPY.wodPreview}</Typography>
             {TRACKS.map((id) => {
                 const wod = asPoolWod(session.wod?.[id]);
                 if (!wod) return null;
@@ -609,7 +686,10 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
     const mainColumn = (
         <>
             {trackBlock}
-            <Box data-action-error-slot="" sx={{ minHeight: ACTION_ERROR_SLOT_HEIGHT, mt: 1 }}>
+            <Box
+                data-action-error-slot=""
+                sx={{ minHeight: compactShort && !actionError ? 0 : ACTION_ERROR_SLOT_HEIGHT, mt: compactShort ? 0.5 : 1 }}
+            >
                 {actionError ? (
                     <Typography sx={{ color: '#F87171', ...KO_WRAP }}>{actionError}</Typography>
                 ) : null}
@@ -648,9 +728,11 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             data-live-room=""
             sx={{
                 minHeight: '100dvh',
+                height: compactShort ? '100dvh' : undefined,
                 bgcolor: '#000000',
                 color: '#F5F5F7',
                 overflowX: 'hidden',
+                overflowY: compactShort ? 'hidden' : undefined,
                 display: 'flex',
                 flexDirection: 'column',
                 wordBreak: 'keep-all',
@@ -663,15 +745,21 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                 sx={{
                     flex: 1,
                     minWidth: 0,
+                    minHeight: 0,
                     px: `${pad}px`,
                     pt: shortViewport ? 1 : 2,
                     pb: primaryCta
-                        ? `calc(${CTA_HEIGHT + 32}px + env(safe-area-inset-bottom, 0px))`
+                        ? compactShort
+                            ? `calc(${CTA_HEIGHT + 16}px + env(safe-area-inset-bottom, 0px))`
+                            : `calc(${CTA_HEIGHT + 32}px + env(safe-area-inset-bottom, 0px))`
                         : 'calc(24px + env(safe-area-inset-bottom, 0px))',
                     boxSizing: 'border-box',
                     maxWidth: contentMaxWidth,
                     width: '100%',
                     mx: 'auto',
+                    display: compactShort ? 'flex' : undefined,
+                    flexDirection: compactShort ? 'column' : undefined,
+                    overflow: compactShort ? 'hidden' : undefined,
                 }}
             >
                 {phase === 'loading' ? (
@@ -701,6 +789,30 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                             <Box sx={{ mt: 1 }}>
                                 <WbSkeleton height={48} />
                             </Box>
+                        </Box>
+                        <Box
+                            data-avatar-grid=""
+                            data-avatar-state="loading"
+                            aria-hidden
+                            sx={{
+                                mt: 2,
+                                display: 'grid',
+                                gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
+                                gap: 1,
+                            }}
+                        >
+                            {Array.from({ length: 10 }, (_, index) => (
+                                <Box
+                                    key={index}
+                                    sx={{
+                                        width: 40,
+                                        height: 40,
+                                        borderRadius: '50%',
+                                        bgcolor: '#1C1C1E',
+                                        mx: 'auto',
+                                    }}
+                                />
+                            ))}
                         </Box>
                         <Box
                             data-loading-retry-slot=""
@@ -745,9 +857,10 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                         <Box
                             data-offline-slot=""
                             sx={{
-                                minHeight: OFFLINE_SLOT_HEIGHT,
-                                height: OFFLINE_SLOT_HEIGHT,
-                                mb: shortViewport ? 1 : 2,
+                                minHeight: !offline ? 0 : OFFLINE_SLOT_HEIGHT,
+                                height: !offline ? 0 : OFFLINE_SLOT_HEIGHT,
+                                mb: !offline ? 0 : shortViewport ? 1 : 2,
+                                overflow: 'hidden',
                             }}
                         >
                             {offline ? (
@@ -787,8 +900,8 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                         >
                             {snapshot.room.title}
                         </Typography>
-                        <Box sx={{ mt: 0.5, minHeight: 24 }}>
-                            {snapshot.room.schedule_note ? (
+                        <Box sx={{ mt: compactShort ? 0 : 0.5, minHeight: compactShort ? 0 : 24 }}>
+                            {snapshot.room.schedule_note && !compactShort ? (
                                 <Typography sx={{ color: '#AEAEB2' }}>{snapshot.room.schedule_note}</Typography>
                             ) : null}
                         </Box>
@@ -800,10 +913,18 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                                 <PlanASplit expanded main={mainColumn} side={sideColumn} />
                             </Box>
                         ) : (
-                            <>
+                            <Box
+                                sx={{
+                                    flex: compactShort ? 1 : undefined,
+                                    minHeight: 0,
+                                    display: compactShort ? 'flex' : undefined,
+                                    flexDirection: compactShort ? 'column' : undefined,
+                                    overflow: compactShort ? 'hidden' : undefined,
+                                }}
+                            >
                                 {mainColumn}
                                 {membersBlock}
-                            </>
+                            </Box>
                         )}
                     </>
                 ) : null}
@@ -826,9 +947,47 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                 >
                     <Box sx={{ maxWidth: contentMaxWidth, mx: 'auto' }}>
                         <WbPrimaryButton
-                            disabled={busy}
-                            onClick={primaryCta.onClick}
-                            sx={{ minHeight: CTA_HEIGHT, height: CTA_HEIGHT }}
+                            disabled={busy || primaryCta.tone !== 'active'}
+                            onClick={primaryCta.tone === 'active' ? primaryCta.onClick : undefined}
+                            data-cta-tone={primaryCta.tone}
+                            sx={{
+                                minHeight: CTA_HEIGHT,
+                                height: CTA_HEIGHT,
+                                transition: 'none',
+                                opacity: 1,
+                                bgcolor: primaryCta.tone === 'active' ? '#38BDF8' : '#1C1C1E',
+                                color:
+                                    primaryCta.tone === 'active'
+                                        ? '#000000'
+                                        : primaryCta.tone === 'done'
+                                          ? '#4ADE80'
+                                          : '#8B98A5',
+                                '&:hover': {
+                                    bgcolor: primaryCta.tone === 'active' ? '#38BDF8' : '#1C1C1E',
+                                    color:
+                                        primaryCta.tone === 'active'
+                                            ? '#000000'
+                                            : primaryCta.tone === 'done'
+                                              ? '#4ADE80'
+                                              : '#8B98A5',
+                                },
+                                '&.Mui-disabled': {
+                                    opacity: 1,
+                                    bgcolor: primaryCta.tone === 'active' ? '#38BDF8' : '#1C1C1E',
+                                    color:
+                                        primaryCta.tone === 'active'
+                                            ? '#000000'
+                                            : primaryCta.tone === 'done'
+                                              ? '#4ADE80'
+                                              : '#8B98A5',
+                                    WebkitTextFillColor:
+                                        primaryCta.tone === 'active'
+                                            ? '#000000'
+                                            : primaryCta.tone === 'done'
+                                              ? '#4ADE80'
+                                              : '#8B98A5',
+                                },
+                            }}
                         >
                             {primaryCta.label}
                         </WbPrimaryButton>

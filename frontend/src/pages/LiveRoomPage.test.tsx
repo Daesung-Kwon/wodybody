@@ -240,6 +240,7 @@ describe('LiveRoomPage member room', () => {
         const joinCall = fetchMock.mock.calls.find((call) => String(call[0]).includes('/join'));
         expect(joinCall).toBeTruthy();
         expect(JSON.parse(String((joinCall?.[1] as RequestInit).body)).track).toBe('starter');
+        expect(screen.getByTitle('아주아주아주아주긴닉네임입니다')).toBeInTheDocument();
         expect(screen.getByText('아주아주아주아주긴닉네임입니다')).toBeInTheDocument();
     });
 
@@ -334,7 +335,7 @@ describe('LiveRoomPage member room', () => {
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.enter }));
         expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.complete })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.complete }));
-        expect(await screen.findByText(LIVE_ROOM_COPY.completedBadge)).toBeInTheDocument();
+        expect((await screen.findAllByText(LIVE_ROOM_COPY.completedBadge)).length).toBeGreaterThan(0);
         expect(screen.getByText('01:15')).toBeInTheDocument();
         expect(screen.queryByText(LIVE_ROOM_COPY.elapsedLabel)).toBeNull();
         const completeCall = fetchMock.mock.calls.find((call) => String(call[0]).includes('/complete'));
@@ -439,7 +440,8 @@ describe('LiveRoomPage member room', () => {
         fireEvent.change(screen.getByLabelText(LIVE_ROOM_COPY.nickname), { target: { value: '하늘' } });
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.enter }));
         expect(await screen.findByText(LIVE_ROOM_COPY.waitingJoined)).toBeInTheDocument();
-        expect(screen.getByText('하늘')).toBeInTheDocument();
+        expect(screen.getByText('나')).toBeInTheDocument();
+        expect(screen.getByTitle('하늘')).toBeInTheDocument();
         expect(screen.getByText('1')).toBeInTheDocument();
         expect(fetchMock.mock.calls.some((call) => String(call[0]).includes('/join'))).toBe(true);
     });

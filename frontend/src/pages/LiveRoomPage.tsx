@@ -387,22 +387,36 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
 
     const primaryCta = (() => {
         if (phase !== 'ready') return null;
-        if (completed) return null;
         if (!entered) {
             return {
                 label: LIVE_ROOM_COPY.enter,
+                tone: 'active' as const,
                 onClick: () => void handleEnter(),
             };
         }
-        if (joined && derived === 'running') {
-            return { label: LIVE_ROOM_COPY.complete, onClick: () => void handleComplete() };
+        if (completed) {
+            return {
+                label: LIVE_ROOM_COPY.completedBadge,
+                tone: 'done' as const,
+            };
         }
-        return null;
+        if (joined && derived === 'running') {
+            return {
+                label: LIVE_ROOM_COPY.complete,
+                tone: 'active' as const,
+                onClick: () => void handleComplete(),
+            };
+        }
+        return {
+            label: LIVE_ROOM_COPY.complete,
+            tone: 'idle' as const,
+        };
     })();
 
     const tightViewport = viewport.height <= 620;
+    const compact = windowClass === 'compact';
     const compactShort = tightViewport && !expanded;
-    const statusBlockHeight = compactShort ? 56 : shortViewport ? 80 : 96;
+    const statusBlockHeight = compactShort ? 56 : compact || shortViewport ? 72 : 96;
     const contentMaxWidth = expanded ? 1120 : 560;
     const sessionLive = derived === 'countdown' || derived === 'running';
     const roomParticipants: AvatarParticipantInput[] = snapshot
@@ -427,6 +441,9 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                 py: compactShort ? 0.5 : shortViewport ? 1 : 1.5,
                 minHeight: compactShort ? 32 : shortViewport ? 44 : 56,
                 alignItems: 'center',
+                borderRadius: expanded ? 0 : '12px',
+                border: expanded ? 'none' : '1px solid rgba(255,255,255,0.12)',
+                boxSizing: 'border-box',
             }}
         >
             <Typography sx={{ color: '#AEAEB2' }}>
@@ -454,7 +471,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                     flex: compactShort ? 1 : undefined,
                     display: 'flex',
                     flexDirection: 'column',
-                    overflow: compactShort ? 'hidden' : 'visible',
+                    overflow: compactShort || compact ? 'hidden' : 'visible',
                 }}
             >
                 {expanded ? (
@@ -470,10 +487,25 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                             {todayCompletedLabel(todayCounts.completed, todayCounts.joined)}
                         </Typography>
                     </>
-                ) : compactShort ? null : (
-                    <Typography sx={{ color: '#AEAEB2', mb: 1, fontWeight: 600 }}>
-                        {PARTICIPANT_AVATAR_COPY.membersTogether}
-                    </Typography>
+                ) : (
+                    <Box
+                        data-live-members-header=""
+                        sx={{
+                            display: 'flex',
+                            alignItems: 'baseline',
+                            justifyContent: 'space-between',
+                            gap: 1,
+                            mb: compactShort ? 0.5 : 1,
+                            flexShrink: 0,
+                        }}
+                    >
+                        <Typography sx={{ color: '#F5F5F7', fontWeight: 600 }}>
+                            {PARTICIPANT_AVATAR_COPY.membersTogether}
+                        </Typography>
+                        <Typography data-today-complete="" sx={{ color: '#AEAEB2', flexShrink: 0 }}>
+                            {todayCompletedLabel(todayCounts.completed, todayCounts.joined)}
+                        </Typography>
+                    </Box>
                 )}
                 <ParticipantAvatarGrid
                     participants={roomParticipants}
@@ -482,8 +514,9 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                     sessionLive={sessionLive}
                     width={viewport.width}
                     height={viewport.height}
-                    compactScroll={compactShort}
+                    compactScroll={compactShort || compact}
                     fillHeight={compactShort}
+                    visibleRows={compactShort ? 1 : compact ? 2 : undefined}
                 />
             </Box>
         ) : null;
@@ -518,7 +551,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             </Box>
         </Box>
     ) : (
-        <Box sx={{ mt: 2 }}>
+        <Box sx={{ mt: compact ? 1 : 2 }}>
             <TrackSegment
                 track={track}
                 copy={copy}
@@ -533,7 +566,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             <Box
                 data-live-status=""
                 sx={{
-                    mt: compactShort ? 0.5 : shortViewport ? 1.5 : 3,
+                    mt: compactShort ? 0.5 : compact ? 1 : shortViewport ? 1.5 : 3,
                     minHeight: statusBlockHeight,
                     height: statusBlockHeight,
                     display: 'flex',
@@ -550,9 +583,9 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                             data-live-timer=""
                             sx={{
                                 mt: 0.5,
-                                height: compactShort ? 32 : shortViewport ? 48 : 64,
-                                lineHeight: compactShort ? '32px' : shortViewport ? '48px' : '64px',
-                                fontSize: compactShort ? '1.75rem' : shortViewport ? '2.25rem' : '3rem',
+                                height: compactShort ? 32 : compact || shortViewport ? 48 : 64,
+                                lineHeight: compactShort ? '32px' : compact || shortViewport ? '48px' : '64px',
+                                fontSize: compactShort ? '1.75rem' : compact || shortViewport ? '2.25rem' : '3rem',
                                 fontWeight: 700,
                                 fontVariantNumeric: 'tabular-nums',
                                 color: '#F5F5F7',
@@ -599,7 +632,7 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
     const wodBlock = session ? (
         <Box
             sx={{
-                mt: compactShort ? 0.5 : 3,
+                mt: compactShort ? 0.5 : compact ? 1.5 : 3,
                 flexShrink: 0,
                 ...(compactShort
                     ? {
@@ -914,9 +947,47 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                 >
                     <Box sx={{ maxWidth: contentMaxWidth, mx: 'auto' }}>
                         <WbPrimaryButton
-                            disabled={busy}
-                            onClick={primaryCta.onClick}
-                            sx={{ minHeight: CTA_HEIGHT, height: CTA_HEIGHT }}
+                            disabled={busy || primaryCta.tone !== 'active'}
+                            onClick={primaryCta.tone === 'active' ? primaryCta.onClick : undefined}
+                            data-cta-tone={primaryCta.tone}
+                            sx={{
+                                minHeight: CTA_HEIGHT,
+                                height: CTA_HEIGHT,
+                                transition: 'none',
+                                opacity: 1,
+                                bgcolor: primaryCta.tone === 'active' ? '#38BDF8' : '#1C1C1E',
+                                color:
+                                    primaryCta.tone === 'active'
+                                        ? '#000000'
+                                        : primaryCta.tone === 'done'
+                                          ? '#4ADE80'
+                                          : '#8B98A5',
+                                '&:hover': {
+                                    bgcolor: primaryCta.tone === 'active' ? '#38BDF8' : '#1C1C1E',
+                                    color:
+                                        primaryCta.tone === 'active'
+                                            ? '#000000'
+                                            : primaryCta.tone === 'done'
+                                              ? '#4ADE80'
+                                              : '#8B98A5',
+                                },
+                                '&.Mui-disabled': {
+                                    opacity: 1,
+                                    bgcolor: primaryCta.tone === 'active' ? '#38BDF8' : '#1C1C1E',
+                                    color:
+                                        primaryCta.tone === 'active'
+                                            ? '#000000'
+                                            : primaryCta.tone === 'done'
+                                              ? '#4ADE80'
+                                              : '#8B98A5',
+                                    WebkitTextFillColor:
+                                        primaryCta.tone === 'active'
+                                            ? '#000000'
+                                            : primaryCta.tone === 'done'
+                                              ? '#4ADE80'
+                                              : '#8B98A5',
+                                },
+                            }}
                         >
                             {primaryCta.label}
                         </WbPrimaryButton>

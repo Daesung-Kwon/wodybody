@@ -335,7 +335,7 @@ describe('LiveRoomPage member room', () => {
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.enter }));
         expect(await screen.findByRole('button', { name: LIVE_ROOM_COPY.complete })).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: LIVE_ROOM_COPY.complete }));
-        expect(await screen.findByText(LIVE_ROOM_COPY.completedBadge)).toBeInTheDocument();
+        expect((await screen.findAllByText(LIVE_ROOM_COPY.completedBadge)).length).toBeGreaterThan(0);
         expect(screen.getByText('01:15')).toBeInTheDocument();
         expect(screen.queryByText(LIVE_ROOM_COPY.elapsedLabel)).toBeNull();
         const completeCall = fetchMock.mock.calls.find((call) => String(call[0]).includes('/complete'));

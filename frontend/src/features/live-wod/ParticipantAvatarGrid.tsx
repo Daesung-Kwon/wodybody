@@ -10,6 +10,7 @@ import {
     SHAPE_PATHS,
     assignParticipantAvatars,
     avatarGridMetrics,
+    avatarTileHeight,
     faceLayout,
     faceStateFor,
     pinCurrentUserFirst,
@@ -42,6 +43,7 @@ export interface ParticipantAvatarGridProps {
     showTodayCounts?: boolean;
     compactScroll?: boolean;
     fillHeight?: boolean;
+    visibleRows?: number;
 }
 
 function ShapeFill({ shape, color }: { shape: AvatarShape; color: string }) {
@@ -207,7 +209,10 @@ export default function ParticipantAvatarGrid({
     showTodayCounts = false,
     compactScroll = false,
     fillHeight = false,
+    visibleRows,
 }: ParticipantAvatarGridProps) {
+    const rowHeight = avatarTileHeight(avatarGridMetrics(width, height).size);
+    const clippedHeight = visibleRows != null ? rowHeight * visibleRows : undefined;
     const [expanded, setExpanded] = useState(false);
     const metrics = avatarGridMetrics(width, height);
     const today = todayCompletionCounts(participants);
@@ -286,17 +291,20 @@ export default function ParticipantAvatarGrid({
                     gridTemplateColumns: `repeat(${metrics.columns}, minmax(0, 1fr))`,
                     gap: metrics.size <= 32 ? 0.75 : 1,
                     overflowY: compactScroll || expanded || fillHeight ? 'auto' : 'visible',
-                    maxHeight: fillHeight
-                        ? '100%'
-                        : compactScroll
-                          ? expanded
-                              ? 240
-                              : metrics.size * 2 + 56
-                          : expanded
-                            ? 420
-                            : 'none',
+                    height: clippedHeight,
+                    maxHeight: clippedHeight
+                        ? clippedHeight
+                        : fillHeight
+                          ? '100%'
+                          : compactScroll
+                            ? expanded
+                                ? 240
+                                : metrics.size * 2 + 56
+                            : expanded
+                              ? 420
+                              : 'none',
                     minHeight: 0,
-                    flex: fillHeight ? 1 : undefined,
+                    flex: fillHeight && clippedHeight == null ? 1 : undefined,
                 }}
             >
                 {slice.items.map((item) => {

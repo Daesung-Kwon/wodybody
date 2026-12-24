@@ -290,6 +290,12 @@ export const SHAPE_PATHS: Record<Exclude<AvatarShape, 'circle' | 'squircle' | 'c
         'M44.33 27.42Q44.33 32.42 40.79 35.95L35.95 40.79Q32.42 44.33 27.42 44.33L20.58 44.33Q15.58 44.33 12.05 40.79L7.21 35.95Q3.67 32.42 3.67 27.42L3.67 20.58Q3.67 15.58 7.21 12.05L12.05 7.21Q15.58 3.67 20.58 3.67L27.42 3.67Q32.42 3.67 35.95 7.21L40.79 12.05Q44.33 15.58 44.33 20.58Z',
 };
 
+export function avatarTileHeight(size: number): number {
+    const mark = size + 8;
+    const nickname = size <= 32 ? 16 : 18;
+    return mark + 4 + nickname;
+}
+
 export function avatarGridMetrics(width: number, height: number): {
     columns: number;
     size: number;

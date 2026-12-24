@@ -116,7 +116,38 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
             await expect(page.getByRole('button', { name: '완주 기록하기' })).toBeVisible();
             await expect(page.locator('[data-avatar-grid]')).toBeVisible();
             await expect(page.locator('[data-avatar-me]')).toBeVisible();
+            const liveCta = page.locator('[data-live-cta] button');
+            const liveCtaColors = await liveCta.evaluate((el) => {
+                const style = getComputedStyle(el);
+                return { bg: style.backgroundColor, color: style.color, opacity: style.opacity };
+            });
+            expect(liveCtaColors.bg).toBe('rgb(56, 189, 248)');
+            expect(liveCtaColors.color).toBe('rgb(0, 0, 0)');
+            expect(liveCtaColors.opacity).toBe('1');
             await assertConstitution(page, viewport.pad, viewport);
+
+            if (viewport.width < 840) {
+                await expect(page.getByText('함께하는 멤버')).toBeVisible();
+                await expect(page.locator('[data-today-complete]')).toBeVisible();
+                const counts = page.locator('[data-live-counts]');
+                const card = await counts.evaluate((el) => {
+                    const style = getComputedStyle(el);
+                    return { radius: style.borderRadius, border: style.borderTopWidth };
+                });
+                expect(card.radius).toBe('12px');
+                expect(card.border).toBe('1px');
+            }
+
+            if (viewport.width === 390 && viewport.height === 844) {
+                const ctaBox = await liveCta.boundingBox();
+                const tiles = page.locator('[data-avatar-tile]');
+                expect(await tiles.count()).toBeGreaterThanOrEqual(10);
+                for (let i = 0; i < 10; i += 1) {
+                    const tileBox = await tiles.nth(i).boundingBox();
+                    expect(tileBox).toBeTruthy();
+                    expect(tileBox!.y + tileBox!.height).toBeLessThanOrEqual(ctaBox!.y + 1);
+                }
+            }
 
             if (viewport.width === 375 && viewport.height === 553) {
                 const cta = page.locator('[data-live-cta] button');
@@ -125,6 +156,8 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
                 expect(box).toBeTruthy();
                 expect(box!.y + box!.height).toBeLessThanOrEqual(553);
                 await expect(page.getByText('오늘의 운동')).toBeVisible();
+                await expect(page.getByText('함께하는 멤버')).toBeVisible();
+                await expect(page.locator('[data-today-complete]')).toHaveText('오늘 완주 12 / 18명');
                 await expect(page.locator('[data-exercise-row]')).toHaveCount(3);
                 for (const row of await page.locator('[data-exercise-row]').all()) {
                     await expect(row).toBeVisible();
@@ -132,10 +165,6 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
                     expect(rowBox).toBeTruthy();
                     expect(rowBox!.y + rowBox!.height).toBeLessThanOrEqual(553);
                 }
-                const gridBox = await page.locator('[data-avatar-grid]').boundingBox();
-                expect(gridBox).toBeTruthy();
-                expect(gridBox!.y).toBeLessThan(box!.y);
-                expect(box!.y - gridBox!.y).toBeGreaterThanOrEqual(32);
                 const firstTile = await page.locator('[data-avatar-tile]').first().boundingBox();
                 expect(firstTile).toBeTruthy();
                 expect(firstTile!.y + firstTile!.height).toBeLessThanOrEqual(box!.y + 1);

@@ -117,7 +117,7 @@ function json(route: Route, body: unknown, status = 200) {
 export async function mockPlanAApi(
     page: Page,
     options: {
-        room?: 'ok' | 'loading' | 'error' | 'done';
+        room?: 'ok' | 'loading' | 'error' | 'done' | 'waiting';
         host?: 'ok' | 'empty' | 'loading' | 'error';
     } = {},
 ) {
@@ -141,11 +141,39 @@ export async function mockPlanAApi(
             if (roomMode === 'error') {
                 return json(route, { error: 'network_error', message: '네트워크에 연결할 수 없습니다' }, 503);
             }
-            const snapshot = activeRoom();
-            if (roomMode === 'done') {
-                return json(route, snapshot);
+            if (roomMode === 'waiting') {
+                return json(
+                    route,
+                    activeRoom({
+                        session: {
+                            id: 12,
+                            session_date: '2026-12-22',
+                            status: 'waiting',
+                            countdown_sec: 10,
+                            started_at_ms: null,
+                            ended_at_ms: null,
+                            wod: wodSnapshot(),
+                        },
+                        counts: { joined: 18, completed: 0 },
+                        participants: participants(18).map((person) => ({ ...person, completed: false })),
+                        version: '12:waiting:18:0:18',
+                    }),
+                );
             }
-            return json(route, snapshot);
+            if (roomMode === 'done') {
+                return json(
+                    route,
+                    activeRoom({
+                        counts: { joined: 1284, completed: 1098 },
+                        participants: participants(18).map((person, index) => ({
+                            ...person,
+                            completed: index < 12 || person.nickname === '하늘',
+                        })),
+                        version: '12:running:1284:1098:18',
+                    }),
+                );
+            }
+            return json(route, activeRoom());
         }
 
         if (url.includes('/join') && method === 'POST') {

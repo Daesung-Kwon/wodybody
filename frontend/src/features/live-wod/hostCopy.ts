@@ -105,8 +105,10 @@ export const KO_WRAP = {
     overflowWrap: 'break-word',
 } as const;
 
+const FORBIDDEN_DECORATORS = ['\u00B7', '\u2192', '\u2197'] as const;
+
 export function containsForbiddenDecorators(text: string): boolean {
-    return text.includes('·') || text.includes('→') || text.includes('↗');
+    return FORBIDDEN_DECORATORS.some((mark) => text.includes(mark));
 }
 
 export function hostCopyValues(): string[] {

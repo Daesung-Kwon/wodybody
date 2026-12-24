@@ -11,6 +11,7 @@ export const ROOM_CODE = 'k7m2pq9x';
 export const HOST_TOKEN = 'host-secret';
 export const LONG_TITLE = '아침 6시 홈트레이닝 챌린지 함께하는 우리동네 운동방';
 export const LONG_NICK = '아주아주아주아주긴닉네임입니다';
+export const HOST_LONG_NICK = '아주아주아주아주아주아주아주긴닉네임입니다테스트멤버';
 
 const wods = wodsFile.wods;
 
@@ -61,7 +62,7 @@ export function attendance(empty = false) {
         ? []
         : participants(18).map((person, index) => ({
               participant_id: 40 + index,
-              nickname: person.nickname,
+              nickname: index === 0 ? HOST_LONG_NICK : person.nickname,
               track: person.track,
               state: person.completed ? 'completed' : 'joined',
               result_seconds: person.completed ? 600 + index : null,

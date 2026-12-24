@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 
 const { expect, test } = playwright;
 import {
+    HOST_LONG_NICK,
     ROOM_CODE,
     mockPlanAApi,
     seedHostKey,
@@ -133,6 +134,31 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
             await expect(page.locator('[data-host-attendance]')).toBeVisible();
             await expect(page.getByRole('heading', { name: /아침 6시/ })).toBeVisible();
             await assertConstitution(page, viewport.pad, viewport);
+
+            if (viewport.width < 840) {
+                await page.getByRole('tab', { name: '주간 현황' }).click();
+            }
+            const weekNick = page.locator('[data-week-nickname]').filter({ hasText: HOST_LONG_NICK }).first();
+            await expect(weekNick).toBeVisible();
+            await expect(weekNick).toHaveAttribute('title', HOST_LONG_NICK);
+            const nickMetrics = await weekNick.evaluate((el) => {
+                const style = getComputedStyle(el);
+                return {
+                    whiteSpace: style.whiteSpace,
+                    overflow: style.overflow,
+                    textOverflow: style.textOverflow,
+                    height: el.getBoundingClientRect().height,
+                    scrollWidth: el.scrollWidth,
+                    clientWidth: el.clientWidth,
+                };
+            });
+            expect(nickMetrics.whiteSpace).toBe('nowrap');
+            expect(nickMetrics.overflow).toBe('hidden');
+            expect(nickMetrics.textOverflow).toBe('ellipsis');
+            expect(nickMetrics.height).toBeLessThan(32);
+            if (viewport.width === 1280) {
+                expect(nickMetrics.scrollWidth).toBeGreaterThan(nickMetrics.clientWidth);
+            }
         });
     }
 });

@@ -5,12 +5,14 @@ import Typography from '@mui/material/Typography';
 import { WbTonalButton } from '../../components/wb/WbButtons';
 import type { FakeDoorPlan } from '../../lib/analytics';
 import type { WindowClass } from '../../lib/windowClass';
+import { LANDING_COPY, type LandingCopy } from './landingCopy';
 
 interface FakeDoorDoneProps {
     open: boolean;
     plan: FakeDoorPlan | null;
     windowClass: WindowClass;
     onClose: () => void;
+    copy?: LandingCopy;
 }
 
 const modalPaperSx = {
@@ -29,24 +31,24 @@ const modalBackdropSx = {
     backdropFilter: 'none',
 } as const;
 
-function DoneBody({ onClose }: { onClose: () => void }) {
+function DoneBody({ onClose, copy }: { onClose: () => void; copy: LandingCopy }) {
     return (
         <Box sx={{ p: 3, bgcolor: 'var(--wb-modal-surface)', opacity: 1 }}>
             <Typography variant="h5" sx={{ fontWeight: 700, color: 'var(--wb-text)' }}>
-                관심 등록 완료
+                {copy.doneTitle}
             </Typography>
-            <Typography sx={{ mt: 1, color: 'var(--wb-text)' }}>현재 준비 중인 기능입니다</Typography>
+            <Typography sx={{ mt: 1, color: 'var(--wb-text)' }}>{copy.doneLead}</Typography>
             <Typography sx={{ mt: 1, color: 'var(--wb-text-secondary)' }}>
-                정식 출시 시 WodyBody 홈에서 가장 먼저 안내해 드릴게요. 별도 개인정보는 수집하지 않습니다.
+                {copy.doneBody}
             </Typography>
             <WbTonalButton fullWidth onClick={onClose} sx={{ mt: 3, bgcolor: 'var(--wb-elevated)' }}>
-                닫기
+                {copy.close}
             </WbTonalButton>
         </Box>
     );
 }
 
-export default function FakeDoorDone({ open, windowClass, onClose }: FakeDoorDoneProps) {
+export default function FakeDoorDone({ open, windowClass, onClose, copy = LANDING_COPY.ko }: FakeDoorDoneProps) {
     if (windowClass === 'expanded') {
         return (
             <Dialog
@@ -60,7 +62,7 @@ export default function FakeDoorDone({ open, windowClass, onClose }: FakeDoorDon
                 sx={{ zIndex: 1400 }}
             >
                 <Box id="fakedoor-done-title">
-                    <DoneBody onClose={onClose} />
+                    <DoneBody onClose={onClose} copy={copy} />
                 </Box>
             </Dialog>
         );
@@ -76,7 +78,7 @@ export default function FakeDoorDone({ open, windowClass, onClose }: FakeDoorDon
             }}
             sx={{ zIndex: 1400 }}
         >
-            <DoneBody onClose={onClose} />
+            <DoneBody onClose={onClose} copy={copy} />
         </Drawer>
     );
 }

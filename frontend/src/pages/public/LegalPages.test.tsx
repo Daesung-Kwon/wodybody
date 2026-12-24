@@ -41,6 +41,7 @@ describe('public legal and landing', () => {
     });
 
     it('shows fake-door plans and legal links on landing', () => {
+        localStorage.setItem('wb-lang', 'ko');
         render(
             <ThemeProvider>
                 <MemoryRouter>

@@ -18,7 +18,7 @@ python-dotenv==1.0.0
 gunicorn==23.0.0
 pytest==8.3.5
 eventlet==0.36.1
-pytz==2023.3
+pytz==2026.6
 requests==2.32.3
 APScheduler==3.10.4
 # Optional — only needed if APNs/FCM 자격증명이 설정된 경우 실제 발송에 사용.

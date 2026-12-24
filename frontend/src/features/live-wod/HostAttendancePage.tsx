@@ -35,11 +35,22 @@ import {
 } from './hostAuth';
 import { HOST_COPY, KO_WRAP, TRACK_LABEL, mergeOptionLabel } from './hostCopy';
 import { attendanceCsvText, copyTextToClipboard } from './hostCsv';
+import { recordServerNowSample } from './clockSync';
 
 const CTA_HEIGHT = 52;
 const POLL_MS = 5000;
 const LOADING_RETRY_MS = 3000;
 const ACTION_ERROR_SLOT_HEIGHT = 28;
+
+const WEEK_NICKNAME_SX = {
+    fontWeight: 700,
+    minWidth: 0,
+    maxWidth: '100%',
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    wordBreak: 'keep-all',
+} as const;
 
 type PagePhase = 'loading' | 'ready' | 'error' | 'unauthorized';
 type HostTab = 'today' | 'week';
@@ -202,17 +213,24 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
             const requestAuth = {
                 hostToken: opts?.hostToken !== undefined ? opts.hostToken : hostTokenRef.current,
             };
+            const requestSentMs = Date.now();
             try {
                 const [nextAttendance, nextActive] = await Promise.all([
                     getHostAttendance(code, requestAuth, { days: 7 }),
                     getActiveRoom(code),
                 ]);
+                const responseReceivedMs = Date.now();
+                recordServerNowSample(requestSentMs, responseReceivedMs, nextAttendance.server_now_ms);
+                recordServerNowSample(requestSentMs, responseReceivedMs, nextActive.server_now_ms);
                 attendanceRef.current = nextAttendance;
                 setAttendance(nextAttendance);
                 if (!isUnchangedActiveRoom(nextActive)) setActive(nextActive);
                 setPhase('ready');
                 setError(null);
             } catch (err) {
+                if (err instanceof LiveWodApiError) {
+                    recordServerNowSample(requestSentMs, Date.now(), err.serverNowMs);
+                }
                 const mapped = errorFrom(err);
                 if (!opts?.initial && attendanceRef.current && mapped.message === HOST_COPY.network) {
                     setError(mapped.message);
@@ -275,8 +293,9 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
     const handleSession = async (action: 'start' | 'end', allowRestart = false) => {
         setBusy(true);
         setActionError(null);
+        const requestSentMs = Date.now();
         try {
-            await manageSession(
+            const result = await manageSession(
                 code,
                 {
                     action,
@@ -286,6 +305,7 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                 },
                 auth,
             );
+            recordServerNowSample(requestSentMs, Date.now(), result.server_now_ms);
             setEndConfirmOpen(false);
             await load();
         } catch (err) {
@@ -722,8 +742,10 @@ export default function HostAttendancePage({ pollMs = POLL_MS }: HostAttendanceP
                                                     py: 1,
                                                 }}
                                             >
-                                                <Box sx={{ minWidth: 0 }}>
-                                                    <Typography sx={{ fontWeight: 700, ...KO_WRAP }}>{member.nickname}</Typography>
+                                                <Box sx={{ minWidth: 0, maxWidth: '100%', overflow: 'hidden' }}>
+                                                    <Typography title={member.nickname} data-week-nickname="" sx={WEEK_NICKNAME_SX}>
+                                                        {member.nickname}
+                                                    </Typography>
                                                     <Typography sx={{ color: '#8B98A5', fontSize: 13, fontWeight: 400 }}>
                                                         {HOST_COPY.weekCompleted} {weekCompleted} {HOST_COPY.week} {weekRate}%
                                                     </Typography>

@@ -15,6 +15,7 @@ import { dayIndexForNow, poolWodFor } from '../../lib/wodPool';
 import { copyTextToClipboard } from './hostCsv';
 import { hostManageUrlFor, inviteUrlFor, persistHostKey } from './hostAuth';
 import { HOST_COPY, KO_WRAP, START_TIME_PRESETS, TRACK_LABEL, poolDayLabel } from './hostCopy';
+import { recordServerNowSample } from './clockSync';
 
 const CTA_HEIGHT = 52;
 
@@ -69,6 +70,7 @@ export default function HostCreateRoomPage() {
         }
         setBusy(true);
         setError(null);
+        const requestSentMs = Date.now();
         try {
             const result = await createRoom({
                 title: name,
@@ -76,11 +78,14 @@ export default function HostCreateRoomPage() {
                 default_wod_mode: wodMode,
                 default_pool_day: wodMode === 'pool_day' ? poolDay : null,
             });
+            recordServerNowSample(requestSentMs, Date.now(), result.server_now_ms);
             persistHostKey(result.room_code, result.host_token);
             setCreated(result);
         } catch (err) {
-            if (err instanceof LiveWodApiError) setError(err.message);
-            else setError(HOST_COPY.network);
+            if (err instanceof LiveWodApiError) {
+                recordServerNowSample(requestSentMs, Date.now(), err.serverNowMs);
+                setError(err.message);
+            } else setError(HOST_COPY.network);
         } finally {
             setBusy(false);
         }

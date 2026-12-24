@@ -9,6 +9,9 @@ import type { ActiveRoomSnapshot, HostAttendanceResponse } from '../../lib/liveW
 import HostAttendancePage from './HostAttendancePage';
 import { persistHostKey } from './hostAuth';
 import { HOST_COPY, containsForbiddenDecorators } from './hostCopy';
+import { getSyncDiagnostics, resetClockSync } from './clockSync';
+
+const VERY_LONG_NICK = '아주아주아주아주아주아주아주긴닉네임입니다테스트멤버';
 
 vi.mock('../../utils/api', () => ({
     userApi: {
@@ -155,6 +158,7 @@ describe('HostAttendancePage', () => {
 
     beforeEach(async () => {
         localStorage.clear();
+        resetClockSync();
         localStorage.setItem('wb-lang', 'ko');
         await setAccessToken(null);
         fetchMock.mockReset();
@@ -583,5 +587,88 @@ describe('HostAttendancePage', () => {
         expect(screen.getByText(HOST_COPY.absentList)).toBeInTheDocument();
         expect(screen.getAllByText(/주간 완주/).length).toBeGreaterThan(0);
         expect(screen.queryByText('11:30')).toBeNull();
+    });
+
+    it('truncates very long weekly nicknames to one line and exposes the full name via title', async () => {
+        persistHostKey(CODE, TOKEN);
+        expect(VERY_LONG_NICK.length).toBeGreaterThanOrEqual(25);
+        expect(VERY_LONG_NICK.length).toBeLessThanOrEqual(40);
+        mockHappy(
+            attendance({
+                today: {
+                    session_date: '2026-12-22',
+                    joined: 1,
+                    completed: 0,
+                    rows: [
+                        {
+                            participant_id: 42,
+                            nickname: VERY_LONG_NICK,
+                            track: 'starter',
+                            state: 'joined',
+                            result_seconds: null,
+                            adjusted_by_host: false,
+                        },
+                    ],
+                },
+                week: {
+                    dates: ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22'],
+                    completion_rate: 0,
+                    rows: [
+                        {
+                            participant_id: 42,
+                            nickname: VERY_LONG_NICK,
+                            marks: ['none', 'joined', 'joined', 'none', 'none', 'joined', 'joined'],
+                        },
+                    ],
+                },
+            }),
+        );
+        renderHost();
+        expect(await screen.findByRole('heading', { name: '아침 6시 홈트방' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('tab', { name: HOST_COPY.tabWeek }));
+        const nickname = screen.getByTitle(VERY_LONG_NICK);
+        expect(nickname).toHaveAttribute('data-week-nickname', '');
+        expect(nickname).toHaveTextContent(VERY_LONG_NICK);
+        const style = getComputedStyle(nickname);
+        expect(style.whiteSpace).toBe('nowrap');
+        expect(style.overflow).toBe('hidden');
+        expect(style.textOverflow).toBe('ellipsis');
+        expect(style.minWidth === '0px' || style.minWidth === '0').toBe(true);
+        expect(style.maxWidth === '100%' || nickname.style.maxWidth === '100%').toBe(true);
+        expect(getSyncDiagnostics().sampleCount).toBeGreaterThan(0);
+    });
+
+    it('keeps weekly nickname truncation on the expanded side panel', async () => {
+        persistHostKey(CODE, TOKEN);
+        Object.defineProperty(window, 'innerWidth', { configurable: true, value: 1280 });
+        Object.defineProperty(window, 'innerHeight', { configurable: true, value: 800 });
+        mockHappy(
+            attendance({
+                week: {
+                    dates: ['2026-12-16', '2026-12-17', '2026-12-18', '2026-12-19', '2026-12-20', '2026-12-21', '2026-12-22'],
+                    completion_rate: 0.72,
+                    rows: [
+                        {
+                            participant_id: 41,
+                            nickname: '하늘',
+                            marks: ['completed', 'none', 'joined', 'none', 'completed', 'none', 'completed'],
+                        },
+                        {
+                            participant_id: 42,
+                            nickname: VERY_LONG_NICK,
+                            marks: ['none', 'joined', 'joined', 'none', 'none', 'joined', 'joined'],
+                        },
+                    ],
+                },
+            }),
+        );
+        renderHost();
+        expect(await screen.findByText(HOST_COPY.weekOverview)).toBeInTheDocument();
+        const nickname = screen.getByTitle(VERY_LONG_NICK);
+        const style = getComputedStyle(nickname);
+        expect(style.whiteSpace).toBe('nowrap');
+        expect(style.overflow).toBe('hidden');
+        expect(style.textOverflow).toBe('ellipsis');
+        expect(screen.queryByRole('tab', { name: HOST_COPY.tabWeek })).toBeNull();
     });
 });

@@ -1,6 +1,6 @@
 /**
- * /r/:code 참여자 아바타. 디자인 헌법 v1.4.1 그리드 한정 예외.
- * 그라데이션, 블러, 카드 채움 없이 플랫 토큰과 인라인 SVG만 사용한다.
+ * /r/:code 참여자 아바타. 디자인 헌법 v1.4.2 그리드 한정 예외.
+ * 플랫 토큰과 인라인 SVG만 사용한다. 모바일 스크롤 힌트에만 하단 페이드를 허용한다.
  */
 
 export const AVATAR_COLORS = [
@@ -30,6 +30,7 @@ export const AVATAR_SHAPES = [
 ] as const;
 
 export const AVATAR_INK = '#0F1419';
+export const AVATAR_HIGHLIGHT = '#F5F5F7';
 export const AVATAR_DONE_BADGE = '#4ADE80';
 export const AVATAR_DONE_RING = '#1C1C1E';
 export const AVATAR_ME_RING = '#F5F5F7';
@@ -42,9 +43,23 @@ export const CLOUD_R = 15.5;
 export const CLOUD_SCALLOP_R = 6.2;
 export const CLOUD_SCALLOP_N = 8;
 
+export const WAITING_EXPRESSIONS = ['calm', 'curious', 'chill', 'ready'] as const;
+export const LIVE_EXPRESSIONS = ['focused', 'pumped', 'grit', 'wink-go', 'huff', 'steady'] as const;
+export const DONE_EXPRESSIONS = ['joy', 'beam', 'wink-yay', 'sparkle', 'relieved', 'proud'] as const;
+
+export const EXPRESSIONS_BY_STATE = {
+    waiting: WAITING_EXPRESSIONS,
+    live: LIVE_EXPRESSIONS,
+    done: DONE_EXPRESSIONS,
+} as const;
+
 export type AvatarColor = (typeof AVATAR_COLORS)[number];
 export type AvatarShape = (typeof AVATAR_SHAPES)[number];
 export type AvatarFaceState = 'waiting' | 'live' | 'done';
+export type WaitingExpression = (typeof WAITING_EXPRESSIONS)[number];
+export type LiveExpression = (typeof LIVE_EXPRESSIONS)[number];
+export type DoneExpression = (typeof DONE_EXPRESSIONS)[number];
+export type AvatarExpression = WaitingExpression | LiveExpression | DoneExpression;
 
 export interface AvatarParticipantInput {
     nickname: string;
@@ -69,6 +84,7 @@ export interface FaceLayout {
     dx: number;
     lx: number;
     rx: number;
+    my: number;
     sweat: readonly [number, number];
 }
 
@@ -227,6 +243,7 @@ export function faceLayout(shape: AvatarShape): FaceLayout {
         dx,
         lx: 24 - dx,
         rx: 24 + dx,
+        my: ey + 6.6,
         sweat: SWEAT_BY_SHAPE[shape] ?? [33.4, 12.4],
     };
 }
@@ -235,6 +252,28 @@ export function faceStateFor(completed: boolean, sessionLive: boolean): AvatarFa
     if (completed) return 'done';
     if (sessionLive) return 'live';
     return 'waiting';
+}
+
+/** 상태별 독립 솔트. 폴링 중에도 같은 identity 는 같은 표정을 유지한다. */
+export function expressionSalt(state: AvatarFaceState, stableKey: string): string {
+    return `expr:${state}:${stableKey}`;
+}
+
+export function expressionFor(state: AvatarFaceState, stableKey: string): AvatarExpression {
+    const list = EXPRESSIONS_BY_STATE[state];
+    const hash = fnv1a32(expressionSalt(state, stableKey));
+    return list[hash % list.length];
+}
+
+export function shouldShowMemberScrollHint(opts: {
+    width: number;
+    scrollHeight: number;
+    clientHeight: number;
+    scrollTop: number;
+}): boolean {
+    if (opts.width >= 600) return false;
+    if (opts.scrollHeight <= opts.clientHeight + 1) return false;
+    return opts.scrollTop + opts.clientHeight < opts.scrollHeight - 2;
 }
 
 export function cloudScallopPath(

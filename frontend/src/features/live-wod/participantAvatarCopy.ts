@@ -14,7 +14,12 @@ export const PARTICIPANT_AVATAR_COPY = {
     error: '멤버 목록을 불러오지 못했습니다. 다시 시도해 주세요',
     retry: '다시 시도',
     doneLegend: '완주 배지',
+    scrollForMore: '아래로 스크롤해 멤버 더 보기',
 } as const;
+
+export function formatLiveCount(value: number): string {
+    return value.toLocaleString('ko-KR');
+}
 
 export function overflowLabel(count: number): string {
     return `+${count}${PARTICIPANT_AVATAR_COPY.overflowSuffix}`;

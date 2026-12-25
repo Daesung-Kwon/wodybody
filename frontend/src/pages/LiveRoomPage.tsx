@@ -12,6 +12,7 @@ import PlanASplit from '../components/liveRoom/PlanASplit';
 import ParticipantAvatarGrid from '../features/live-wod/ParticipantAvatarGrid';
 import {
     PARTICIPANT_AVATAR_COPY,
+    formatLiveCount,
     todayCompletedLabel,
 } from '../features/live-wod/participantAvatarCopy';
 import { todayCompletionCounts, type AvatarParticipantInput } from '../features/live-wod/participantAvatar';
@@ -447,15 +448,15 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
             }}
         >
             <Typography sx={{ color: '#AEAEB2' }}>
-                {expanded ? PARTICIPANT_AVATAR_COPY.cumulativeJoined : LIVE_ROOM_COPY.joined}{' '}
+                {PARTICIPANT_AVATAR_COPY.cumulativeJoined}{' '}
                 <Box component="span" sx={{ color: '#F5F5F7', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
-                    {snapshot.counts.joined}
+                    {formatLiveCount(snapshot.counts.joined)}
                 </Box>
             </Typography>
             <Typography sx={{ color: '#AEAEB2' }}>
-                {expanded ? PARTICIPANT_AVATAR_COPY.cumulativeCompleted : LIVE_ROOM_COPY.completed}{' '}
+                {PARTICIPANT_AVATAR_COPY.cumulativeCompleted}{' '}
                 <Box component="span" sx={{ color: '#F5F5F7', fontWeight: 700, fontVariantNumeric: 'tabular-nums' }}>
-                    {snapshot.counts.completed}
+                    {formatLiveCount(snapshot.counts.completed)}
                 </Box>
             </Typography>
         </Box>
@@ -945,7 +946,14 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                         boxSizing: 'border-box',
                     }}
                 >
-                    <Box sx={{ maxWidth: contentMaxWidth, mx: 'auto' }}>
+                    <Box
+                        sx={{
+                            maxWidth: contentMaxWidth,
+                            mx: 'auto',
+                            display: 'flex',
+                            justifyContent: expanded ? 'flex-start' : 'stretch',
+                        }}
+                    >
                         <WbPrimaryButton
                             disabled={busy || primaryCta.tone !== 'active'}
                             onClick={primaryCta.tone === 'active' ? primaryCta.onClick : undefined}
@@ -953,6 +961,8 @@ export default function LiveRoomPage({ pollWaitingMs = 3000, pollIdleMs = 5000 }
                             sx={{
                                 minHeight: CTA_HEIGHT,
                                 height: CTA_HEIGHT,
+                                width: expanded ? 440 : '100%',
+                                maxWidth: expanded ? 440 : '100%',
                                 transition: 'none',
                                 opacity: 1,
                                 bgcolor: primaryCta.tone === 'active' ? '#38BDF8' : '#1C1C1E',

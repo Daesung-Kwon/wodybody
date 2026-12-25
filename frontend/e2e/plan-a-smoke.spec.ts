@@ -129,13 +129,29 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
             if (viewport.width < 840) {
                 await expect(page.getByText('함께하는 멤버')).toBeVisible();
                 await expect(page.locator('[data-today-complete]')).toBeVisible();
+                await expect(page.getByText('누적 참여')).toBeVisible();
+                await expect(page.getByText('누적 완주')).toBeVisible();
+                await expect(page.getByText('1,284')).toBeVisible();
+                await expect(page.getByText('1,097')).toBeVisible();
                 const counts = page.locator('[data-live-counts]');
+                const countsText = (await counts.innerText()).replace(/\s+/g, ' ');
+                expect(countsText).toContain('누적 참여 1,284');
+                expect(countsText).toContain('누적 완주 1,097');
+                expect(countsText.includes('·')).toBeFalsy();
                 const card = await counts.evaluate((el) => {
                     const style = getComputedStyle(el);
                     return { radius: style.borderRadius, border: style.borderTopWidth };
                 });
                 expect(card.radius).toBe('12px');
                 expect(card.border).toBe('1px');
+            }
+
+            if (viewport.width < 600) {
+                const expressions = await page.locator('[data-avatar-expression]').evaluateAll((nodes) =>
+                    nodes.map((node) => node.getAttribute('data-avatar-expression')),
+                );
+                expect(new Set(expressions.filter(Boolean)).size).toBeGreaterThan(1);
+                await expect(page.locator('[data-avatar-scroll-hint]')).toBeVisible();
             }
 
             if (viewport.width === 390 && viewport.height === 844) {
@@ -174,8 +190,14 @@ test.describe('Plan A CD-1 4-viewport smoke', () => {
                 await expect(page.locator('[data-live-counts-divider]')).toBeVisible();
                 await expect(page.getByText('누적 참여')).toBeVisible();
                 await expect(page.getByText('누적 완주')).toBeVisible();
+                await expect(page.getByText('1,284')).toBeVisible();
+                await expect(page.getByText('1,097')).toBeVisible();
                 await expect(page.getByText('함께하는 멤버')).toBeVisible();
                 await expect(page.locator('[data-today-complete]')).toBeVisible();
+                const desktopCta = await liveCta.boundingBox();
+                expect(desktopCta).toBeTruthy();
+                expect(desktopCta!.width).toBeLessThanOrEqual(440);
+                expect(desktopCta!.width).toBeGreaterThan(200);
                 const divider = await page.locator('[data-live-counts-divider]').evaluate((el) => {
                     const style = getComputedStyle(el);
                     return { borderTopWidth: style.borderTopWidth, borderTopColor: style.borderTopColor };

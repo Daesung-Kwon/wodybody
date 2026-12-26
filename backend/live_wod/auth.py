@@ -42,16 +42,29 @@ def bearer_token() -> Optional[str]:
     return token or None
 
 
+def host_key_header() -> Optional[str]:
+    header = request.headers.get('X-Host-Key') or request.headers.get('x-host-key') or ''
+    if not isinstance(header, str):
+        return None
+    token = header.strip()
+    return token or None
+
+
+def presented_host_token() -> Optional[str]:
+    return bearer_token() or host_key_header()
+
+
 def authorize_host(room: CrewRoom) -> Tuple[bool, Optional[int], Optional[str]]:
     """(ok, http_status_if_denied, error_code).
 
     토큰·로그인 모두 없으면 401, 있으나 불일치면 403.
     쿼리스트링 host_key 는 항상 거부한다.
+    Authorization Bearer 와 X-Host-Key 모두 host_token_hash 와 상수시간 비교한다.
     """
     if query_string_has_host_secret():
         return False, 401, 'host_key_query_rejected'
 
-    token = bearer_token()
+    token = presented_host_token()
     if token and host_token_matches(token, room.host_token_hash):
         return True, None, None
 

@@ -37,7 +37,10 @@ def delete_participant(room_id: int, participant_id: int) -> dict[str, int]:
 
 
 def delete_room(room_id: int) -> dict[str, int]:
-    """방과 회차·참가자·출석을 CASCADE 삭제하고 잔여 건수를 돌려준다."""
+    """방과 회차·참가자·출석을 CASCADE 삭제하고 잔여 건수를 돌려준다.
+
+    HTTP 진입점은 DELETE /api/rooms/{code} 이며, 방장 인가 뒤에 이 헬퍼를 호출한다.
+    """
     _enable_sqlite_fk()
     room = CrewRoom.query.filter_by(id=room_id).first()
     if room is None:

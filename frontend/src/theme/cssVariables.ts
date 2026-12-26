@@ -93,12 +93,12 @@ export const cssVariables = {
             '4xl': '2.25rem',  // 36px
         },
         fontWeight: {
-            light: 300,
+            light: 400,
             normal: 400,
-            medium: 500,
+            medium: 600,
             semibold: 600,
             bold: 700,
-            extrabold: 800,
+            extrabold: 700,
         },
         lineHeight: {
             tight: 1.25,

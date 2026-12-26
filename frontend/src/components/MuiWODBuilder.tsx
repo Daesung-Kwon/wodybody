@@ -471,7 +471,7 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
                                                                         sx={{
                                                                             height: 20,
                                                                             fontSize: '0.7rem',
-                                                                            fontWeight: 500
+                                                                            fontWeight: 600
                                                                         }}
                                                                     />
                                                                 )}
@@ -729,9 +729,9 @@ const MuiWODBuilder: React.FC<MuiWODBuilderProps> = ({ workoutPattern, onPattern
 
                                                                 switch (type) {
                                                                     case 'increase':
-                                                                        return `1라운드: ${baseReps}회 → 2라운드: ${baseReps + progressionValue}회 → 3라운드: ${baseReps + progressionValue * 2}회`;
+                                                                        return `1라운드: ${baseReps}회, 2라운드: ${baseReps + progressionValue}회, 3라운드: ${baseReps + progressionValue * 2}회`;
                                                                     case 'decrease':
-                                                                        return `1라운드: ${baseReps}회 → 2라운드: ${Math.max(1, baseReps - progressionValue)}회 → 3라운드: ${Math.max(1, baseReps - progressionValue * 2)}회`;
+                                                                        return `1라운드: ${baseReps}회, 2라운드: ${Math.max(1, baseReps - progressionValue)}회, 3라운드: ${Math.max(1, baseReps - progressionValue * 2)}회`;
                                                                     case 'mixed':
                                                                         return `각 라운드마다 다른 횟수로 진행됩니다`;
                                                                     default:

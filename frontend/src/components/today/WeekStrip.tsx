@@ -32,7 +32,7 @@ export default function WeekStrip({ days, labels }: { days: WeekDay[]; labels?: 
                             mt: 0.75,
                             fontSize: '0.75rem',
                             color: day.isToday ? 'var(--wb-text)' : 'var(--wb-text-tertiary)',
-                            fontWeight: day.isToday ? 700 : 500,
+                            fontWeight: day.isToday ? 700 : 400,
                         }}
                     >
                         {labels ? labels[new Date(`${day.key}T12:00:00`).getDay()] : day.label}

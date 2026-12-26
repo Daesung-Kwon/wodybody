@@ -46,7 +46,7 @@ export default function NavRail({ currentPage, onPageChange }: NavRailProps) {
                         }}
                     >
                         <Icon fontSize="small" />
-                        <Typography sx={{ fontSize: '0.7rem', fontWeight: active ? 700 : 500 }}>
+                        <Typography sx={{ fontSize: '0.7rem', fontWeight: active ? 700 : 400 }}>
                             {copy.nav[item.id] ?? item.label}
                         </Typography>
                     </ButtonBase>

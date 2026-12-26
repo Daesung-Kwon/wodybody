@@ -157,7 +157,7 @@ const MuiPreferencesPage: React.FC<MuiPreferencesPageProps> = () => {
                             color={pref.goals.includes(opt.value) ? 'primary' : 'default'}
                             variant={pref.goals.includes(opt.value) ? 'filled' : 'outlined'}
                             onClick={() => toggleArrayValue('goals', opt.value)}
-                            sx={{ fontWeight: 500 }}
+                            sx={{ fontWeight: 600, minHeight: 44, height: 44 }}
                         />
                     ))}
                 </Stack>
@@ -173,7 +173,7 @@ const MuiPreferencesPage: React.FC<MuiPreferencesPageProps> = () => {
                             color={pref.equipment.includes(opt.value) ? 'primary' : 'default'}
                             variant={pref.equipment.includes(opt.value) ? 'filled' : 'outlined'}
                             onClick={() => toggleArrayValue('equipment', opt.value)}
-                            sx={{ fontWeight: 500 }}
+                            sx={{ fontWeight: 600, minHeight: 44, height: 44 }}
                         />
                     ))}
                 </Stack>

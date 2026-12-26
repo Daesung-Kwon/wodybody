@@ -40,7 +40,7 @@ export default function TopBar({
             <Typography
                 component="span"
                 sx={{
-                    fontWeight: 800,
+                    fontWeight: 700,
                     fontSize: '1.15rem',
                     color: 'var(--wb-text)',
                     mr: 1,

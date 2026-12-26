@@ -93,5 +93,8 @@ describe('library list', () => {
         expect(screen.getByText(/고급/)).toBeInTheDocument();
         expect(screen.queryByText('intermediate')).not.toBeInTheDocument();
         expect(screen.getAllByText('내 엔진')).toHaveLength(1);
+        expect(document.body.textContent).not.toContain('·');
+        expect(document.body.textContent).not.toContain('→');
+        expect(document.body.textContent).not.toContain('↗');
     });
 });

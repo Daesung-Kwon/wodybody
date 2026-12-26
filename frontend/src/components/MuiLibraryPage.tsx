@@ -159,12 +159,12 @@ const LibrarySection: React.FC<{ title: string; emptyText: string; items: Librar
                     return (
                         <Card key={item.id}>
                             <CardContent sx={{ py: 2, px: 2.5, '&:last-child': { pb: 2 } }}>
-                                <Typography sx={{ fontWeight: 650, letterSpacing: '-0.02em' }}>
+                                <Typography sx={{ fontWeight: 600, letterSpacing: '-0.02em' }}>
                                     {item.title}
                                 </Typography>
                                 {bits.length > 0 && (
                                     <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
-                                        {bits.join('  ·  ')}
+                                        {bits.join(', ')}
                                     </Typography>
                                 )}
                                 {item.description && (

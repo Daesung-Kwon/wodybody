@@ -499,19 +499,19 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 </Typography>
                                 <Stack spacing={1}>
                                     <Box sx={{ display: 'flex', gap: 2 }}>
-                                        <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                        <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                             제목:
                                         </Typography>
                                         <Typography variant="body2">{stepData.title}</Typography>
                                     </Box>
                                     <Box sx={{ display: 'flex', gap: 2 }}>
-                                        <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                        <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                             설명:
                                         </Typography>
                                         <Typography variant="body2">{stepData.description}</Typography>
                                     </Box>
                                     <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                                        <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                        <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                             난이도:
                                         </Typography>
                                         <Chip
@@ -521,7 +521,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                         />
                                     </Box>
                                     <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                                        <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                        <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                             참가자:
                                         </Typography>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
@@ -540,7 +540,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                     운동 설정
                                 </Typography>
                                 <Box sx={{ display: 'flex', gap: 2, alignItems: 'center', mb: 2 }}>
-                                    <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                    <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                         방식:
                                     </Typography>
                                     <Chip
@@ -553,13 +553,13 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                 {stepData.exercise_mode === 'simple' && (
                                     <Stack spacing={2}>
                                         <Box sx={{ display: 'flex', gap: 2 }}>
-                                            <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                            <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                                 목표값:
                                             </Typography>
                                             <Typography variant="body2">{stepData.target_value}</Typography>
                                         </Box>
                                         <Box sx={{ display: 'flex', gap: 2, alignItems: 'center' }}>
-                                            <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                            <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                                 운동:
                                             </Typography>
                                             <Chip
@@ -572,7 +572,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                         {/* 선택된 운동 상세 정보 */}
                                         {stepData.selected_exercises.length > 0 && (
                                             <Box>
-                                                <Typography variant="body2" sx={{ fontWeight: 500, mb: 1 }}>
+                                                <Typography variant="body2" sx={{ fontWeight: 600, mb: 1 }}>
                                                     선택된 운동 목록:
                                                 </Typography>
                                                 <Stack spacing={1}>
@@ -594,7 +594,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
                                                                     {index + 1}
                                                                 </Avatar>
                                                                 <Box sx={{ flex: 1 }}>
-                                                                    <Typography variant="body2" sx={{ fontWeight: 500 }}>
+                                                                    <Typography variant="body2" sx={{ fontWeight: 600 }}>
                                                                         {exercise.name || `운동 #${exercise.exercise_id}`}
                                                                     </Typography>
                                                                 </Box>
@@ -618,7 +618,7 @@ const MuiStepBasedCreateProgramPage: React.FC<CreateProgramPageProps> = ({ goMy,
 
                                 {stepData.exercise_mode === 'wod' && stepData.workout_pattern && (
                                     <Box sx={{ display: 'flex', gap: 2 }}>
-                                        <Typography variant="body2" sx={{ fontWeight: 500, minWidth: 80 }}>
+                                        <Typography variant="body2" sx={{ fontWeight: 600, minWidth: 80 }}>
                                             패턴:
                                         </Typography>
                                         <Typography variant="body2">{stepData.workout_pattern.description}</Typography>

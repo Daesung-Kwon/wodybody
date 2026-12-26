@@ -70,4 +70,14 @@ describe('preferences timezone label', () => {
         expect(await screen.findByLabelText('Timezone')).toBeInTheDocument();
         expect(screen.queryByLabelText('시간대')).not.toBeInTheDocument();
     });
+
+    it('keeps preference chips at least 44px tall', async () => {
+        localStorage.setItem('wb-lang', 'ko');
+        renderPreferences();
+        const chip = await screen.findByRole('button', { name: '체중 감량' });
+        const style = getComputedStyle(chip);
+        const minHeight = Number.parseFloat(style.minHeight);
+        const height = Number.parseFloat(style.height);
+        expect(Math.max(minHeight || 0, height || 0)).toBeGreaterThanOrEqual(44);
+    });
 });

@@ -44,7 +44,7 @@ const MuiNavigation: React.FC<MuiNavigationProps> = ({
                             height: 56,
                             display: 'grid',
                             placeItems: 'center',
-                            fontWeight: 800,
+                            fontWeight: 700,
                             color: 'var(--wb-text)',
                             borderBottom: '1px solid var(--wb-border-subtle)',
                         }}

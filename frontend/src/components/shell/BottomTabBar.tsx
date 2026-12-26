@@ -49,7 +49,7 @@ export default function BottomTabBar({ currentPage, onPageChange }: BottomTabBar
                             }}
                         >
                             <Icon fontSize="small" />
-                            <Typography sx={{ fontSize: '0.58rem', fontWeight: active ? 700 : 500, whiteSpace: 'nowrap', px: 0.25 }}>
+                            <Typography sx={{ fontSize: '0.58rem', fontWeight: active ? 700 : 400, whiteSpace: 'nowrap', px: 0.25 }}>
                                 {copy.nav[item.id] ?? item.label}
                             </Typography>
                         </ButtonBase>

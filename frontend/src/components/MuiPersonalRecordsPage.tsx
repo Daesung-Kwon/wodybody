@@ -147,7 +147,7 @@ const MuiPersonalRecordsPage: React.FC = () => {
                     <Typography
                         sx={{
                             mt: 0.5,
-                            fontWeight: 800,
+                            fontWeight: 700,
                             fontSize: '1.35rem',
                             fontVariantNumeric: 'tabular-nums',
                             color: cell.success ? 'var(--wb-success)' : 'var(--wb-text)',
@@ -203,7 +203,7 @@ const MuiPersonalRecordsPage: React.FC = () => {
                             key={key}
                             onClick={() => setSortBy(key)}
                             sx={{
-                                minHeight: 40,
+                                minHeight: 44,
                                 px: 1.5,
                                 borderRadius: 999,
                                 bgcolor: sortBy === key ? 'var(--wb-surface)' : 'transparent',
@@ -256,14 +256,14 @@ const MuiPersonalRecordsPage: React.FC = () => {
                                 </Typography>
                                 <Button
                                     onClick={() => setGoalProgram({ id: record.program_id, title: record.program_title || '운동' })}
-                                    sx={{ px: 0, minHeight: 40, color: 'var(--wb-text-tertiary)' }}
+                                    sx={{ px: 0, minHeight: 44, color: 'var(--wb-text-tertiary)' }}
                                 >
                                     목표 설정
                                 </Button>
                             </Box>
                             <Typography
                                 sx={{
-                                    fontWeight: 800,
+                                    fontWeight: 700,
                                     fontVariantNumeric: 'tabular-nums',
                                     color: isPr ? 'var(--wb-success)' : 'var(--wb-text)',
                                 }}
@@ -292,7 +292,7 @@ const MuiPersonalRecordsPage: React.FC = () => {
                             fontVariantNumeric: 'tabular-nums',
                             bgcolor: recordDays.has(day) ? 'var(--wb-elevated)' : 'transparent',
                             color: day === today.getDate() ? 'var(--wb-accent)' : 'var(--wb-text-secondary)',
-                            fontWeight: day === today.getDate() ? 700 : 500,
+                            fontWeight: day === today.getDate() ? 700 : 400,
                         }}
                     >
                         {day}

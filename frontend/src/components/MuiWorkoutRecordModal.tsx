@@ -131,7 +131,7 @@ const MuiWorkoutRecordModal: React.FC<MuiWorkoutRecordModalProps> = ({
                                 </Typography>
                                 <Stack direction="row" alignItems="center" spacing={1}>
                                     <TimerIcon sx={{ fontSize: 16, color: 'success.main' }} />
-                                    <Typography variant="h6" sx={{ fontWeight: 'bold', color: 'success.main' }}>
+                                    <Typography variant="h6" sx={{ fontWeight: 700, color: 'success.main' }}>
                                         {formatTime(completionTime)}
                                     </Typography>
                                 </Stack>
@@ -217,7 +217,7 @@ const MuiWorkoutRecordModal: React.FC<MuiWorkoutRecordModalProps> = ({
                                     }} />
                                 )}
                                 <Typography variant="body1" sx={{
-                                    fontWeight: 500,
+                                    fontWeight: 600,
                                     color: isPublic
                                         ? 'success.main'
                                         : isDarkMode

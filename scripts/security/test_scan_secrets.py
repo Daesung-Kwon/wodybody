@@ -17,6 +17,12 @@ _FAKE_PEM = (
     + ("A" * 64)
     + "\n-----END PRIVATE KEY-----\n"
 )
+_FAKE_DB_URL = (
+    "postgresql://"
+    + "app:"
+    + "s3cr3tValue99"
+    + "@db.internal:5432/app"
+)
 
 
 class ScanSecretsTests(unittest.TestCase):
@@ -43,7 +49,7 @@ class ScanSecretsTests(unittest.TestCase):
         self.assertEqual(scan_text("backend/env.example", text), [])
 
     def test_detects_real_looking_db_password(self) -> None:
-        text = "DATABASE_URL=postgresql://app:s3cr3tValue99@db.internal:5432/app\n"
+        text = f"DATABASE_URL={_FAKE_DB_URL}\n"
         findings = scan_text("backend/.env", text)
         self.assertEqual(findings[0].rule, "db_url_with_password")
 

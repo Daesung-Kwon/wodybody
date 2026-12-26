@@ -1,7 +1,8 @@
-"""A안 REST API 7개."""
+"""A안 REST API. 방 생성·조회·진행과 방장 삭제를 포함한다."""
 
 from __future__ import annotations
 
+import os
 import secrets
 
 from flask import Blueprint, jsonify, request
@@ -9,9 +10,11 @@ from flask import Blueprint, jsonify, request
 from config.database import db
 from live_wod.auth import authorize_host, sha256_hex
 from live_wod.models import CrewRoom, RoomSession
+from live_wod.privacy import delete_room
 from live_wod.rate_limit import (
     COMPLETE_RATE_PER_MIN,
     CREATE_RATE_PER_MIN,
+    DELETE_RATE_PER_MIN,
     JOIN_RATE_PER_MIN,
     rate_limited,
 )
@@ -63,11 +66,41 @@ def _json_error(status: int, code: str, message: str):
     }), status
 
 
+def _direct_client_host() -> str:
+    """Flask 의 직접 접속 주소. ASGI 의 request.client.host 에 해당한다."""
+    host = (request.remote_addr or '').strip()
+    return host or 'unknown'
+
+
+def _trusted_proxy_hops() -> int:
+    raw = os.environ.get('LIVE_WOD_TRUSTED_PROXY_HOPS', '1')
+    try:
+        hops = int(str(raw).strip())
+    except (TypeError, ValueError):
+        return 1
+    return hops if hops >= 0 else 1
+
+
 def _client_ip() -> str:
+    """레이트리밋 키에 쓸 클라이언트 IP.
+
+    신뢰 프록시가 오른쪽에 붙인 홉만 사용한다. 클라이언트가 왼쪽에 가짜
+    X-Forwarded-For 를 붙여도 우회할 수 없다. hops=0 이거나 헤더가 없으면
+    직접 접속 주소로 폴백한다.
+    """
+    hops = _trusted_proxy_hops()
+    if hops == 0:
+        return _direct_client_host()
+
     forwarded = request.headers.get('X-Forwarded-For', '')
-    if forwarded:
-        return forwarded.split(',')[0].strip() or 'unknown'
-    return request.remote_addr or 'unknown'
+    if not isinstance(forwarded, str) or not forwarded.strip():
+        return _direct_client_host()
+
+    parts = [part.strip() for part in forwarded.split(',') if part.strip()]
+    if len(parts) < hops:
+        return _direct_client_host()
+    chosen = parts[-hops]
+    return chosen or _direct_client_host()
 
 
 def _require_host(room: CrewRoom):
@@ -211,6 +244,28 @@ def mutate_session(code):
             'session_date': payload['session_date'],
             'ended_at_ms': payload['ended_at_ms'],
         },
+        'server_now_ms': now_ms(),
+    }), 200
+
+
+@bp.route('/api/rooms/<code>', methods=['DELETE'])
+def delete_room_route(code):
+    if rate_limited(f'room-delete:{_client_ip()}', DELETE_RATE_PER_MIN):
+        return _json_error(429, 'rate_limited', '요청이 너무 많습니다. 잠시 후 다시 시도해 주세요')
+    try:
+        room = get_room_or_404(code)
+    except ApiError as exc:
+        return _error(exc)
+    denied = _require_host(room)
+    if denied:
+        return denied
+
+    leftover = delete_room(room.id)
+    if leftover.get('crew_rooms', 0) != 0:
+        return _json_error(500, 'delete_failed', '방을 삭제하지 못했습니다')
+    return jsonify({
+        'deleted': True,
+        'room_code': code,
         'server_now_ms': now_ms(),
     }), 200
 

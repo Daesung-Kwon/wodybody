@@ -28,7 +28,7 @@ jobs:
           - 5432:5432
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Set up Python 3.11
       uses: actions/setup-python@v5
@@ -55,7 +55,7 @@ jobs:
     if: github.ref == 'refs/heads/main'  # main 브랜치에서만 frontend 작업 실행
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Setup Node.js
       uses: actions/setup-node@v4
@@ -87,7 +87,7 @@ jobs:
     if: github.ref == 'refs/heads/backend' && github.event_name == 'push'
     
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     
     - name: Notify Railway Deployment
       run: |
